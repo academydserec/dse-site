@@ -1,0 +1,8 @@
+# Fim de linha LF em qualquer sistema (evita quebrar arquivos em contêineres Linux)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary

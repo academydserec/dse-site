@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Identidade visual: cada variável vira classe (ex.: bg-marinho, rounded-cartao) */
+@theme {
+  --color-marinho: #0e1a58;
+  --color-azul: #162f96;
+  --color-azul-claro: #b7c8f7;
+  --color-fundo: #f5f7fd;
+  --color-texto-secundario: #454f75;
+
+  --font-sans: Inter, sans-serif;
+  --font-titulo: Saira, sans-serif;
+
+  --radius-cartao: 28px;
+  --shadow-cartao: 0 12px 32px rgb(14 26 88 / 0.08);
+}
+
+/* Aqui ficam só os estilos globais; o restante vai nas classes dos componentes */
+@layer base {
+  body {
+    @apply bg-fundo text-marinho;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo leading-[1.2];
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+}

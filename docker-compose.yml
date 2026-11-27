@@ -1,0 +1,24 @@
+# Ambiente de desenvolvimento. O deploy na VPS terá configuração própria.
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dse
+      POSTGRES_USER: dse_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?rode "npm run setup:env" antes}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?rode "npm run setup:env" antes}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1: só fica saudável depois que os scripts de inicialização terminam
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U dse_admin -d dse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
