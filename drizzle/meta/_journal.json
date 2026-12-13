@@ -8,6 +8,27 @@
       "when": 1795739873578,
       "tag": "0000_volatile_old_lace",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797127067738,
+      "tag": "0001_dapper_clint_barton",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797169084974,
+      "tag": "0002_productive_roxanne_simpson",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797171158371,
+      "tag": "0003_lyrical_black_knight",
+      "breakpoints": true
     }
   ]
 }

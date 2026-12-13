@@ -12,7 +12,7 @@ Site institucional da DSE.
 
 ```bash
 npm ci               # instala as dependências
-npm run setup:env    # cria o .env com senhas aleatórias
+npm run setup:env    # cria o .env com senhas aleatórias (ou completa o que faltar)
 npm run db:up        # sobe o PostgreSQL
 npm run db:migrate   # cria as tabelas
 npm run dev          # http://localhost:3000
@@ -36,9 +36,10 @@ Para conferir a conexão com o banco: <http://localhost:3000/api/health>.
 ```
 src/
   app/
-    (site)/       páginas públicas: início, Academy, Spotlight
+    (site)/       páginas públicas: início (Somos a DSE e Eventos) e Call4Papers (Academy e Spotlight desligados)
     admin/        área restrita (ainda sem autenticação e sem dados)
     api/health/   verificação de saúde
+    api/altcha/   desafio anti-spam do formulário
   components/     componentes de interface
   db/             schema (Drizzle) e conexão
   lib/            código compartilhado
@@ -47,6 +48,49 @@ docker/           inicialização do PostgreSQL
 scripts/          utilitários
 docs/             decisões do projeto
 ```
+
+## O que está no ar
+
+O layout segue o protótipo do site: topo em degradê, seções da página inicial e rodapé.
+Textos, fundadores e links ficam em `src/lib/conteudo.ts`; as fotos, em `public/fotos/`.
+
+`src/lib/recursos.ts` liga e desliga páginas (desligada = 404 e envio recusado). Hoje só
+**Somos a DSE**, **Eventos** e o **Call4Papers** estão ligados.
+
+## Call4Papers
+
+- Os dados da chamada ficam em `src/lib/chamadas.ts` (hoje: PGDay Recife 2027, até 15/01/2027).
+  Sem `prazoFinal`, o envio fica fechado; com ele, fecha sozinho após o prazo.
+- A pessoa envia o texto por extenso (até 20 mil caracteres) ou o link de um documento (https).
+- Ficam registradas duas autorizações, com a versão do texto: guardar os dados e acessar o texto.
+  Os textos em `src/lib/call4papers/avisos.ts` são **provisórios** (validação jurídica).
+- As submissões vão para a tabela `submissao_call4papers`.
+
+## Spotlight (desligado)
+
+- Anti-spam com ALTCHA (cada desafio vale uma vez) e limite de 5 envios por hora por IP.
+- Os dois controles ficam no banco (`limite_acesso`, `desafio_altcha_usado`), então valem para
+  todas as instâncias e sobrevivem a reinícios.
+- O IP vem de `x-vercel-forwarded-for` na Vercel; em servidor próprio, do último valor de
+  `X-Forwarded-For`, e a aplicação só pode ser acessada pelo proxy.
+- O aviso de privacidade em `src/lib/spotlight/opcoes.ts` é **provisório**. Não publique
+  sem a validação jurídica.
+
+## Parcerias
+
+- `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de
+  `CONTATO_PARCERIA` em `src/lib/conteudo.ts` (hoje: academydserec e recdseng, no Gmail).
+- Usa o mesmo anti-spam do Call4Papers e limita a 3 pedidos por hora por IP. **Nada é gravado
+  no banco**: o pedido só existe no e-mail.
+- Precisa das variáveis `SMTP_*` (veja o `.env.example`). Sem elas, o envio responde erro.
+
+## Banco de produção
+
+- Fica em `.env.producao` (ignorado pelo Git), com `DATABASE_URL`, `DATABASE_ADMIN_URL` e
+  `DATABASE_SSL` (veja o `.env.example`). Nunca coloque esses valores no `.env` de desenvolvimento.
+- `npm run db:migrate:producao` aplica as migrações **no banco de produção**. Rode só de propósito.
+- Em banco hospedado no Supabase, ative RLS nas tabelas (ou desative a API de dados do projeto):
+  elas guardam dados pessoais.
 
 ## Estilos
 

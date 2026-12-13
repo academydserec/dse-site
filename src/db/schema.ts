@@ -51,6 +51,7 @@ export const statusProposta = pgEnum("status_proposta", [
 ]);
 export const finalidadeConsentimento = pgEnum("finalidade_consentimento", [
   "avaliar_proposta",
+  "acesso_ao_texto",
   "novidades_por_email",
 ]);
 export const origemConsentimento = pgEnum("origem_consentimento", [
@@ -58,6 +59,7 @@ export const origemConsentimento = pgEnum("origem_consentimento", [
   "formulario_site",
   "newsletter",
   "even3",
+  "call4papers",
 ]);
 
 export const parceiro = pgTable("parceiro", {
@@ -166,4 +168,62 @@ export const propostaPalestra = pgTable(
     check("proposta_titulo_tamanho", sql`char_length(${t.titulo}) between 1 and 160`),
     check("proposta_resumo_tamanho", sql`char_length(${t.resumo}) between 1 and 4000`),
   ],
+);
+
+// Submissões da Call4Papers: o texto vem por extenso OU como link para um documento
+export const submissaoCall4papers = pgTable(
+  "submissao_call4papers",
+  {
+    id: id(),
+    chamada: text("chamada").notNull(),
+    nome: text("nome").notNull(),
+    email: text("email").notNull(),
+    linkedinUrl: text("linkedin_url"),
+    texto: text("texto"),
+    githubUrl: text("github_url"),
+    textoUrl: text("texto_url"),
+    maiorDeIdade: boolean("maior_de_idade").notNull(),
+    status: statusProposta("status").notNull().default("enviada"),
+    // Autorização para guardar os dados pessoais e para acessar o texto
+    consentimentoDadosId: uuid("consentimento_dados_id")
+      .notNull()
+      .references(() => consentimento.id),
+    consentimentoTextoId: uuid("consentimento_texto_id")
+      .notNull()
+      .references(() => consentimento.id),
+    criadoEm: criadoEm(),
+  },
+  (t) => [
+    index("submissao_chamada_status_idx").on(t.chamada, t.status),
+    check("submissao_texto_ou_link", sql`(${t.texto} is null) <> (${t.textoUrl} is null)`),
+    check("submissao_texto_tamanho", sql`${t.texto} is null or char_length(${t.texto}) between 1 and 20000`),
+    check("submissao_link_https", sql`${t.textoUrl} is null or ${t.textoUrl} like 'https://%'`),
+    check("submissao_email_minusculo", sql`${t.email} = lower(${t.email})`),
+  ],
+);
+
+// Limite de requisições por escopo e endereço. Fica no banco para valer entre as
+// várias instâncias do site (na Vercel, cada requisição pode cair em uma diferente).
+export const limiteAcesso = pgTable(
+  "limite_acesso",
+  {
+    id: id(),
+    escopo: text("escopo").notNull(),
+    chave: text("chave").notNull(),
+    criadoEm: criadoEm(),
+  },
+  (t) => [
+    index("limite_acesso_chave_idx").on(t.escopo, t.chave, t.criadoEm),
+    index("limite_acesso_criado_idx").on(t.criadoEm),
+  ],
+);
+
+// Desafios anti-spam (ALTCHA) já usados: cada um vale uma única vez
+export const desafioAltchaUsado = pgTable(
+  "desafio_altcha_usado",
+  {
+    assinatura: text("assinatura").primaryKey(),
+    expiraEm: instante("expira_em").notNull(),
+  },
+  (t) => [index("desafio_altcha_expira_idx").on(t.expiraEm)],
 );

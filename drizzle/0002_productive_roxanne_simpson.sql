@@ -1,0 +1,1 @@
+ALTER TABLE "submissao_call4papers" ADD COLUMN "github_url" text;

@@ -7,6 +7,13 @@ describe("lerEnv", () => {
     expect(lerEnv({ DATABASE_URL: url }).DATABASE_URL).toBe(url);
   });
 
+  it("lê o tamanho do pool e rejeita valores fora do limite", () => {
+    const url = "postgresql://usuario:senha@127.0.0.1:5432/dse";
+    expect(lerEnv({ DATABASE_URL: url, DATABASE_POOL_MAX: "3" }).DATABASE_POOL_MAX).toBe(3);
+    expect(lerEnv({ DATABASE_URL: url, DATABASE_POOL_MAX: "" }).DATABASE_POOL_MAX).toBeUndefined();
+    expect(() => lerEnv({ DATABASE_URL: url, DATABASE_POOL_MAX: "0" })).toThrow("DATABASE_POOL_MAX");
+  });
+
   it("rejeita variável ausente", () => {
     expect(() => lerEnv({})).toThrow("DATABASE_URL");
   });

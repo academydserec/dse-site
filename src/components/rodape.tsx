@@ -1,0 +1,44 @@
+import Image from "next/image";
+import { Barbatana } from "@/components/barbatana";
+import { Onda } from "@/components/onda";
+import { LINKS_DA_COMUNIDADE } from "@/lib/conteudo";
+
+export function Rodape() {
+  return (
+    <div className="mt-12">
+      <div className="relative">
+        <Onda className="text-marinho" />
+        <Barbatana
+          className="nadadeira-espelhada pointer-events-none absolute bottom-[42px] left-[40%] text-marinho"
+          largura={38}
+          altura={32}
+        />
+      </div>
+      <footer className="bg-linear-to-b from-marinho to-azul text-azul-gelo">
+        <div className="mx-auto flex max-w-280 flex-col items-center gap-6 px-6 pb-12 pt-6 text-center">
+          <Image
+            className="h-auto"
+            src="/brand/dse-logo.png"
+            alt="DSE — Data Science Engineering Community"
+            width={232}
+            height={40}
+          />
+          <p className="font-semibold">Links da comunidade</p>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {LINKS_DA_COMUNIDADE.map((l) => (
+              <li key={l.nome}>
+                <a
+                  className="inline-block rounded-full border border-white/35 px-5 py-2.5 font-semibold text-white no-underline focus-visible:outline-white"
+                  href={l.url}
+                  rel="noopener noreferrer"
+                >
+                  {l.nome}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </footer>
+    </div>
+  );
+}
