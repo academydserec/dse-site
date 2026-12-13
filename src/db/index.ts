@@ -2,11 +2,16 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { lerEnv } from "@/lib/env";
 import * as schema from "./schema";
+import { opcoesDeSsl } from "./ssl";
 
 function criarDb() {
+  const env = lerEnv();
   const pool = new Pool({
-    connectionString: lerEnv().DATABASE_URL,
-    max: 10,
+    connectionString: env.DATABASE_URL,
+    ssl: opcoesDeSsl(),
+    max: env.DATABASE_POOL_MAX ?? 10,
+    // Devolve ao pooler as conexões paradas: instâncias de curta duração não as reutilizam
+    idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 3000,
   });
   // Sem este tratamento, uma conexão ociosa que cai derruba o processo
