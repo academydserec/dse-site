@@ -5,14 +5,21 @@
   --color-marinho: #0e1a58;
   --color-azul: #162f96;
   --color-azul-claro: #b7c8f7;
+  --color-azul-suave: #e6ecfc;
+  --color-azul-gelo: #e5ebfd;
   --color-fundo: #f5f7fd;
   --color-texto-secundario: #454f75;
 
   --font-sans: Inter, sans-serif;
   --font-titulo: Saira, sans-serif;
 
-  --radius-cartao: 28px;
+  --radius-cartao: 40px;
   --shadow-cartao: 0 12px 32px rgb(14 26 88 / 0.08);
+}
+
+/* Degradê da marca: topo da página, cartão do manifesto */
+@utility fundo-marca {
+  background: linear-gradient(135deg, #0e1a58 0%, #162f96 100%);
 }
 
 /* Aqui ficam só os estilos globais; o restante vai nas classes dos componentes */
@@ -30,5 +37,111 @@
   a:focus-visible {
     outline: 3px solid var(--color-azul);
     outline-offset: 3px;
+  }
+}
+
+/* Nadadeiras (tubarões) da identidade: aparecem na abertura, no topo e no rodapé */
+.nadadeira-espelhada {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nadadeira-nada {
+    animation: nado 18s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 700px) {
+  .nadadeira-nada {
+    animation-name: nado-curto !important;
+  }
+}
+
+@keyframes nado {
+  0% { transform: translateX(0) scaleX(-1); }
+  46% { transform: translate(90px, 2px) scaleX(-1); }
+  50% { transform: translate(90px, 2px) scaleX(1); }
+  96% { transform: translateX(0) scaleX(1); }
+  100% { transform: translateX(0) scaleX(-1); }
+}
+
+@keyframes nado-curto {
+  0% { transform: translateX(0) scaleX(-1); }
+  46% { transform: translateX(20px) scaleX(-1); }
+  50% { transform: translateX(20px) scaleX(1); }
+  96% { transform: translateX(0) scaleX(1); }
+  100% { transform: translateX(0) scaleX(-1); }
+}
+
+/* Abertura: tela azul com a logo; some sozinha (o CSS garante, mesmo sem JavaScript) */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--color-fundo);
+  cursor: pointer;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  animation: abertura-fim 0.5s ease 4.2s forwards;
+}
+
+.abertura-saindo {
+  opacity: 0;
+  transform: translateY(-32px);
+  pointer-events: none;
+}
+
+.abertura-logo {
+  animation: abertura-logo 0.9s ease-out both;
+}
+
+.abertura-nadadeira {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+
+.abertura-nadadeira-a {
+  bottom: 26px;
+  animation: abertura-a 4s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+}
+
+.abertura-nadadeira-b {
+  bottom: 30px;
+  animation: abertura-b 4s cubic-bezier(0.25, 0.6, 0.35, 1) 0.2s both;
+}
+
+.abertura-nadadeira-c {
+  bottom: 38px;
+  opacity: 0.55;
+  animation: abertura-c 4s ease-out 0.5s both;
+}
+
+@keyframes abertura-logo {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes abertura-a {
+  from { transform: translateX(-90px) scaleX(-1); }
+  to { transform: translateX(36vw) scaleX(-1); }
+}
+
+@keyframes abertura-b {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(66vw); }
+}
+
+@keyframes abertura-c {
+  from { transform: translateX(-60px) scaleX(-1); }
+  to { transform: translateX(16vw) scaleX(-1); }
+}
+
+@keyframes abertura-fim {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abertura {
+    display: none;
   }
 }
