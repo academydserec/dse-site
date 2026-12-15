@@ -29,3 +29,15 @@ export function lerSegredoAltcha(origem: Record<string, string | undefined> = pr
   }
   return resultado.data.ALTCHA_HMAC_SECRET;
 }
+
+const esquemaGroq = z.object({
+  GROQ_API_KEY: z.string().min(20),
+  GROQ_MODEL: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(3).default("openai/gpt-oss-120b")),
+});
+
+/** Chave e modelo da IA (Groq). Separado de `lerEnv`: sem a chave, só o gerador de trilhas fica indisponível. */
+export function lerConfigGroq(origem: Record<string, string | undefined> = process.env) {
+  const resultado = esquemaGroq.safeParse(origem);
+  if (!resultado.success) return null;
+  return { chave: resultado.data.GROQ_API_KEY, modelo: resultado.data.GROQ_MODEL };
+}
