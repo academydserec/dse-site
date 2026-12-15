@@ -14,7 +14,7 @@ desenvolvimento (`docker-compose.yml`).
 | Dados da chamada | `prazoFinal` vazio em `src/lib/chamadas.ts`; a página mostra "abrem em breve" | Informar prazo e data de divulgação |
 | Aviso de privacidade | Texto provisório (`spotlight-rascunho-1`) | Validação jurídica; trocar texto e versão |
 | Menores de 18 anos | Envio bloqueado | Decisão jurídica |
-| Ler as submissões | Não há administração (entrega 3) | Opção A: consulta/exportação via `psql` por quem tem acesso ao servidor. Opção B: entregar autenticação e listagem antes |
+| Ler as submissões | Feito: área de administração (`/admin`), com login | Aplicar a migração 0005 em produção e criar o primeiro administrador (veja `docs/administracao.md`) |
 | Páginas inacabadas | Já respondem 404 (`recursos.ts`) | Por segurança, bloquear também `/admin` no Caddy |
 | Fotos e links | Fotos de fundadores e de eventos já estão no site (vieram do protótipo) | Confirmar a autorização de uso de imagem (ponto em aberto da V1) |
 | Política de privacidade | Não há página; o rodapé não a cita | Publicar com o texto validado juridicamente |

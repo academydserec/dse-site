@@ -17,7 +17,7 @@
 |---|---|---|
 | 1 | Fundação do projeto | Feita |
 | 2 | Spotlight: formulário, validação, anti-spam (ALTCHA e limite de requisições) e gravação | Em revisão |
-| 3 | Autenticação (Better Auth) e leitura das propostas na administração | Pendente |
+| 3 | Administração: login próprio (e-mail e senha), leitura e status das submissões, exportação em CSV e RLS | Feita |
 | 4 | Início, Academy, eventos e parceiros | Pendente |
 | 5 | Deploy: imagem da aplicação, Caddy, backup cifrado, monitoramento e teste de carga | Pendente |
 

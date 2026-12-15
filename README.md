@@ -44,6 +44,7 @@ Para conferir a conexão com o banco: <http://localhost:3000/api/health>.
 | `npm run db:generate` | Gera uma migração a partir do schema |
 | `npm run db:migrate` | Aplica as migrações no banco local |
 | `npm run db:migrate:producao` | Aplica as migrações **no banco de produção** (veja abaixo) |
+| `npm run admin:criar` / `admin:criar:producao` | Cria um administrador (ou troca a senha); a senha é digitada no terminal |
 | `npm run email:testar` | Envia um e-mail de teste com o SMTP do `.env` |
 
 ## Estrutura
@@ -56,7 +57,7 @@ src/
       eventos/call4papers/  formulário do Call4Papers
       parcerias/            formulário "Seja parceiro"
       spotlight/, academy/  desligados (404)
-    admin/                  área restrita, desligada (404)
+    admin/                  administração (login, painel, submissões, CSV)
     api/health/             verificação de saúde (testa o banco)
     api/altcha/             desafio anti-spam dos formulários
   components/               interface: cabeçalho, rodapé, formulários, ondas e nadadeiras
@@ -73,7 +74,7 @@ public/                     marca (brand), fotos e logos dos parceiros
 ## O que está no ar
 
 `src/lib/recursos.ts` liga e desliga páginas: desligada = 404 e envio recusado. Hoje só **Somos a DSE**,
-**Eventos**, **Call4Papers** e **Parcerias** estão ligados.
+**Eventos**, **Call4Papers**, **Parcerias** e a **administração** (`/admin`) estão ligados.
 
 Textos, founders, parceiros e links ficam em `src/lib/conteudo.ts`; fotos em `public/fotos/` e logos
 dos parceiros em `public/parceiros/`.
@@ -93,6 +94,13 @@ dos parceiros em `public/parceiros/`.
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`
   em `src/lib/conteudo.ts`. **Nada é gravado no banco**: o pedido só existe no e-mail.
 - Precisa das variáveis `SMTP_*` (veja o `.env.example`); sem elas, o envio responde erro.
+
+### Administração
+
+`/admin` é a área restrita da equipe: painel, lista de submissões com busca e filtro, detalhe com mudança de
+status e exportação em CSV. Não há cadastro público: crie o primeiro administrador com
+`npm run admin:criar:producao -- email "Nome"`. Detalhes de segurança e do RLS em
+[`docs/administracao.md`](docs/administracao.md).
 
 ### Anti-spam e limites
 
@@ -148,7 +156,8 @@ Veja o `.env.example`. `npm run setup:env` cria o `.env` de desenvolvimento.
   `DATABASE_ADMIN_URL` e `DATABASE_SSL`), e `npm run db:migrate:producao` as aplica. Rode **antes** de
   mesclar um PR que mude o schema, e só de propósito. Nunca coloque esses valores no `.env` de
   desenvolvimento.
-- **Supabase:** mantenha RLS ativo nas tabelas (elas guardam dados pessoais), inclusive nas novas.
+- **RLS:** todas as tabelas têm RLS por migração (`.enableRLS()` no schema), e um teste reprova a CI se alguma
+  ficar sem. Em tabela nova, use `.enableRLS()`.
 
 Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
 [`docs/producao-call4papers.md`](docs/producao-call4papers.md); decisões em
@@ -176,7 +185,7 @@ Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
 
 - Textos de autorização, regra para menores de 18 anos e política de privacidade: validação jurídica.
 - Autorização de uso das fotos, das logos dos parceiros e do logo do PostgreSQL (marca registrada).
-- Administração e leitura das submissões ainda não existem (hoje, consulta pelo banco).
+- Verificação em duas etapas no login da administração e cadastro de administradores por tela.
 
 ## Problemas comuns
 
