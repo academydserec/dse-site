@@ -1,0 +1,1275 @@
+{
+  "geradoEm": "2026-12-15T18:37:23.547Z",
+  "fonte": "Portal Gupy",
+  "vagas": [
+    {
+      "id": 13035973,
+      "titulo": "Analista de Dados Júnior",
+      "empresa": "Grupo Delta Energia",
+      "local": "Presencial, São Paulo/São Paulo",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://deltaenergia.gupy.io/job/eyJqb2JJZCI6MTMwMzU5NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T18:14:13.096Z"
+    },
+    {
+      "id": 13006826,
+      "titulo": "COORDENADOR(A) DE ENGENHARIA MACHINE LEARNING - INTELIGENCIA ARTIFICIAL",
+      "empresa": "Itaú Unibanco",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "Python",
+        "AWS",
+        "Machine Learning",
+        "MLOps"
+      ],
+      "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTMwMDY4MjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T18:09:15.817Z"
+    },
+    {
+      "id": 12991768,
+      "titulo": "Analista de Engenharia de Dados Júnior",
+      "empresa": "Casa dos Ventos",
+      "local": "Híbrido, Fortaleza/Ceará",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://casadosventos.gupy.io/job/eyJqb2JJZCI6MTI5OTE3NjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T14:11:13.172Z"
+    },
+    {
+      "id": 12962978,
+      "titulo": "CIENTISTA DE DADOS PL",
+      "empresa": "Afinz",
+      "local": "Presencial, Sorocaba/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python"
+      ],
+      "url": "https://afinz.gupy.io/job/eyJqb2JJZCI6MTI5NjI5NzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T13:22:39.169Z"
+    },
+    {
+      "id": 13032814,
+      "titulo": "Pessoa Analista de Dados",
+      "empresa": "EnergyBBDO",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Looker"
+      ],
+      "url": "https://energybbdo.gupy.io/job/eyJqb2JJZCI6MTMwMzI4MTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T12:58:56.205Z"
+    },
+    {
+      "id": 13032773,
+      "titulo": "Pessoa Analista de Dados",
+      "empresa": "EnergyBBDO",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Looker"
+      ],
+      "url": "https://energybbdo.gupy.io/job/eyJqb2JJZCI6MTMwMzI3NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T12:53:19.671Z"
+    },
+    {
+      "id": 13032720,
+      "titulo": "Pessoa Analista de Dados",
+      "empresa": "EnergyBBDO",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Looker"
+      ],
+      "url": "https://energybbdo.gupy.io/job/eyJqb2JJZCI6MTMwMzI3MjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T12:50:26.280Z"
+    },
+    {
+      "id": 13032117,
+      "titulo": "Analista de Dados",
+      "empresa": "Next Fit",
+      "local": "Presencial, Criciúma/Santa Catarina",
+      "nivel": "Não informado",
+      "stack": [],
+      "url": "https://nextfit.gupy.io/job/eyJqb2JJZCI6MTMwMzIxMTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T12:33:17.657Z"
+    },
+    {
+      "id": 12973217,
+      "titulo": "ANALISTA FINANCEIRO II - FOCO EM DADOS",
+      "empresa": "Odontoprev",
+      "local": "Híbrido, Barueri/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://vagasodontoprev.gupy.io/job/eyJqb2JJZCI6MTI5NzMyMTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T12:29:00.697Z"
+    },
+    {
+      "id": 12991598,
+      "titulo": "Analista de Ciência de Dados Júnior",
+      "empresa": "Casa dos Ventos",
+      "local": "Híbrido, Fortaleza/Ceará",
+      "nivel": "Júnior",
+      "stack": [
+        "Python",
+        "Power BI",
+        "Tableau",
+        "Looker"
+      ],
+      "url": "https://casadosventos.gupy.io/job/eyJqb2JJZCI6MTI5OTE1OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-15T12:14:32.002Z"
+    },
+    {
+      "id": 13030393,
+      "titulo": "Engenheiro(a) de Confiabilidade de Dados (DBRE III)",
+      "empresa": "Carreiras SoftExpert",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "Python",
+        "AWS",
+        "Excel"
+      ],
+      "url": "https://softexpert.gupy.io/job/eyJqb2JJZCI6MTMwMzAzOTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-14T20:17:05.592Z"
+    },
+    {
+      "id": 13014653,
+      "titulo": "Pessoa Analista de Dados Pl (Setor Público) - (Presencial em São Paulo/SP) - 4653",
+      "empresa": "Softplan",
+      "local": "Presencial, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://softplan.gupy.io/job/eyJqb2JJZCI6MTMwMTQ2NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-14T15:03:08.776Z"
+    },
+    {
+      "id": 13014762,
+      "titulo": "Cientista de Dados Senior | Hibrido- BH",
+      "empresa": "Novas oportunidades na Onfly!",
+      "local": "Híbrido, Belo Horizonte/Minas Gerais",
+      "nivel": "Sênior",
+      "stack": [
+        "Python",
+        "Airflow",
+        "BigQuery",
+        "Machine Learning"
+      ],
+      "url": "https://onfly.gupy.io/job/eyJqb2JJZCI6MTMwMTQ3NjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-14T14:03:44.595Z"
+    },
+    {
+      "id": 13024069,
+      "titulo": "Analista de Dados",
+      "empresa": "GrupoSC Distribuidora de Medicamentos",
+      "local": "Presencial, São José dos Pinhais/Paraná",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://gruposc.gupy.io/job/eyJqb2JJZCI6MTMwMjQwNjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-11T20:46:11.721Z"
+    },
+    {
+      "id": 13024016,
+      "titulo": "Analista de Sustentabilidade e Dados Sênior (ESG)",
+      "empresa": "Darede",
+      "local": "Presencial, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://darede.gupy.io/job/eyJqb2JJZCI6MTMwMjQwMTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-11T19:53:40.411Z"
+    },
+    {
+      "id": 13003203,
+      "titulo": "Cientista de Dados Sr",
+      "empresa": "Vem Pra Vivo",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "R",
+        "Machine Learning"
+      ],
+      "url": "https://vivo.gupy.io/job/eyJqb2JJZCI6MTMwMDMyMDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-11T19:24:46.239Z"
+    },
+    {
+      "id": 12866231,
+      "titulo": "ANALISTA DE INTELIGÊNCIA DE DADOS - CAMPOS DOS GOYTACAZES/RJ",
+      "empresa": "Barcelos",
+      "local": "Presencial, Campos dos Goytacazes/Rio de Janeiro",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://barcelos.gupy.io/job/eyJqb2JJZCI6MTI4NjYyMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-11T18:36:45.545Z"
+    },
+    {
+      "id": 12880985,
+      "titulo": "Analista de Performance de Dados MI II",
+      "empresa": "Ultragaz",
+      "local": "Presencial, Mauá/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Databricks"
+      ],
+      "url": "https://vagasultragaz.gupy.io/job/eyJqb2JJZCI6MTI4ODA5ODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-11T18:29:26.071Z"
+    },
+    {
+      "id": 13018593,
+      "titulo": "Cientista de Dados Pleno | Modelagem e Análise Preditiva",
+      "empresa": "Stefanini Group",
+      "local": "Remoto",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://stefanini.gupy.io/job/eyJqb2JJZCI6MTMwMTg1OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T21:03:03.769Z"
+    },
+    {
+      "id": 13017026,
+      "titulo": "Engenheiro de Dados | Cresol CSC (Presencial)",
+      "empresa": "Cresol Oficial",
+      "local": "Presencial, Francisco Beltrão/Paraná",
+      "nivel": "Não informado",
+      "stack": [
+        "Airflow",
+        "dbt",
+        "Snowflake"
+      ],
+      "url": "https://cresolcarreiras.gupy.io/job/eyJqb2JJZCI6MTMwMTcwMjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T20:13:18.240Z"
+    },
+    {
+      "id": 13017537,
+      "titulo": "Analista de Dados",
+      "empresa": "Grupo SERENG",
+      "local": "Presencial, Nova Lima/Minas Gerais",
+      "nivel": "Não informado",
+      "stack": [
+        "Power BI"
+      ],
+      "url": "https://gruposereng.gupy.io/job/eyJqb2JJZCI6MTMwMTc1MzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T18:13:34.914Z"
+    },
+    {
+      "id": 12955581,
+      "titulo": "Pessoa Analista de Dados Sênior de Crédito",
+      "empresa": "Caju",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "dbt"
+      ],
+      "url": "https://caju.gupy.io/job/eyJqb2JJZCI6MTI5NTU1ODEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T18:02:50.979Z"
+    },
+    {
+      "id": 12998245,
+      "titulo": "Analista de Business Intelligence Pleno (BI)",
+      "empresa": "Pmweb",
+      "local": "Híbrido, Porto Alegre/Rio Grande do Sul",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://pmweb.gupy.io/job/eyJqb2JJZCI6MTI5OTgyNDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T17:49:09.756Z"
+    },
+    {
+      "id": 13016945,
+      "titulo": "Pessoa Engenheira de Dados",
+      "empresa": "BIP Brasil",
+      "local": "Remoto",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Airflow",
+        "Spark"
+      ],
+      "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwMTY5NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T17:22:16.227Z"
+    },
+    {
+      "id": 13017053,
+      "titulo": "Estágio em Business Intelligence e Indicadores - Controladoria",
+      "empresa": "FGC - Fundo Garantidor de Créditos",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Estágio",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://vagasfgc.gupy.io/job/eyJqb2JJZCI6MTMwMTcwNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T17:22:06.381Z"
+    },
+    {
+      "id": 12963861,
+      "titulo": "ANALISTA DE DADOS JR - SÃO PAULO/SP - Vaga EXCLUSIVA para PESSOA COM DEFICIÊNCIA, PCD",
+      "empresa": "Itaú Unibanco",
+      "local": "Presencial, São Paulo/São Paulo",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "Databricks"
+      ],
+      "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTI5NjM4NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T12:46:15.545Z"
+    },
+    {
+      "id": 13014288,
+      "titulo": "Analista de Dados Sr (Rio de Janeiro/RJ)",
+      "empresa": "Conecte seu talento a projetos que impulsionam a pesquisa, a educação e a inovaç",
+      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Azure"
+      ],
+      "url": "https://rnp.gupy.io/job/eyJqb2JJZCI6MTMwMTQyODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T11:41:04.986Z"
+    },
+    {
+      "id": 13014185,
+      "titulo": "Analista de Dados Sr (Brasília/DF)",
+      "empresa": "Conecte seu talento a projetos que impulsionam a pesquisa, a educação e a inovaç",
+      "local": "Híbrido, Brasília/Distrito Federal",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Azure"
+      ],
+      "url": "https://rnp.gupy.io/job/eyJqb2JJZCI6MTMwMTQxODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-10T11:36:22.478Z"
+    },
+    {
+      "id": 13005971,
+      "titulo": "Cientista de Dados Pleno | Prevenção à Fraude",
+      "empresa": "Itaú Unibanco",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Machine Learning",
+        "MLOps"
+      ],
+      "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTMwMDU5NzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T20:00:35.409Z"
+    },
+    {
+      "id": 12979195,
+      "titulo": "Analista de Dados II",
+      "empresa": "Grupo RBS",
+      "local": "Remoto",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Looker",
+        "BigQuery"
+      ],
+      "url": "https://gruporbs.gupy.io/job/eyJqb2JJZCI6MTI5NzkxOTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T19:26:21.596Z"
+    },
+    {
+      "id": 13008995,
+      "titulo": "Analytics Engineer",
+      "empresa": "Mind Lab",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Airflow"
+      ],
+      "url": "https://mindlab.gupy.io/job/eyJqb2JJZCI6MTMwMDg5OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T18:09:13.640Z"
+    },
+    {
+      "id": 12908972,
+      "titulo": "CAS | Cientista de Dados PL - Foco em Soluções de Crédito e Negócios",
+      "empresa": "Sicredi",
+      "local": "Híbrido, Porto Alegre/Rio Grande do Sul",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "AWS"
+      ],
+      "url": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTI5MDg5NzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T14:51:18.693Z"
+    },
+    {
+      "id": 12956352,
+      "titulo": "Engenheiro de Dados Jr.",
+      "empresa": "PagBank",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Airflow"
+      ],
+      "url": "https://pagseguro.gupy.io/job/eyJqb2JJZCI6MTI5NTYzNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T14:18:45.840Z"
+    },
+    {
+      "id": 12847597,
+      "titulo": "ANALISTA DE DADOS E CRM PLENO - BELO HORIZONTE/MG",
+      "empresa": "Localiza&Co",
+      "local": "Híbrido, Belo Horizonte/Minas Gerais",
+      "nivel": "Pleno",
+      "stack": [
+        "Excel"
+      ],
+      "url": "https://localiza.gupy.io/job/eyJqb2JJZCI6MTI4NDc1OTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T13:11:43.789Z"
+    },
+    {
+      "id": 12994546,
+      "titulo": "Analista de Dados | Cresol CSC [Presencial]",
+      "empresa": "Cresol Oficial",
+      "local": "Presencial, Francisco Beltrão/Paraná",
+      "nivel": "Não informado",
+      "stack": [],
+      "url": "https://cresolcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5OTQ1NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T11:43:50.678Z"
+    },
+    {
+      "id": 13008352,
+      "titulo": "Analista de Business Intelligence Júnior - Realize",
+      "empresa": "Lojas Renner S.A.",
+      "local": "Híbrido, Porto Alegre/Rio Grande do Sul",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Spark"
+      ],
+      "url": "https://realize.gupy.io/job/eyJqb2JJZCI6MTMwMDgzNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-09T11:16:34.329Z"
+    },
+    {
+      "id": 12990853,
+      "titulo": "Analista Sênior de Dados & Performance",
+      "empresa": "Omni&co",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://vemseromni.gupy.io/job/eyJqb2JJZCI6MTI5OTA4NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-08T20:07:17.742Z"
+    },
+    {
+      "id": 13005218,
+      "titulo": "Engenheiro de Dados SR - Líder Técnico",
+      "empresa": "ADMINISTRADOR DE REDES",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Airflow",
+        "dbt",
+        "AWS"
+      ],
+      "url": "https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTMwMDUyMTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-08T18:00:46.711Z"
+    },
+    {
+      "id": 12989673,
+      "titulo": "Analista de Dados Pleno",
+      "empresa": "Compass UOL",
+      "local": "Remoto",
+      "nivel": "Pleno",
+      "stack": [
+        "Python",
+        "AWS"
+      ],
+      "url": "https://compass.gupy.io/job/eyJqb2JJZCI6MTI5ODk2NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-08T17:26:26.929Z"
+    },
+    {
+      "id": 13003325,
+      "titulo": "Engenheiro de Dados",
+      "empresa": "+A Educação",
+      "local": "Remoto",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "dbt",
+        "Snowflake"
+      ],
+      "url": "https://maisaedu.gupy.io/job/eyJqb2JJZCI6MTMwMDMzMjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-08T14:00:50.729Z"
+    },
+    {
+      "id": 12906192,
+      "titulo": "CAS | Cientista de Dados - Foco em Soluções de Crédito e Negócios",
+      "empresa": "Sicredi",
+      "local": "Híbrido, Porto Alegre/Rio Grande do Sul",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "AWS"
+      ],
+      "url": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTI5MDYxOTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-08T12:56:33.527Z"
+    },
+    {
+      "id": 12991692,
+      "titulo": "Machine Learning Engineer - Especialista",
+      "empresa": "TIM Brasil",
+      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
+      "nivel": "Sênior",
+      "stack": [
+        "Python",
+        "Kafka",
+        "Azure",
+        "GCP"
+      ],
+      "url": "https://vemprotime.gupy.io/job/eyJqb2JJZCI6MTI5OTE2OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T17:25:04.965Z"
+    },
+    {
+      "id": 12952052,
+      "titulo": "ANALISTA BUSINESS INTELLIGENCE JR",
+      "empresa": "Simpress",
+      "local": "Presencial, Santana de Parnaíba/São Paulo",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI"
+      ],
+      "url": "https://simpress.gupy.io/job/eyJqb2JJZCI6MTI5NTIwNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T15:06:13.933Z"
+    },
+    {
+      "id": 12995264,
+      "titulo": "Analista de Dados de TI Pleno",
+      "empresa": "MedSênior",
+      "local": "Híbrido, Vitória/Espírito Santo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://medsenior.gupy.io/job/eyJqb2JJZCI6MTI5OTUyNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T14:06:56.624Z"
+    },
+    {
+      "id": 12936680,
+      "titulo": "Pessoa Engenheira de Dados - Foco em Automação SAP",
+      "empresa": "BIP Brasil",
+      "local": "Remoto",
+      "nivel": "Não informado",
+      "stack": [
+        "Azure"
+      ],
+      "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTI5MzY2ODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T12:55:10.256Z"
+    },
+    {
+      "id": 12936744,
+      "titulo": "Pessoa Engenheira de Dados - Foco em Power Platform",
+      "empresa": "BIP Brasil",
+      "local": "Remoto",
+      "nivel": "Não informado",
+      "stack": [
+        "Azure"
+      ],
+      "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTI5MzY3NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T12:51:20.683Z"
+    },
+    {
+      "id": 12896168,
+      "titulo": "Cientista de Dados - IA aplicada",
+      "empresa": "Beep Saúde",
+      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "GCP"
+      ],
+      "url": "https://beepsaude.gupy.io/job/eyJqb2JJZCI6MTI4OTYxNjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T12:36:41.647Z"
+    },
+    {
+      "id": 12895003,
+      "titulo": "Analista de Dados Sr (BI)",
+      "empresa": "Cinpal",
+      "local": "Presencial, Taboão da Serra/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "ETL"
+      ],
+      "url": "https://cinpal.gupy.io/job/eyJqb2JJZCI6MTI4OTUwMDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T12:12:16.397Z"
+    },
+    {
+      "id": 12993882,
+      "titulo": "Analista de Dados Pleno | Caieiras/SP",
+      "empresa": "Softys Falcon",
+      "local": "Presencial, Caieiras/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://softysfalcon.gupy.io/job/eyJqb2JJZCI6MTI5OTM4ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-07T10:55:13.451Z"
+    },
+    {
+      "id": 12989592,
+      "titulo": "Analista de Banco de Dados Pleno (DBA Cloud & Infraestrutura)",
+      "empresa": "Positivo Tecnologia",
+      "local": "Híbrido, Curitiba/Paraná",
+      "nivel": "Pleno",
+      "stack": [
+        "AWS"
+      ],
+      "url": "https://positivotecnologia.gupy.io/job/eyJqb2JJZCI6MTI5ODk1OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-04T17:37:16.048Z"
+    },
+    {
+      "id": 12865010,
+      "titulo": "Analista de Dados Pleno",
+      "empresa": "Quod",
+      "local": "Remoto",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "AWS"
+      ],
+      "url": "https://vempraquod.gupy.io/job/eyJqb2JJZCI6MTI4NjUwMTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-04T14:18:15.043Z"
+    },
+    {
+      "id": 12987355,
+      "titulo": "Analista de Dados Sênior - AMD GSC (Automotive Global Support Centre)",
+      "empresa": "ipsosbrasil",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://ipsosbrasil.gupy.io/job/eyJqb2JJZCI6MTI5ODczNTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-04T13:51:08.274Z"
+    },
+    {
+      "id": 12983657,
+      "titulo": "Engenheiro de Dados, Analytics e Automação (100% HOME OFFICE)",
+      "empresa": "NÚCLEO ENGENHARIA CONSULTIVA S.A.",
+      "local": "Remoto",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Power BI",
+        "Databricks"
+      ],
+      "url": "https://nucleoengenharia.gupy.io/job/eyJqb2JJZCI6MTI5ODM2NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-03T19:55:10.697Z"
+    },
+    {
+      "id": 12941982,
+      "titulo": "Cientista de Dados Sênior – Semântica e IA",
+      "empresa": "Auren Energia",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Spark"
+      ],
+      "url": "https://aurenenergia.gupy.io/job/eyJqb2JJZCI6MTI5NDE5ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-03T15:02:21.920Z"
+    },
+    {
+      "id": 12979646,
+      "titulo": "Engenheiro de Dados Sênior",
+      "empresa": "Mycon",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "Databricks"
+      ],
+      "url": "https://mycon.gupy.io/job/eyJqb2JJZCI6MTI5Nzk2NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-03T14:46:32.415Z"
+    },
+    {
+      "id": 12931673,
+      "titulo": "ANALISTA BUSINESS INTELLIGENCE JR",
+      "empresa": "Simpress",
+      "local": "Presencial, Santana de Parnaíba/São Paulo",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI"
+      ],
+      "url": "https://simpress.gupy.io/job/eyJqb2JJZCI6MTI5MzE2NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-02T20:30:48.596Z"
+    },
+    {
+      "id": 12971881,
+      "titulo": "Engenheiro de Dados",
+      "empresa": "Hitss Brasil",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "Spark",
+        "Databricks",
+        "AWS",
+        "Azure"
+      ],
+      "url": "https://globalhitss.gupy.io/job/eyJqb2JJZCI6MTI5NzE4ODEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-02T12:00:49.809Z"
+    },
+    {
+      "id": 12962992,
+      "titulo": "Engenheiro(a) de Integração de Dados Pl. - Brasil",
+      "empresa": "Prophix Latam",
+      "local": "Remoto",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "AWS",
+        "Excel"
+      ],
+      "url": "https://prophixlatam.gupy.io/job/eyJqb2JJZCI6MTI5NjI5OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-11-30T19:03:06.560Z"
+    },
+    {
+      "id": 12948543,
+      "titulo": "Analista de Business Intelligence Sênior",
+      "empresa": "Gera Sales Ecosystem",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Airflow"
+      ],
+      "url": "https://gera.gupy.io/job/eyJqb2JJZCI6MTI5NDg1NDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-11-26T14:15:08.138Z"
+    },
+    {
+      "id": 12946727,
+      "titulo": "Engenheiro(a) de Integração de Dados Pl. - Curitiba/PR",
+      "empresa": "Prophix Latam",
+      "local": "Híbrido, Curitiba/Paraná",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "AWS",
+        "Excel"
+      ],
+      "url": "https://prophixlatam.gupy.io/job/eyJqb2JJZCI6MTI5NDY3MjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-11-26T01:09:33.277Z"
+    }
+  ],
+  "demanda": {
+    "engenharia_de_dados": [
+      "SQL",
+      "Python",
+      "Airflow",
+      "AWS",
+      "Power BI",
+      "Azure"
+    ],
+    "analise_de_dados": [
+      "Power BI",
+      "SQL",
+      "Python",
+      "Excel",
+      "Tableau",
+      "Looker"
+    ],
+    "ciencia_de_dados": [
+      "Python",
+      "SQL",
+      "Power BI",
+      "Machine Learning",
+      "AWS",
+      "Tableau"
+    ],
+    "ia": [
+      "Python",
+      "GCP",
+      "SQL",
+      "AWS",
+      "Azure",
+      "Kafka"
+    ]
+  },
+  "trilhas": {
+    "engenharia_de_dados": {
+      "titulo": "Trilha de Iniciação em Engenharia de Dados",
+      "resumo": "Aprenda os fundamentos de SQL, Python, orquestração de pipelines com Airflow, cloud (AWS/Azure) e visualização com Power BI, preparando‑se para a primeira vaga na área.",
+      "etapas": [
+        {
+          "titulo": "Fundamentos de SQL e Modelagem de Dados",
+          "semanas": 2,
+          "objetivos": [
+            "Escrever consultas SELECT, JOIN e agregações",
+            "Modelar esquemas em estrela e snowflake",
+            "Normalizar e desnormalizar tabelas"
+          ],
+          "ferramentas": [
+            "PostgreSQL",
+            "DBeaver"
+          ],
+          "projeto": {
+            "nome": "Dashboard de Vendas Públicas",
+            "descricao": "Utilizar um dataset aberto de vendas de comércio eletrônico brasileiro para criar consultas analíticas e gerar tabelas de fatos e dimensões.",
+            "entregavel": "Repositório Git com scripts SQL, modelo ER e README explicativo"
+          }
+        },
+        {
+          "titulo": "Programação em Python para Engenharia de Dados",
+          "semanas": 2,
+          "objetivos": [
+            "Manipular arquivos CSV/JSON com pandas",
+            "Conectar e consultar bancos via SQLAlchemy",
+            "Implementar funções de limpeza e transformação de dados"
+          ],
+          "ferramentas": [
+            "Python",
+            "pandas",
+            "SQLAlchemy"
+          ],
+          "projeto": {
+            "nome": "ETL de Dados de Saúde Pública",
+            "descricao": "Extrair dados abertos de saúde, transformar com pandas e carregar em PostgreSQL.",
+            "entregavel": "Código Python em notebook, scripts de carga e documentação"
+          }
+        },
+        {
+          "titulo": "Orquestração de Pipelines com Apache Airflow",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar e configurar Airflow localmente",
+            "Criar DAGs simples para tarefas ETL",
+            "Gerenciar dependências e retries"
+          ],
+          "ferramentas": [
+            "Apache Airflow",
+            "Docker"
+          ],
+          "projeto": {
+            "nome": "Pipeline Automatizado de Dados Climáticos",
+            "descricao": "Construir DAG que baixa dados climáticos públicos, executa transformações em Python e grava em banco.",
+            "entregavel": "Diretório de DAGs, Dockerfile e instruções de execução"
+          }
+        },
+        {
+          "titulo": "Introdução a Cloud (AWS e Azure) e Visualização com Power BI",
+          "semanas": 2,
+          "objetivos": [
+            "Criar buckets S3 e containers Blob para armazenamento",
+            "Publicar tabelas no Amazon Redshift ou Azure Synapse (modo gratuito)",
+            "Conectar Power BI a fontes cloud e criar relatórios interativos"
+          ],
+          "ferramentas": [
+            "AWS S3",
+            "Azure Blob Storage",
+            "Power BI Desktop"
+          ],
+          "projeto": {
+            "nome": "Relatório de Desempenho de Transporte Público",
+            "descricao": "Armazenar dados de mobilidade urbana em cloud, modelar tabela de fatos e construir dashboard no Power BI.",
+            "entregavel": "Arquivos de configuração cloud, modelo de dados e arquivo PBIX com visualizações"
+          }
+        }
+      ]
+    },
+    "analise_de_dados": {
+      "titulo": "Trilha de Análise de Dados para Ingressar no Mercado",
+      "resumo": "Roteiro de estudo de 4 etapas, totalizando 8 semanas, com foco em Python, SQL, visualização e ferramentas open‑source equivalentes ao Power BI e Tableau, usando dados abertos brasileiros.",
+      "etapas": [
+        {
+          "titulo": "Fundamentos de Python para Dados",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar e configurar ambiente Python",
+            "Manipular dados com pandas",
+            "Realizar análises exploratórias básicas",
+            "Criar visualizações simples com matplotlib e seaborn"
+          ],
+          "ferramentas": [
+            "Python",
+            "pandas",
+            "numpy",
+            "matplotlib",
+            "seaborn",
+            "Jupyter Notebook"
+          ],
+          "projeto": {
+            "nome": "Análise de Dados de Câmbio do Banco Central",
+            "descricao": "Importar o dataset de cotações diárias, limpar valores ausentes, gerar estatísticas descritivas e gráficos de tendência.",
+            "entregavel": "Notebook com código, visualizações e relatório em markdown"
+          }
+        },
+        {
+          "titulo": "SQL e Modelagem de Dados Relacionais",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar e usar PostgreSQL",
+            "Escrever consultas SELECT com filtros, ordenação e agregações",
+            "Modelar tabelas em esquema estrela simples",
+            "Integrar consultas SQL com pandas"
+          ],
+          "ferramentas": [
+            "PostgreSQL",
+            "pgAdmin",
+            "pandas",
+            "SQLAlchemy"
+          ],
+          "projeto": {
+            "nome": "Data Warehouse de Dados de Saúde Pública",
+            "descricao": "Criar esquema star com tabelas de fatos de internações e dimensões de município e tempo; popular com dados abertos do SUS e executar consultas analíticas.",
+            "entregavel": "Scripts SQL de criação e carga, consultas de exemplo e documentação"
+          }
+        },
+        {
+          "titulo": "Visualização Interativa e Dashboard com Superset",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar Apache Superset (Docker)",
+            "Conectar Superset ao PostgreSQL",
+            "Criar visualizações interativas (gráficos, mapas)",
+            "Montar dashboards com filtros e parâmetros"
+          ],
+          "ferramentas": [
+            "Apache Superset",
+            "Docker",
+            "PostgreSQL"
+          ],
+          "projeto": {
+            "nome": "Dashboard de Indicadores Socioeconômicos",
+            "descricao": "Usar dados abertos do IBGE para construir visualizações de renda, educação e desemprego por estado, disponibilizando um dashboard público.",
+            "entregavel": "Instância Superset configurada, dashboards criados e guia de uso"
+          }
+        },
+        {
+          "titulo": "Automação e Reporting com Python e LibreOffice Calc",
+          "semanas": 2,
+          "objetivos": [
+            "Gerar relatórios automatizados em planilhas",
+            "Usar openpyxl para manipular arquivos .xlsx",
+            "Criar scripts de agendamento simples",
+            "Apresentar resultados de forma executiva"
+          ],
+          "ferramentas": [
+            "Python",
+            "pandas",
+            "openpyxl",
+            "LibreOffice Calc"
+          ],
+          "projeto": {
+            "nome": "Relatório Mensal de Vendas de E‑Commerce Público",
+            "descricao": "Consumir dataset de vendas do portal de dados abertos, processar com pandas e exportar resumo mensal para planilha com gráficos integrados.",
+            "entregavel": "Script Python, arquivo .xlsx final e README com instruções de execução"
+          }
+        }
+      ]
+    },
+    "ciencia_de_dados": {
+      "titulo": "Trilha de Iniciação a Data Science para a Primeira Vaga",
+      "resumo": "Percorra os fundamentos de Python, SQL, visualização de dados, aprendizado de máquina e cloud computing em 5 etapas práticas, totalizando cerca de 10 semanas de estudo com 6 h semanais, culminando em projetos que demonstram seu portfólio para recrutadores.",
+      "etapas": [
+        {
+          "titulo": "Fundamentos de Python para Dados",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar e configurar ambiente Python",
+            "Manipular dados com pandas e numpy",
+            "Realizar análises exploratórias simples",
+            "Criar scripts reutilizáveis"
+          ],
+          "ferramentas": [
+            "Python",
+            "pandas",
+            "numpy",
+            "Jupyter Notebook"
+          ],
+          "projeto": {
+            "nome": "Análise Explorória de Dados de Saúde Pública",
+            "descricao": "Utilize o dataset aberto de mortalidade do SUS para limpar, transformar e gerar relatórios estatísticos básicos.",
+            "entregavel": "Notebook com código, visualizações e um README explicativo"
+          }
+        },
+        {
+          "titulo": "SQL e Modelagem Relacional",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar e conectar a um SGBD",
+            "Escrever consultas SELECT com filtros e ordenação",
+            "Aplicar JOINs e agregações",
+            "Modelar um esquema star para BI"
+          ],
+          "ferramentas": [
+            "PostgreSQL",
+            "DBeaver",
+            "SQLAlchemy"
+          ],
+          "projeto": {
+            "nome": "Data Warehouse de Vendas de E-commerce",
+            "descricao": "Crie tabelas de fatos e dimensões a partir de dados abertos de transações e carregue-os no PostgreSQL.",
+            "entregavel": "Scripts de criação e carga de tabelas + consultas de exemplo"
+          }
+        },
+        {
+          "titulo": "Visualização e Dashboarding",
+          "semanas": 2,
+          "objetivos": [
+            "Construir visualizações estáticas com Matplotlib/Seaborn",
+            "Desenvolver dashboards interativos com Plotly Dash",
+            "Publicar dashboards usando Apache Superset"
+          ],
+          "ferramentas": [
+            "Matplotlib",
+            "Seaborn",
+            "Plotly",
+            "Dash",
+            "Apache Superset"
+          ],
+          "projeto": {
+            "nome": "Dashboard de Indicadores Socioeconômicos",
+            "descricao": "Combine dados do IBGE e do DataSUS para criar um painel que mostre renda, educação e saúde por estado.",
+            "entregavel": "Aplicação Dash hospedada localmente e captura de tela do dashboard no Superset"
+          }
+        },
+        {
+          "titulo": "Introdução ao Machine Learning",
+          "semanas": 2,
+          "objetivos": [
+            "Entender o fluxo de ML (pré‑processamento, treino, avaliação)",
+            "Treinar modelos supervisionados simples (regressão, classificação)",
+            "Avaliar desempenho com métricas adequadas",
+            "Exportar modelo para inferência"
+          ],
+          "ferramentas": [
+            "scikit-learn",
+            "pandas",
+            "numpy",
+            "joblib"
+          ],
+          "projeto": {
+            "nome": "Predição de Churn em Serviços de Telecom",
+            "descricao": "Use um dataset aberto de churn para treinar e validar modelos de classificação e gerar um relatório de performance.",
+            "entregavel": "Notebook com código, métricas e modelo serializado"
+          }
+        },
+        {
+          "titulo": "Cloud Computing Básico com AWS (Free Tier)",
+          "semanas": 2,
+          "objetivos": [
+            "Criar conta AWS e configurar credenciais",
+            "Utilizar S3 para armazenamento de dados",
+            "Implantar modelo de ML em SageMaker (modo gratuito) ou Lambda",
+            "Automatizar pipeline com boto3"
+          ],
+          "ferramentas": [
+            "AWS CLI",
+            "boto3",
+            "Amazon S3",
+            "AWS Lambda"
+          ],
+          "projeto": {
+            "nome": "Pipeline de Inferência em Nuvem",
+            "descricao": "Armazene o dataset de churn no S3, implemente uma função Lambda que carrega o modelo treinado e devolve previsões via API REST.",
+            "entregavel": "Código da Lambda, instruções de deploy e exemplo de chamada à API"
+          }
+        }
+      ]
+    },
+    "ia": {
+      "titulo": "Trilha de IA para Iniciante rumo à Primeira Vaga",
+      "resumo": "Percorra os fundamentos de programação, dados, cloud e IA em 4 etapas de 2‑3 semanas cada, usando ferramentas open‑source e projetos práticos com dados públicos brasileiros, preparando‑se para vagas que exigem Python, SQL, GCP/AWS/Azure e Kafka.",
+      "etapas": [
+        {
+          "titulo": "Fundamentos de Python e Programação para Dados",
+          "semanas": 2,
+          "objetivos": [
+            "Instalar e configurar ambiente Python",
+            "Manipular dados com pandas e numpy",
+            "Criar funções e scripts reutilizáveis",
+            "Versionar código com Git"
+          ],
+          "ferramentas": [
+            "Python",
+            "pandas",
+            "numpy",
+            "Git",
+            "VS Code"
+          ],
+          "projeto": {
+            "nome": "Análise Exploratório de Dados de Saúde Pública",
+            "descricao": "Utilizar o dataset aberto de mortalidade do SUS para limpar, transformar e gerar relatórios estatísticos em notebooks Jupyter.",
+            "entregavel": "Repositório Git com notebooks, scripts de limpeza e README explicativo"
+          }
+        },
+        {
+          "titulo": "SQL e Modelagem de Dados em Cloud",
+          "semanas": 2,
+          "objetivos": [
+            "Escrever consultas SELECT avançadas",
+            "Modelar esquemas star e snowflake",
+            "Carregar dados em um warehouse cloud",
+            "Automatizar ETL simples"
+          ],
+          "ferramentas": [
+            "PostgreSQL",
+            "dbt",
+            "Google BigQuery (modo gratuito)",
+            "DBeaver"
+          ],
+          "projeto": {
+            "nome": "Data Warehouse de Dados de Educação",
+            "descricao": "Criar um schema em BigQuery a partir de dados abertos do Censo Escolar, implementar modelos dbt e gerar dashboards de indicadores de desempenho.",
+            "entregavel": "Projeto dbt com modelos, scripts de carga e documentação no README"
+          }
+        },
+        {
+          "titulo": "Fundamentos de Cloud e Infraestrutura como Código",
+          "semanas": 3,
+          "objetivos": [
+            "Provisionar recursos no GCP e AWS usando Terraform",
+            "Containerizar aplicações com Docker",
+            "Orquestrar pipelines com Apache Airflow",
+            "Monitorar jobs com logs"
+          ],
+          "ferramentas": [
+            "Terraform",
+            "Docker",
+            "Apache Airflow",
+            "Google Cloud SDK",
+            "AWS CLI"
+          ],
+          "projeto": {
+            "nome": "Pipeline de Ingestão de Dados de Tráfego",
+            "descricao": "Criar um DAG no Airflow que baixa arquivos CSV de tráfego de São Paulo, os carrega em um bucket GCP e dispara um container Docker que gera métricas resumidas.",
+            "entregavel": "Repositório com código Terraform, Dockerfile, DAG Airflow e documentação de execução"
+          }
+        },
+        {
+          "titulo": "Introdução a Machine Learning e Streaming com Kafka",
+          "semanas": 3,
+          "objetivos": [
+            "Treinar e avaliar modelos de classificação com scikit‑learn",
+            "Implementar inferência em batch e streaming",
+            "Configurar tópicos e consumidores Kafka",
+            "Deploy de modelo em container"
+          ],
+          "ferramentas": [
+            "scikit-learn",
+            "pandas",
+            "Kafka (Apache)",
+            "Docker",
+            "MLflow (open‑source)"
+          ],
+          "projeto": {
+            "nome": "Detecção de Fraude em Transações Bancárias em Tempo Real",
+            "descricao": "Usar dataset aberto de transações financeiras, treinar um modelo de classificação, publicar eventos em Kafka e consumir em um serviço Docker que retorna a probabilidade de fraude.",
+            "entregavel": "Repositório com modelo treinado, scripts de produção, configuração Kafka e README com instruções de teste"
+          }
+        }
+      ]
+    }
+  }
+}

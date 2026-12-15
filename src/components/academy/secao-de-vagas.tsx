@@ -1,22 +1,18 @@
 import { ListaDeVagas } from "@/components/academy/lista-de-vagas";
 import { CONTATO_PARCERIA } from "@/lib/conteudo";
-import { coletarVagas } from "@/lib/vagas/coleta";
+import { lerSemanal } from "@/lib/semanal/ler";
 
-function quando(iso: string) {
-  return new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-    timeZone: "America/Recife",
-  }).format(new Date(iso));
+function dia(iso: string) {
+  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Recife" }).format(new Date(iso));
 }
 
-export async function SecaoDeVagas() {
-  const { vagas, coletadoEm } = await coletarVagas();
+export function SecaoDeVagas() {
+  const { vagas, geradoEm } = lerSemanal();
 
-  if (!coletadoEm) {
+  if (!geradoEm || vagas.length === 0) {
     return (
       <p className="rounded-3xl bg-white p-6 text-texto-secundario shadow-cartao" role="status">
-        Não conseguimos buscar as vagas agora. Tente novamente mais tarde.
+        As vagas desta semana ainda estão sendo reunidas. Volte em breve.
       </p>
     );
   }
@@ -24,8 +20,8 @@ export async function SecaoDeVagas() {
     <>
       <ListaDeVagas vagas={vagas} emailDeDenuncia={CONTATO_PARCERIA.emailsDestino[0]} />
       <p className="text-sm text-texto-secundario">
-        Última coleta: {quando(coletadoEm)} · Fonte: Portal Gupy (portal.gupy.io). A candidatura acontece na
-        página de origem; a DSE não participa do processo seletivo.
+        Atualizado em {dia(geradoEm)} (a lista é renovada toda semana) · Fonte: Portal Gupy (portal.gupy.io). A
+        candidatura acontece na página de origem; a DSE não participa do processo seletivo.
       </p>
     </>
   );

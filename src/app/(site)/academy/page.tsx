@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Aparecer } from "@/components/aparecer";
-import { GeradorDeTrilha } from "@/components/academy/gerador-de-trilha";
+import { TrilhasDaSemana } from "@/components/academy/trilhas-da-semana";
 import { SecaoDeVagas } from "@/components/academy/secao-de-vagas";
 import { Cartao } from "@/components/cartao";
 import { Topo } from "@/components/topo";
 import { LINKS_DA_COMUNIDADE } from "@/lib/conteudo";
 import { RECURSOS } from "@/lib/recursos";
+import { lerSemanal } from "@/lib/semanal/ler";
 
 export const metadata: Metadata = {
   title: "Academy",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const SUBMENU = [
   { href: "#vagas", rotulo: "Vagas" },
-  { href: "#trilhas", rotulo: "Trilhas com IA" },
+  { href: "#trilhas", rotulo: "Trilhas da semana" },
   { href: "#projetos", rotulo: "Projetos" },
   { href: "#videos", rotulo: "Vídeos" },
   { href: "/spotlight", rotulo: "Spotlight" },
@@ -33,6 +33,8 @@ const YOUTUBE = LINKS_DA_COMUNIDADE.find((l) => l.nome === "YouTube")?.url ?? "h
 
 export default function Academy() {
   if (!RECURSOS.academy) notFound();
+  const { trilhas, demanda, geradoEm } = lerSemanal();
+  const temTrilhas = Object.keys(trilhas).length > 0;
   return (
     <>
       <Topo>
@@ -41,7 +43,7 @@ export default function Academy() {
         </p>
         <h1 className="text-[clamp(2rem,5vw,3rem)] font-bold leading-[1.1]">DSE Academy</h1>
         <p className="max-w-165 text-lg text-azul-gelo">
-          Encontre vagas em dados, monte uma trilha de estudo com IA e pratique com projetos open-source.
+          Encontre vagas em dados, siga as trilhas de estudo da semana e pratique com projetos open-source.
         </p>
         <nav aria-label="Academy" className="flex flex-wrap gap-2 text-[0.9375rem]">
           {SUBMENU.map((l) => (
@@ -58,25 +60,35 @@ export default function Academy() {
             <h2 className="text-[1.875rem] font-bold">Portal de Vagas em Dados</h2>
           </Aparecer>
           <p className="text-texto-secundario">
-            Vagas de analista, engenharia, ciência de dados e IA coletadas do Portal Gupy e conferidas pela
-            DSE: só entram links da Gupy, vagas ainda abertas e da área de dados.
+            Vagas de analista, engenharia, ciência de dados e IA coletadas do Portal Gupy uma vez por semana e
+            conferidas pela DSE: só entram links da Gupy, vagas abertas e da área de dados.
           </p>
-          <Suspense fallback={<p className="text-texto-secundario">Carregando vagas...</p>}>
-            <SecaoDeVagas />
-          </Suspense>
+          <SecaoDeVagas />
         </section>
 
         <section id="trilhas" className="flex scroll-mt-6 flex-col gap-5">
           <Aparecer>
-            <h2 className="text-[1.875rem] font-bold">Trilhas de estudo com IA</h2>
+            <h2 className="text-[1.875rem] font-bold">Trilhas de estudo da semana</h2>
           </Aparecer>
           <p className="text-texto-secundario">
-            Diga a área, o nível e o tempo que você tem. A IA monta uma trilha em etapas, só com ferramentas e
-            projetos open-source.
+            Uma trilha por área, gerada por IA toda semana a partir das ferramentas mais pedidas nas vagas, só com
+            ferramentas e projetos open-source. É a mesma para todas as pessoas. Confira as ferramentas e os
+            projetos antes de seguir.
           </p>
-          <Cartao className="border-t-[6px] border-azul">
-            <GeradorDeTrilha />
-          </Cartao>
+          {temTrilhas ? (
+            <Cartao className="border-t-[6px] border-azul">
+              <TrilhasDaSemana trilhas={trilhas} demanda={demanda} />
+              {geradoEm && (
+                <p className="text-sm text-texto-secundario">
+                  Gerada em {new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Recife" }).format(new Date(geradoEm))}.
+                </p>
+              )}
+            </Cartao>
+          ) : (
+            <p className="rounded-3xl bg-white p-6 text-texto-secundario shadow-cartao" role="status">
+              As trilhas desta semana ainda estão sendo preparadas. Volte em breve.
+            </p>
+          )}
         </section>
 
         <Aparecer>
