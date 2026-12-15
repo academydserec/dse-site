@@ -19,7 +19,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   const [estado, acao, enviando] = useActionState<Estado, FormData>(enviarSubmissao, {
     situacao: "inicial",
   });
-  const [forma, setForma] = useState("texto");
+  const [forma, setForma] = useState("resumo");
   const formulario = useRef<HTMLFormElement>(null);
   const confirmacao = useRef<HTMLDivElement>(null);
 
@@ -70,6 +70,18 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
           <input {...a} type="email" autoComplete="email" maxLength={LIMITES.email} required />
         )}
       </Campo>
+      <Campo nome="telefone" rotulo="Telefone ou WhatsApp (opcional)" erro={erros.telefone}>
+        {(a) => (
+          <input
+            {...a}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="(81) 91234-5678"
+            maxLength={LIMITES.telefone}
+          />
+        )}
+      </Campo>
       <Campo nome="linkedinUrl" rotulo="Perfil no LinkedIn (opcional)" erro={erros.linkedinUrl}>
         {(a) => (
           <input
@@ -92,12 +104,16 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         )}
       </Campo>
 
+      <Campo nome="titulo" rotulo="Título do trabalho" erro={erros.titulo}>
+        {(a) => <input {...a} maxLength={LIMITES.titulo} required />}
+      </Campo>
+
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-semibold">Como você quer enviar o texto?</legend>
+        <legend className="font-semibold">Como você quer enviar o conteúdo?</legend>
         {(
           [
-            ["texto", "Escrever aqui, por extenso"],
-            ["link", "Enviar um link para o documento (Google Docs, GitHub...)"],
+            ["resumo", "Escrever o resumo aqui"],
+            ["link", "Enviar um link para o documento completo (Google Docs, GitHub...)"],
           ] as const
         ).map(([valor, rotulo]) => (
           <label className="flex items-center gap-3" key={valor}>
@@ -114,9 +130,9 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         ))}
       </fieldset>
 
-      {forma === "texto" ? (
-        <Campo nome="texto" rotulo="Texto" erro={erros.texto}>
-          {(a) => <textarea {...a} rows={12} maxLength={LIMITES.texto} />}
+      {forma === "resumo" ? (
+        <Campo nome="resumo" rotulo="Resumo" erro={erros.resumo}>
+          {(a) => <textarea {...a} rows={10} maxLength={LIMITES.resumo} />}
         </Campo>
       ) : (
         <Campo nome="link" rotulo="Link do documento" erro={erros.link}>

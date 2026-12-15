@@ -10,8 +10,9 @@ const formularios = {
       dados({
         nome: "Pessoa de Teste",
         email,
-        forma: "texto",
-        texto: "Um texto",
+        titulo: "Um título",
+        forma: "resumo",
+        resumo: "Um resumo",
         maiorDeIdade: "on",
         autorizaDados: "on",
         autorizaTexto: "on",

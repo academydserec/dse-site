@@ -1,10 +1,10 @@
 // PROVISÓRIO: os textos e a base legal dependem de validação jurídica.
 // Alterou um texto? Mude também a versão, que fica registrada no consentimento.
 export const AVISO_DADOS = {
-  versao: "call4papers-dados-rascunho-1",
+  versao: "call4papers-dados-rascunho-2",
   texto:
-    "Autorizo a DSE a armazenar os meus dados pessoais (nome, e-mail e LinkedIn) para avaliar " +
-    "a minha submissão e entrar em contato comigo sobre ela.",
+    "Autorizo a DSE a armazenar os meus dados pessoais (nome, e-mail, telefone, LinkedIn e " +
+    "GitHub) para avaliar a minha submissão e entrar em contato comigo sobre ela.",
 };
 
 export const AVISO_TEXTO = {
@@ -19,6 +19,8 @@ export const LIMITES = {
   email: 254,
   linkedinUrl: 200,
   githubUrl: 200,
-  texto: 20000,
+  telefone: 30,
+  titulo: 160,
+  resumo: 4000,
   link: 500,
 } as const;

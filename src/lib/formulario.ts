@@ -43,6 +43,12 @@ export function ehGithub(valor: string) {
   );
 }
 
+/** Telefone com DDD (e DDI, se tiver): só dígitos, espaços, +, ( ), - e ponto; de 10 a 15 dígitos. */
+export function ehTelefone(valor: string) {
+  const digitos = valor.replace(/\D/g, "").length;
+  return /^[+\d\s().-]+$/.test(valor) && digitos >= 10 && digitos <= 15;
+}
+
 /** Endereço https, sem usuário e senha embutidos. */
 export function ehLinkHttps(valor: string) {
   const url = URL.parse(valor);

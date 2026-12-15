@@ -14,7 +14,7 @@ export default function Parcerias() {
           Sua organização quer apoiar a comunidade? Conte para a gente e entraremos em contato.
         </p>
       </Topo>
-      <main className="mx-auto max-w-200 px-6 pt-4">
+      <main className="mx-auto max-w-200 px-4 pt-4 sm:px-6">
         <Cartao>
           <FormularioParceria />
         </Cartao>
