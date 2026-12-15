@@ -2,7 +2,34 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Barbatana } from "@/components/barbatana";
+import { NadadeiraNaOnda } from "@/components/nadadeira-na-onda";
+import { caminhoDaOnda, ONDAS } from "@/lib/onda";
+
+// Cada tubarão cruza a tela seguindo a onda; os objetos ficam aqui para não reiniciar a animação
+const TUBARAO_A = {
+  tipo: "travessia",
+  de: { fracao: 0, px: -90 },
+  ate: { fracao: 0.36, px: 0 },
+  duracaoMs: 4000,
+  atrasoMs: 0,
+  espelhada: true,
+} as const;
+const TUBARAO_B = {
+  tipo: "travessia",
+  de: { fracao: 1, px: 0 },
+  ate: { fracao: 0.66, px: 0 },
+  duracaoMs: 4000,
+  atrasoMs: 200,
+  espelhada: false,
+} as const;
+const TUBARAO_C = {
+  tipo: "travessia",
+  de: { fracao: 0, px: -60 },
+  ate: { fracao: 0.16, px: 0 },
+  duracaoMs: 4000,
+  atrasoMs: 500,
+  espelhada: true,
+} as const;
 
 // Vale por carregamento da página: navegar de volta ao início não repete a abertura
 let jaMostrada = false;
@@ -79,12 +106,12 @@ export function Abertura() {
         >
           <path
             fill="currentColor"
-            d="M0 40 C 240 56 480 24 720 40 C 960 56 1200 24 1440 40 L1440 80 L0 80 Z"
+            d={caminhoDaOnda(ONDAS.abertura, 80)}
           />
         </svg>
-        <Barbatana className="abertura-nadadeira abertura-nadadeira-a text-fundo" largura={76} altura={64} />
-        <Barbatana className="abertura-nadadeira abertura-nadadeira-b text-fundo" largura={60} altura={50} />
-        <Barbatana className="abertura-nadadeira abertura-nadadeira-c text-fundo" largura={40} altura={34} />
+        <NadadeiraNaOnda onda="abertura" caixa="inset-x-0 -bottom-px h-[90px]" className="text-fundo" largura={76} altura={58} movimento={TUBARAO_A} />
+        <NadadeiraNaOnda onda="abertura" caixa="inset-x-0 -bottom-px h-[90px]" className="text-fundo" largura={60} altura={46} movimento={TUBARAO_B} />
+        <NadadeiraNaOnda onda="abertura" caixa="inset-x-0 -bottom-px h-[90px]" className="text-fundo opacity-55" largura={40} altura={31} movimento={TUBARAO_C} />
       </div>
     </div>
   );
