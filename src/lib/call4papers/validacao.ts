@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  completarEndereco,
   ehGithub,
   emailObrigatorio,
   ehTelefone,
@@ -22,18 +23,18 @@ export const esquemaSubmissao = z
       (v) => v === null || ehTelefone(v),
       "Use um telefone válido, com DDD. Ex.: (81) 91234-5678",
     ),
-    linkedinUrl: opcional(LIMITES.linkedinUrl).refine(
+    linkedinUrl: opcional(LIMITES.linkedinUrl, (t) => completarEndereco(t)).refine(
       (v) => v === null || ehLinkedin(v),
       "Use o endereço completo do perfil, começando com https://www.linkedin.com/",
     ),
-    githubUrl: opcional(LIMITES.githubUrl).refine(
+    githubUrl: opcional(LIMITES.githubUrl, (t) => completarEndereco(t, true)).refine(
       (v) => v === null || ehGithub(v),
       "Use o endereço completo do perfil, começando com https://github.com/",
     ),
     titulo: obrigatorio(LIMITES.titulo, "Informe o título do trabalho."),
     forma: z.preprocess(limpar, z.enum(["resumo", "link"], "Escolha como enviar o conteúdo.")),
     resumo: opcional(LIMITES.resumo),
-    link: opcional(LIMITES.link),
+    link: opcional(LIMITES.link, (t) => completarEndereco(t)),
     maiorDeIdade: marcado("No momento, só recebemos submissões de maiores de 18 anos."),
     autorizaDados: marcado("É preciso autorizar o armazenamento dos dados para enviar."),
     autorizaTexto: marcado("É preciso autorizar o acesso ao texto para enviar."),

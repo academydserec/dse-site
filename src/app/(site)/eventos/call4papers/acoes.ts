@@ -7,6 +7,7 @@ import { buscarChamada, CHAMADA_ATUAL, chamadaAberta } from "@/lib/chamadas";
 import { gravarSubmissao } from "@/lib/call4papers/gravar";
 import { type Erros, validarSubmissao } from "@/lib/call4papers/validacao";
 import { lerSegredoAltcha } from "@/lib/env";
+import { mensagemDeDominio } from "@/lib/dominio-de-email";
 import { ipDoCliente, permitirAcesso } from "@/lib/limite";
 
 export type Estado =
@@ -25,6 +26,10 @@ export async function enviarSubmissao(_anterior: Estado, dados: FormData): Promi
 
   const validacao = validarSubmissao(dados);
   if (!validacao.ok) return erro("Revise os campos destacados.", validacao.erros);
+
+  // O formato pode estar certo e o domínio não existir (ex.: maria@ifos.com): avisa antes do envio
+  const problemaNoEmail = await mensagemDeDominio(validacao.submissao.email);
+  if (problemaNoEmail) return erro("Revise os campos destacados.", { email: problemaNoEmail });
 
   try {
     const db = getDb();

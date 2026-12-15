@@ -45,9 +45,17 @@ describe("validarSubmissao", () => {
 
   it("aceita o GitHub apenas de github.com", () => {
     expect(camposComErro({ githubUrl: "https://github.com/pessoa" })).toEqual([]);
-    for (const githubUrl of ["https://github.com.evil.test/x", "http://github.com/x", "pessoa"]) {
+    for (const githubUrl of ["https://github.com.evil.test/x", "https://gitlab.com/x", "Pessoa Silva"]) {
       expect(camposComErro({ githubUrl })).toEqual(["githubUrl"]);
     }
+  });
+
+  it("completa o endereço em vez de recusar: http, sem https, ou só @usuario", () => {
+    for (const githubUrl of ["http://github.com/x", "github.com/x", "@x", "x"]) {
+      expect(camposComErro({ githubUrl })).toEqual([]);
+    }
+    expect(camposComErro({ linkedinUrl: "linkedin.com/in/maria" })).toEqual([]);
+    expect(camposComErro({ forma: "link", link: "docs.google.com/document/d/1" })).toEqual([]);
   });
 
   it("aceita telefones com DDD em formatos comuns", () => {
@@ -82,7 +90,7 @@ describe("validarSubmissao", () => {
   });
 
   it("recusa links que não sejam https ou tragam senha", () => {
-    for (const link of ["http://exemplo.test/doc", "javascript:alert(1)", "https://a:b@exemplo.test/x"]) {
+    for (const link of ["javascript:alert(1)", "https://a:b@exemplo.test/x", "meu documento"]) {
       expect(camposComErro({ forma: "link", link })).toEqual(["link"]);
     }
   });

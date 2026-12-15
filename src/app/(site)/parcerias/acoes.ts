@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { getDb } from "@/db";
 import { conferirSolucao } from "@/lib/altcha";
 import { lerSegredoAltcha } from "@/lib/env";
+import { mensagemDeDominio } from "@/lib/dominio-de-email";
 import { ipDoCliente, permitirAcesso } from "@/lib/limite";
 import { enviarPedido } from "@/lib/parceria/email";
 import { type Erros, validarPedido } from "@/lib/parceria/validacao";
@@ -18,6 +19,10 @@ const erro = (mensagem: string, erros?: Erros): Estado => ({ situacao: "erro", m
 export async function enviarPedidoDeParceria(_anterior: Estado, dados: FormData): Promise<Estado> {
   const validacao = validarPedido(dados);
   if (!validacao.ok) return erro("Revise os campos destacados.", validacao.erros);
+
+  // O formato pode estar certo e o domínio não existir (ex.: maria@ifos.com): avisa antes do envio
+  const problemaNoEmail = await mensagemDeDominio(validacao.pedido.email);
+  if (problemaNoEmail) return erro("Revise os campos destacados.", { email: problemaNoEmail });
 
   try {
     const db = getDb();

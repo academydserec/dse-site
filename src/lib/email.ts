@@ -18,7 +18,7 @@ export function normalizarEmailDigitado(texto: string) {
   return texto.replace(/\s+/g, "").toLowerCase();
 }
 
-const DOMINIOS_COMUNS = [
+export const DOMINIOS_COMUNS = [
   "gmail.com",
   "hotmail.com",
   "hotmail.com.br",
@@ -63,6 +63,11 @@ export function sugerirEmail(valor: string): string | null {
   const arroba = email.lastIndexOf("@");
   if (arroba < 1) return null;
   const dominio = email.slice(arroba + 1);
+  // Final do endereço errado em qualquer domínio: .con, .cm, .comm, .com.bt, .combr...
+  const final = dominio
+    .replace(/\.(con|cm|vom|xom|comm|copm|clm|ocm)$/, ".com")
+    .replace(/\.(com\.(bt|b|rb|nr)|combr|com\.brr)$/, ".com.br");
+  if (final !== dominio) return `${email.slice(0, arroba)}@${final}`;
   if (dominio.length < 6 || DOMINIOS_COMUNS.includes(dominio)) return null;
 
   let melhor: string | null = null;

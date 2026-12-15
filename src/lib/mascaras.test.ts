@@ -67,3 +67,26 @@ describe("sugerirEmail", () => {
     }
   });
 });
+
+import { completarEndereco } from "./formulario";
+
+describe("completarEndereco", () => {
+  it("completa o https:// e troca http por https", () => {
+    expect(completarEndereco("linkedin.com/in/maria")).toBe("https://linkedin.com/in/maria");
+    expect(completarEndereco("www.linkedin.com/in/maria")).toBe("https://www.linkedin.com/in/maria");
+    expect(completarEndereco("http://github.com/maria")).toBe("https://github.com/maria");
+    expect(completarEndereco("  https://github.com/maria ")).toBe("https://github.com/maria");
+  });
+
+  it("no GitHub, aceita só o usuário (com ou sem @)", () => {
+    expect(completarEndereco("@maria-silva", true)).toBe("https://github.com/maria-silva");
+    expect(completarEndereco("maria", true)).toBe("https://github.com/maria");
+    expect(completarEndereco("maria", false)).toBe("maria");
+  });
+
+  it("deixa como veio o que não parece endereço", () => {
+    expect(completarEndereco("")).toBe("");
+    expect(completarEndereco("meu perfil")).toBe("meu perfil");
+    expect(completarEndereco("javascript:alert(1)")).toBe("javascript:alert(1)");
+  });
+});

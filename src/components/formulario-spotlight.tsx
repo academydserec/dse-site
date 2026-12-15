@@ -5,6 +5,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { enviarProposta, type Estado } from "@/app/(site)/spotlight/acoes";
 import { Campo } from "@/components/campo";
 import { Contador } from "@/components/contador";
+import { aoSairDoEndereco } from "@/components/mascaras";
 import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import {
   AREAS,
@@ -57,7 +58,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   const [estado, acao, enviando] = useActionState<Estado, FormData>(enviarProposta, {
     situacao: "inicial",
   });
-  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined);
+  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined, estado);
   const [tipo, setTipo] = useState("palestrar");
   const [tamanhos, setTamanhos] = useState<Record<string, number>>({});
   const formulario = useRef<HTMLFormElement>(null);
@@ -150,6 +151,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
             type="url"
             placeholder="https://www.linkedin.com/in/seu-perfil"
             maxLength={LIMITES.linkedinUrl}
+            onBlur={aoSairDoEndereco()}
           />
         )}
       </Campo>

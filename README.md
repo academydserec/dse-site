@@ -109,6 +109,10 @@ dos parceiros em `public/parceiros/`.
 ### Anti-spam e limites
 
 - Verificação **ALTCHA** em todos os formulários: cada desafio vale uma única vez.
+- Menos erros de digitação nos formulários: o e-mail fica em minúsculas, sem espaços, com sugestão de
+  correção (`gmial.com`, `.con`, `.combr`) e, no envio, o servidor confere se o domínio existe e recebe
+  e-mail (consulta DNS, `src/lib/dominio-de-email.ts`; se o DNS falhar, deixa passar). Endereços de LinkedIn,
+  GitHub, site e link do documento são completados sozinhos (`https://`, ou `@usuario` no GitHub).
 - Limite de envios por endereço, guardado no banco (`limite_acesso`, `desafio_altcha_usado`), então
   vale para todas as instâncias e sobrevive a reinícios: Call4Papers e Spotlight 5 por hora, Parcerias 3 por hora.
 - O IP vem de `x-vercel-forwarded-for` na Vercel; em servidor próprio, do último valor de

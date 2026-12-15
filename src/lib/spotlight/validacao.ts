@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ehCidadeUf, ehLinkedin, emailObrigatorio, limpar, marcado, obrigatorio, opcional } from "../formulario";
+import { completarEndereco, ehCidadeUf, ehLinkedin, emailObrigatorio, limpar, marcado, obrigatorio, opcional } from "../formulario";
 import { AREAS, FORMATOS, LIMITES, NIVEIS, TIPOS } from "./opcoes";
 
 const chaves = <T extends string>(opcoes: Record<T, string>) => Object.keys(opcoes) as T[];
@@ -11,7 +11,7 @@ export const esquemaProposta = z
   .object({
     nome: obrigatorio(LIMITES.nome, "Informe o seu nome.", 2),
     email: emailObrigatorio(),
-    linkedinUrl: opcional(LIMITES.linkedinUrl).refine(
+    linkedinUrl: opcional(LIMITES.linkedinUrl, (t) => completarEndereco(t)).refine(
       (v) => v === null || ehLinkedin(v),
       "Use o endereço completo do perfil, começando com https://www.linkedin.com/",
     ),
