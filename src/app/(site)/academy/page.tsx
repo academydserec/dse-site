@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Aparecer } from "@/components/aparecer";
 import { TrilhasDaSemana } from "@/components/academy/trilhas-da-semana";
+import { LinkDaConta } from "@/components/academy/link-da-conta";
 import { SecaoDeVagas } from "@/components/academy/secao-de-vagas";
 import { Cartao } from "@/components/cartao";
 import { Topo } from "@/components/topo";
@@ -28,7 +30,7 @@ const PROJETOS = [
   "Mar · Mercado de trabalho das mulheres",
 ];
 
-const GITHUB = LINKS_DA_COMUNIDADE.find((l) => l.nome === "GitHub")?.url ?? "https://github.com/academydserec";
+const GITHUB = "https://github.com/academydserec/";
 const YOUTUBE = LINKS_DA_COMUNIDADE.find((l) => l.nome === "YouTube")?.url ?? "https://www.youtube.com/@dsebrasil";
 
 export default function Academy() {
@@ -51,6 +53,15 @@ export default function Academy() {
               {l.rotulo}
             </a>
           ))}
+          <Suspense
+            fallback={
+              <a className="rounded-full bg-white/10 px-4.5 py-2.5 text-white no-underline" href="/conta/entrar?retorno=%2Facademy">
+                Entrar
+              </a>
+            }
+          >
+            <LinkDaConta />
+          </Suspense>
         </nav>
       </Topo>
 

@@ -1,0 +1,164 @@
+import { eq } from "drizzle-orm";
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import { beforeEach, describe, expect, it } from "vitest";
+import * as schema from "../../db/schema";
+import { criarBancoDeTeste } from "../../test/banco";
+import type { Trilha } from "../trilhas/trilha";
+import type { Vaga } from "../vagas/tratar";
+import { abrirSessao, encerrarSessao, resumoDoToken, usuarioDaSessao } from "./sessao";
+import { alternarVagaSalva, excluirTrilha, idsDasVagasSalvas, listarTrilhas, listarVagasSalvas, MAXIMO_DE_TRILHAS, MAXIMO_DE_VAGAS, removerVagaSalva, salvarTrilha } from "./salvos";
+import { AVISO_DO_PERFIL, entrarComGoogle, excluirPerfil } from "./usuarios";
+
+let db: NodePgDatabase<typeof schema>;
+beforeEach(async () => {
+  db = await criarBancoDeTeste();
+});
+
+const maria = { sub: "g-1", email: "maria@exemplo.com", nome: "Maria" };
+const vaga = (id: number): Vaga => ({
+  id,
+  titulo: `Analista de Dados ${id}`,
+  empresa: "Empresa",
+  local: "Remoto",
+  nivel: "Pleno",
+  stack: ["SQL", "Python"],
+  url: `https://exemplo.gupy.io/job/${id}`,
+  publicadaEm: null,
+});
+const trilha: Trilha = {
+  titulo: "Trilha",
+  resumo: "Resumo",
+  etapas: [1, 2, 3].map((n) => ({
+    titulo: `Etapa ${n}`,
+    semanas: 2,
+    objetivos: ["Objetivo"],
+    ferramentas: ["PostgreSQL"],
+    projeto: { nome: "Projeto", descricao: "Descrição", entregavel: "Entregável" },
+  })),
+};
+
+describe("entrarComGoogle", () => {
+  it("cria o perfil só com o aceite e registra o consentimento com a versão do texto", async () => {
+    const r = await entrarComGoogle(db, maria, true);
+    expect(r).toMatchObject({ ok: true, novo: true });
+    const [aceite] = await db.select().from(schema.consentimento);
+    expect(aceite).toMatchObject({ email: maria.email, finalidade: "perfil_academy", origem: "academy", versaoDoTexto: AVISO_DO_PERFIL.versao });
+    const [u] = await db.select().from(schema.usuario);
+    expect(u.consentimentoId).toBe(aceite.id);
+  });
+
+  it("sem o aceite, não grava nada", async () => {
+    expect(await entrarComGoogle(db, maria, false)).toEqual({ ok: false, motivo: "consentimento" });
+    expect(await db.select().from(schema.usuario)).toHaveLength(0);
+    expect(await db.select().from(schema.consentimento)).toHaveLength(0);
+  });
+
+  it("quem já tem perfil entra sem o aceite e o e-mail e o nome são atualizados", async () => {
+    const primeiro = await entrarComGoogle(db, maria, true);
+    const segundo = await entrarComGoogle(db, { ...maria, email: "maria.nova@exemplo.com", nome: "Maria S." }, false);
+    expect(segundo).toMatchObject({ ok: true, novo: false });
+    expect(segundo.ok && primeiro.ok && segundo.usuarioId).toBe(primeiro.ok && primeiro.usuarioId);
+    const [u] = await db.select().from(schema.usuario);
+    expect(u).toMatchObject({ email: "maria.nova@exemplo.com", nome: "Maria S." });
+    expect(await db.select().from(schema.usuario)).toHaveLength(1);
+  });
+
+  it("duas entradas ao mesmo tempo criam um só perfil", async () => {
+    await Promise.all([entrarComGoogle(db, maria, true), entrarComGoogle(db, maria, true)]);
+    expect(await db.select().from(schema.usuario)).toHaveLength(1);
+  });
+});
+
+describe("sessão", () => {
+  it("abre, encontra a pessoa e encerra; só o resumo do token fica no banco", async () => {
+    const r = await entrarComGoogle(db, maria, true);
+    if (!r.ok) throw new Error("falhou");
+    const token = await abrirSessao(db, r.usuarioId);
+    expect((await usuarioDaSessao(db, token))?.email).toBe(maria.email);
+    const [linha] = await db.select().from(schema.sessaoUsuario);
+    expect(linha.tokenHash).toBe(resumoDoToken(token));
+    expect(linha.tokenHash).not.toBe(token);
+    await encerrarSessao(db, token);
+    expect(await usuarioDaSessao(db, token)).toBeNull();
+  });
+
+  it("recusa token desconhecido, vazio ou sessão vencida", async () => {
+    const r = await entrarComGoogle(db, maria, true);
+    if (!r.ok) throw new Error("falhou");
+    const token = await abrirSessao(db, r.usuarioId);
+    expect(await usuarioDaSessao(db, "outro")).toBeNull();
+    expect(await usuarioDaSessao(db, "")).toBeNull();
+    await db.update(schema.sessaoUsuario).set({ expiraEm: new Date(Date.now() - 1000) });
+    expect(await usuarioDaSessao(db, token)).toBeNull();
+  });
+});
+
+describe("vagas e trilhas salvas", () => {
+  async function pessoa(sub = "g-1", email = "maria@exemplo.com") {
+    const r = await entrarComGoogle(db, { sub, email, nome: "N" }, true);
+    if (!r.ok) throw new Error("falhou");
+    return r.usuarioId;
+  }
+
+  it("salva e tira a vaga, guardando uma cópia", async () => {
+    const id = await pessoa();
+    expect(await alternarVagaSalva(db, id, vaga(10))).toEqual({ salva: true });
+    expect(await idsDasVagasSalvas(db, id)).toEqual([10]);
+    const [copia] = await listarVagasSalvas(db, id);
+    expect(copia).toMatchObject({ titulo: "Analista de Dados 10", stack: ["SQL", "Python"], url: "https://exemplo.gupy.io/job/10" });
+    expect(await alternarVagaSalva(db, id, vaga(10))).toEqual({ salva: false });
+    expect(await idsDasVagasSalvas(db, id)).toEqual([]);
+  });
+
+  it("limita o número de vagas e de trilhas por pessoa", async () => {
+    const id = await pessoa();
+    for (let i = 1; i <= MAXIMO_DE_VAGAS; i++) await alternarVagaSalva(db, id, vaga(i));
+    expect(await alternarVagaSalva(db, id, vaga(999))).toEqual({ erro: "limite" });
+    for (let i = 0; i < MAXIMO_DE_TRILHAS; i++) await salvarTrilha(db, id, { vagaId: null, area: "ia", trilha });
+    expect(await salvarTrilha(db, id, { vagaId: null, area: "ia", trilha })).toEqual({ erro: "limite" });
+  });
+
+  it("cada pessoa só mexe nas próprias vagas e trilhas", async () => {
+    const a = await pessoa("g-1", "a@exemplo.com");
+    const b = await pessoa("g-2", "b@exemplo.com");
+    await alternarVagaSalva(db, a, vaga(1));
+    await removerVagaSalva(db, b, 1);
+    expect(await idsDasVagasSalvas(db, a)).toEqual([1]);
+    const salva = await salvarTrilha(db, a, { vagaId: 1, area: "ia", trilha });
+    if (!("id" in salva)) throw new Error("falhou");
+    await excluirTrilha(db, b, salva.id);
+    expect(await listarTrilhas(db, a)).toHaveLength(1);
+    await excluirTrilha(db, a, salva.id);
+    expect(await listarTrilhas(db, a)).toHaveLength(0);
+  });
+
+  it("excluir o perfil apaga tudo da pessoa e encerra o aceite, sem mexer nos outros", async () => {
+    const a = await pessoa("g-1", "a@exemplo.com");
+    const b = await pessoa("g-2", "b@exemplo.com");
+    for (const p of [a, b]) {
+      await alternarVagaSalva(db, p, vaga(1));
+      await salvarTrilha(db, p, { vagaId: 1, area: "ia", trilha });
+      await abrirSessao(db, p);
+    }
+    await excluirPerfil(db, a);
+    expect(await db.select().from(schema.usuario).where(eq(schema.usuario.id, a))).toHaveLength(0);
+    expect(await db.select().from(schema.vagaSalva)).toHaveLength(1);
+    expect(await db.select().from(schema.trilhaSalva)).toHaveLength(1);
+    expect(await db.select().from(schema.sessaoUsuario)).toHaveLength(1);
+    const aceites = await db.select().from(schema.consentimento);
+    expect(aceites.find((c) => c.email === "a@exemplo.com")?.revogadoEm).not.toBeNull();
+    expect(aceites.find((c) => c.email === "b@exemplo.com")?.revogadoEm).toBeNull();
+  });
+});
+
+describe("perfil profissional", () => {
+  it("guarda o nível e as ferramentas e devolve na sessão (base do match)", async () => {
+    const { salvarPerfilProfissional } = await import("./usuarios");
+    const r = await entrarComGoogle(db, { sub: "g-9", email: "p@exemplo.com", nome: "P" }, true);
+    if (!r.ok) throw new Error("falhou");
+    expect((await usuarioDaSessao(db, await abrirSessao(db, r.usuarioId)))).toMatchObject({ nivel: null, stacks: [] });
+    await salvarPerfilProfissional(db, r.usuarioId, { nivel: "Pleno", stacks: ["SQL", "Python"] });
+    const token = await abrirSessao(db, r.usuarioId);
+    expect(await usuarioDaSessao(db, token)).toMatchObject({ nivel: "Pleno", stacks: ["SQL", "Python"] });
+  });
+});

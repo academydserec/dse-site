@@ -1,7 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useState, useTransition } from "react";
+import { alternarVaga } from "@/app/(site)/conta/acoes";
+import { EtiquetaDeMatch } from "@/components/conta/vaga-salva";
+import { calcularMatch, type PerfilProfissional } from "@/lib/conta/match";
 import type { Nivel, Vaga } from "@/lib/vagas/tratar";
+
+/** O que a lista sabe sobre quem está vendo: se está logada, o perfil e as vagas que já salvou. */
+export type Acesso = { logado: boolean; perfil: PerfilProfissional; salvas: number[] };
+export const ACESSO_ANONIMO: Acesso = { logado: false, perfil: { nivel: null, stacks: [] }, salvas: [] };
 
 const FILTROS: ("Todas" | Nivel)[] = ["Todas", "Estágio", "Júnior", "Pleno", "Sênior"];
 const POR_PAGINA = 10;
@@ -14,9 +22,34 @@ function dataCurta(iso: string | null) {
 }
 
 /** Vagas com filtro por nível. A candidatura acontece sempre na página da Gupy. */
-export function ListaDeVagas({ vagas, emailDeDenuncia }: { vagas: Vaga[]; emailDeDenuncia: string }) {
+export function ListaDeVagas({
+  vagas,
+  emailDeDenuncia,
+  acesso = ACESSO_ANONIMO,
+}: {
+  vagas: Vaga[];
+  emailDeDenuncia: string;
+  acesso?: Acesso;
+}) {
   const [nivel, setNivel] = useState<(typeof FILTROS)[number]>("Todas");
   const [mostrar, setMostrar] = useState(POR_PAGINA);
+  const [salvas, setSalvas] = useState(new Set(acesso.salvas));
+  const [aviso, setAviso] = useState("");
+  const [salvando, iniciar] = useTransition();
+
+  function alternar(id: number) {
+    setAviso("");
+    iniciar(async () => {
+      const r = await alternarVaga(id);
+      if ("erro" in r) return setAviso(r.erro);
+      setSalvas((atual) => {
+        const novo = new Set(atual);
+        if (r.salva) novo.add(id);
+        else novo.delete(id);
+        return novo;
+      });
+    });
+  }
 
   const filtradas = vagas.filter((v) => nivel === "Todas" || v.nivel === nivel);
   const visiveis = filtradas.slice(0, mostrar);
@@ -68,6 +101,11 @@ export function ListaDeVagas({ vagas, emailDeDenuncia }: { vagas: Vaga[]; emailD
               </span>
               <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
                 <h3 className="text-[1.1875rem] font-bold wrap-break-word">{v.titulo}</h3>
+                {acesso.logado && (
+                  <div>
+                    <EtiquetaDeMatch percentual={calcularMatch(acesso.perfil, v).percentual} />
+                  </div>
+                )}
                 <p className="text-sm text-texto-secundario">
                   {v.empresa} · {v.local} · {v.nivel}
                   {dataCurta(v.publicadaEm) && ` · publicada em ${dataCurta(v.publicadaEm)}`}
@@ -79,6 +117,26 @@ export function ListaDeVagas({ vagas, emailDeDenuncia }: { vagas: Vaga[]; emailD
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-5">
+                {acesso.logado ? (
+                  <button
+                    type="button"
+                    aria-pressed={salvas.has(v.id)}
+                    disabled={salvando}
+                    onClick={() => alternar(v.id)}
+                    className={`min-h-11 cursor-pointer rounded-full border border-azul px-5 py-2.5 font-semibold disabled:opacity-60 ${
+                      salvas.has(v.id) ? "bg-azul-suave" : "bg-white"
+                    }`}
+                  >
+                    {salvas.has(v.id) ? "Salva" : "Salvar"}
+                  </button>
+                ) : (
+                  <Link
+                    className="min-h-11 rounded-full border border-azul px-5 py-2.5 font-semibold no-underline"
+                    href="/conta/entrar?retorno=%2Facademy%23vagas"
+                  >
+                    Salvar
+                  </Link>
+                )}
                 <a
                   className="py-2.5 text-sm text-texto-secundario"
                   href={`mailto:${emailDeDenuncia}?subject=${encodeURIComponent(`Denúncia da vaga ${v.id} (Gupy)`)}`}
@@ -97,6 +155,17 @@ export function ListaDeVagas({ vagas, emailDeDenuncia }: { vagas: Vaga[]; emailD
             </li>
           ))}
         </ul>
+      )}
+
+      {aviso && (
+        <p className="text-red-700" role="alert">
+          {aviso}
+        </p>
+      )}
+      {acesso.logado && salvas.size > 0 && (
+        <p className="text-sm">
+          <Link href="/conta#salvas">Ver minhas {salvas.size} vagas salvas e criar trilhas</Link>
+        </p>
       )}
 
       {filtradas.length > visiveis.length && (
