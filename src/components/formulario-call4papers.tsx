@@ -4,8 +4,8 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarSubmissao, type Estado } from "@/app/(site)/eventos/call4papers/acoes";
 import { Campo } from "@/components/campo";
+import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { AVISO_DADOS, AVISO_TEXTO, LIMITES } from "@/lib/call4papers/avisos";
-import { mensagemDeEmail } from "@/lib/email";
 
 const botao =
   "inline-block cursor-pointer rounded-full bg-azul px-6 py-3 font-semibold text-white disabled:cursor-wait disabled:opacity-60";
@@ -31,7 +31,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   });
   const [forma, setForma] = useState("resumo");
   const [tamanhos, setTamanhos] = useState<Record<string, number>>({});
-  const [erroDeEmail, setErroDeEmail] = useState<string | null>(null);
+  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined);
   // Atualiza o contador do campo a cada tecla
   const contar = (nome: string) => ({
     onInput: (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -79,12 +79,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
         // Avisa do e-mail na hora, sem gastar a verificação anti-spam nem esperar o servidor
-        const problema = mensagemDeEmail(String(dados.get("email") ?? ""));
-        if (problema) {
-          setErroDeEmail(problema);
-          evento.currentTarget.querySelector<HTMLElement>("#email")?.focus();
-          return;
-        }
+        if (!email.conferir(evento.currentTarget, dados)) return;
         startTransition(() => acao(dados));
       }}
     >
@@ -98,7 +93,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
           <input {...a} {...contar("nome")} autoComplete="name" maxLength={LIMITES.nome} required />
         )}
       </Campo>
-      <Campo nome="email" rotulo="E-mail" erro={erroDeEmail ?? erros.email}>
+      <Campo nome="email" rotulo="E-mail" erro={email.erro}>
         {(a) => (
           <input
             {...a}
@@ -107,8 +102,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
             placeholder="nome@exemplo.com"
             maxLength={LIMITES.email}
             required
-            onBlur={(e) => setErroDeEmail(mensagemDeEmail(e.currentTarget.value))}
-            onInput={(e) => erroDeEmail && setErroDeEmail(mensagemDeEmail(e.currentTarget.value))}
+            {...email.propsDoCampo}
           />
         )}
       </Campo>
