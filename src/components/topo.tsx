@@ -1,5 +1,5 @@
 import { Cabecalho } from "@/components/cabecalho";
-import { Barbatana } from "@/components/barbatana";
+import { NadadeiraNaOnda } from "@/components/nadadeira-na-onda";
 import { Onda } from "@/components/onda";
 
 /** Faixa azul do início de cada página: navegação, título e uma onda até o conteúdo. */
@@ -15,10 +15,19 @@ export function Topo({
       </section>
       <div className="relative">
         <Onda className={corDaOnda} />
-        <Barbatana
-          className={`nadadeira-nada nadadeira-espelhada pointer-events-none absolute bottom-11 left-[38%] ${corDaOnda}`}
+        <NadadeiraNaOnda
+          onda="principal"
+          caixa="inset-x-0 top-0 h-[72px]"
+          className={corDaOnda}
           largura={76}
           altura={58}
+          movimento={{
+            tipo: "vaiEVem",
+            ancora: 0.38,
+            distancia: 90,
+            distanciaCurta: 20,
+            periodoMs: 18000,
+          }}
         />
       </div>
     </div>

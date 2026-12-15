@@ -1,3 +1,5 @@
+import { caminhoDaOnda, ONDAS } from "@/lib/onda";
+
 /** Divisória ondulada entre seções. A cor vem do texto (ex.: `text-white`). */
 export function Onda({ className = "", invertida = false }: { className?: string; invertida?: boolean }) {
   return (
@@ -12,7 +14,7 @@ export function Onda({ className = "", invertida = false }: { className?: string
         d={
           invertida
             ? "M0 0 L1440 0 L1440 36 C 1200 -8 960 78 700 52 C 440 26 220 -4 0 46 Z"
-            : "M0 38 C 220 92 460 4 720 30 C 980 56 1200 96 1440 34 L1440 81 L0 81 Z"
+            : caminhoDaOnda(ONDAS.principal, 81)
         }
       />
     </svg>

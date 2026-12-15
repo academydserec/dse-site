@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Barbatana } from "@/components/barbatana";
+import { NadadeiraNaOnda } from "@/components/nadadeira-na-onda";
 import { Onda } from "@/components/onda";
 import { LINKS_DA_COMUNIDADE } from "@/lib/conteudo";
 
@@ -8,10 +8,13 @@ export function Rodape() {
     <div className="mt-12">
       <div className="relative">
         <Onda className="text-marinho" />
-        <Barbatana
-          className="nadadeira-espelhada pointer-events-none absolute bottom-11 left-[40%] text-marinho"
+        <NadadeiraNaOnda
+          onda="principal"
+          caixa="inset-x-0 top-0 h-[72px]"
+          className="text-marinho"
           largura={56}
           altura={43}
+          movimento={{ tipo: "fixo", ancora: 0.4 }}
         />
       </div>
       <footer className="bg-linear-to-b from-marinho to-azul text-azul-gelo">
