@@ -26,6 +26,7 @@ export const LINKS_DA_COMUNIDADE = [
   { nome: "GitHub", url: "https://github.com/academydserec" },
   { nome: "LinkedIn", url: "https://www.linkedin.com/company/dse-community/" },
   { nome: "Medium", url: "https://medium.com/dse-brasil" },
+  { nome: "YouTube", url: "https://www.youtube.com/@dsebrasil" },
 ];
 
 export const FOTOS_DATA_TALKS = [

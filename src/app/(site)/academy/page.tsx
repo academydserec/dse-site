@@ -18,6 +18,7 @@ const SUBMENU = [
   { href: "#vagas", rotulo: "Vagas" },
   { href: "#trilhas", rotulo: "Trilhas com IA" },
   { href: "#projetos", rotulo: "Projetos" },
+  { href: "#videos", rotulo: "Vídeos" },
   { href: "/spotlight", rotulo: "Spotlight" },
 ];
 
@@ -28,6 +29,7 @@ const PROJETOS = [
 ];
 
 const GITHUB = LINKS_DA_COMUNIDADE.find((l) => l.nome === "GitHub")?.url ?? "https://github.com/academydserec";
+const YOUTUBE = LINKS_DA_COMUNIDADE.find((l) => l.nome === "YouTube")?.url ?? "https://www.youtube.com/@dsebrasil";
 
 export default function Academy() {
   if (!RECURSOS.academy) notFound();
@@ -101,6 +103,23 @@ export default function Academy() {
               rel="noopener noreferrer"
             >
               Quero contribuir
+            </a>
+          </section>
+        </Aparecer>
+
+        <Aparecer>
+          <section id="videos" className="flex scroll-mt-6 flex-col items-start gap-4 rounded-cartao bg-white p-6 shadow-cartao sm:p-10">
+            <h2 className="text-[1.875rem] font-bold">Vídeos</h2>
+            <p className="text-texto-secundario">
+              Palestras e conteúdos da comunidade no canal da DSE no YouTube.
+            </p>
+            <a
+              className="rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
+              href={YOUTUBE}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver o canal no YouTube
             </a>
           </section>
         </Aparecer>
