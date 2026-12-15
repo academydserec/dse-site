@@ -14,7 +14,13 @@ export function Rodape() {
           className="text-marinho"
           largura={56}
           altura={43}
-          movimento={{ tipo: "fixo", ancora: 0.4 }}
+          movimento={{
+            tipo: "vaiEVem",
+            ancora: 0.5,
+            distancia: 110,
+            distanciaCurta: 24,
+            periodoMs: 22000,
+          }}
         />
       </div>
       <footer className="bg-linear-to-b from-marinho to-azul text-azul-gelo">
