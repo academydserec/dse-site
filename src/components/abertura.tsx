@@ -57,6 +57,7 @@ export function Abertura() {
           <Image
             className="h-auto w-full"
             src="/brand/dse-logo.png"
+            unoptimized
             alt="DSE — Data Science Engineering Community"
             width={744}
             height={128}

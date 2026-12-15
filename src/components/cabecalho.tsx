@@ -9,6 +9,7 @@ export function Cabecalho() {
         <Image
           className="h-auto w-44 sm:w-58"
           src="/brand/dse-logo.png"
+            unoptimized
           alt="DSE — Data Science Engineering Community"
           width={232}
           height={40}

@@ -15,12 +15,12 @@ export const AVISO_TEXTO = {
 };
 
 export const LIMITES = {
-  nome: 120,
+  nome: 80,
   email: 254,
   linkedinUrl: 200,
   githubUrl: 200,
   telefone: 30,
   titulo: 160,
-  resumo: 4000,
+  resumo: 2000,
   link: 500,
 } as const;

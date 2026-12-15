@@ -5,9 +5,19 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { enviarSubmissao, type Estado } from "@/app/(site)/eventos/call4papers/acoes";
 import { Campo } from "@/components/campo";
 import { AVISO_DADOS, AVISO_TEXTO, LIMITES } from "@/lib/call4papers/avisos";
+import { mensagemDeEmail } from "@/lib/email";
 
 const botao =
   "inline-block cursor-pointer rounded-full bg-azul px-6 py-3 font-semibold text-white disabled:cursor-wait disabled:opacity-60";
+
+/** Contador "n/limite": fica vermelho perto do limite. */
+function Contador({ atual, maximo }: { atual: number; maximo: number }) {
+  return (
+    <span className={atual >= maximo * 0.9 ? "font-semibold text-red-700" : undefined}>
+      {atual}/{maximo}
+    </span>
+  );
+}
 
 export function FormularioCall4Papers() {
   const [envio, setEnvio] = useState(0);
@@ -20,6 +30,15 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
     situacao: "inicial",
   });
   const [forma, setForma] = useState("resumo");
+  const [tamanhos, setTamanhos] = useState<Record<string, number>>({});
+  const [erroDeEmail, setErroDeEmail] = useState<string | null>(null);
+  // Atualiza o contador do campo a cada tecla
+  const contar = (nome: string) => ({
+    onInput: (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const tamanho = e.currentTarget.value.length;
+      setTamanhos((t) => ({ ...t, [nome]: tamanho }));
+    },
+  });
   const formulario = useRef<HTMLFormElement>(null);
   const confirmacao = useRef<HTMLDivElement>(null);
 
@@ -59,15 +78,38 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       onSubmit={(evento) => {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
+        // Avisa do e-mail na hora, sem gastar a verificação anti-spam nem esperar o servidor
+        const problema = mensagemDeEmail(String(dados.get("email") ?? ""));
+        if (problema) {
+          setErroDeEmail(problema);
+          evento.currentTarget.querySelector<HTMLElement>("#email")?.focus();
+          return;
+        }
         startTransition(() => acao(dados));
       }}
     >
-      <Campo nome="nome" rotulo="Nome" erro={erros.nome}>
-        {(a) => <input {...a} autoComplete="name" maxLength={LIMITES.nome} required />}
-      </Campo>
-      <Campo nome="email" rotulo="E-mail" erro={erros.email}>
+      <Campo
+        nome="nome"
+        rotulo="Nome"
+        erro={erros.nome}
+        dica={<Contador atual={tamanhos.nome ?? 0} maximo={LIMITES.nome} />}
+      >
         {(a) => (
-          <input {...a} type="email" autoComplete="email" maxLength={LIMITES.email} required />
+          <input {...a} {...contar("nome")} autoComplete="name" maxLength={LIMITES.nome} required />
+        )}
+      </Campo>
+      <Campo nome="email" rotulo="E-mail" erro={erroDeEmail ?? erros.email}>
+        {(a) => (
+          <input
+            {...a}
+            type="email"
+            autoComplete="email"
+            placeholder="nome@exemplo.com"
+            maxLength={LIMITES.email}
+            required
+            onBlur={(e) => setErroDeEmail(mensagemDeEmail(e.currentTarget.value))}
+            onInput={(e) => erroDeEmail && setErroDeEmail(mensagemDeEmail(e.currentTarget.value))}
+          />
         )}
       </Campo>
       <Campo nome="telefone" rotulo="Telefone ou WhatsApp (opcional)" erro={erros.telefone}>
@@ -104,8 +146,13 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         )}
       </Campo>
 
-      <Campo nome="titulo" rotulo="Título do trabalho" erro={erros.titulo}>
-        {(a) => <input {...a} maxLength={LIMITES.titulo} required />}
+      <Campo
+        nome="titulo"
+        rotulo="Título do trabalho"
+        erro={erros.titulo}
+        dica={<Contador atual={tamanhos.titulo ?? 0} maximo={LIMITES.titulo} />}
+      >
+        {(a) => <input {...a} {...contar("titulo")} maxLength={LIMITES.titulo} required />}
       </Campo>
 
       <fieldset className="flex flex-col gap-2">
@@ -123,7 +170,10 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
               name="forma"
               value={valor}
               checked={forma === valor}
-              onChange={() => setForma(valor)}
+              onChange={() => {
+                setForma(valor);
+                setTamanhos((t) => ({ ...t, resumo: 0 }));
+              }}
             />
             {rotulo}
           </label>
@@ -131,8 +181,13 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       </fieldset>
 
       {forma === "resumo" ? (
-        <Campo nome="resumo" rotulo="Resumo" erro={erros.resumo}>
-          {(a) => <textarea {...a} rows={10} maxLength={LIMITES.resumo} />}
+        <Campo
+          nome="resumo"
+          rotulo="Resumo"
+          erro={erros.resumo}
+          dica={<Contador atual={tamanhos.resumo ?? 0} maximo={LIMITES.resumo} />}
+        >
+          {(a) => <textarea {...a} {...contar("resumo")} rows={10} maxLength={LIMITES.resumo} />}
         </Campo>
       ) : (
         <Campo nome="link" rotulo="Link do documento" erro={erros.link}>

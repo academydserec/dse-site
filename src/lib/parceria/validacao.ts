@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ehLinkHttps, limpar, marcado, obrigatorio, opcional } from "../formulario";
+import { ehLinkHttps, emailObrigatorio, limpar, marcado, obrigatorio, opcional } from "../formulario";
 
 export const TIPOS_DE_PARCEIRO = {
   empresa: "Empresa",
@@ -22,10 +22,7 @@ export const esquemaPedido = z.object({
     z.enum(Object.keys(TIPOS_DE_PARCEIRO) as [keyof typeof TIPOS_DE_PARCEIRO], "Escolha uma opção."),
   ),
   contato: obrigatorio(LIMITES.contato, "Informe o seu nome.", 2),
-  email: z.preprocess(
-    (v) => limpar(v).toLowerCase(),
-    z.email("Informe um e-mail válido.").max(LIMITES.email, "E-mail longo demais."),
-  ),
+  email: emailObrigatorio(),
   telefone: opcional(LIMITES.telefone),
   site: opcional(LIMITES.site).refine(
     (v) => v === null || ehLinkHttps(v),

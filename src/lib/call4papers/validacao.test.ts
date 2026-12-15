@@ -87,6 +87,23 @@ describe("validarSubmissao", () => {
     }
   });
 
+  it("limita o nome a 80 caracteres", () => {
+    expect(camposComErro({ nome: "a".repeat(80) })).toEqual([]);
+    expect(camposComErro({ nome: "a".repeat(81) })).toEqual(["nome"]);
+  });
+
+  it("explica o erro quando o e-mail não tem @", () => {
+    for (const [email, trecho] of [
+      ["semarroba", "precisa conter @"],
+      ["pessoa@exemplo", "e-mail válido"],
+      ["", "Informe o seu e-mail"],
+    ]) {
+      const resultado = validar({ email });
+      expect(resultado.ok).toBe(false);
+      if (!resultado.ok) expect(resultado.erros.email).toContain(trecho);
+    }
+  });
+
   it("exige maioridade e as duas autorizações", () => {
     expect(camposComErro({ maiorDeIdade: "", autorizaDados: "", autorizaTexto: "" })).toEqual([
       "autorizaDados",
@@ -96,7 +113,7 @@ describe("validarSubmissao", () => {
   });
 
   it("limita o tamanho do título e do resumo e aceita apenas LinkedIn no perfil", () => {
-    expect(camposComErro({ titulo: "a".repeat(161), resumo: "a".repeat(4001) })).toEqual([
+    expect(camposComErro({ titulo: "a".repeat(161), resumo: "a".repeat(2001) })).toEqual([
       "resumo",
       "titulo",
     ]);

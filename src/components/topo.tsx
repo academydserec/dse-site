@@ -16,9 +16,9 @@ export function Topo({
       <div className="relative">
         <Onda className={corDaOnda} />
         <Barbatana
-          className={`nadadeira-nada nadadeira-espelhada pointer-events-none absolute bottom-12 left-[38%] ${corDaOnda}`}
-          largura={52}
-          altura={44}
+          className={`nadadeira-nada nadadeira-espelhada pointer-events-none absolute bottom-11 left-[38%] ${corDaOnda}`}
+          largura={76}
+          altura={58}
         />
       </div>
     </div>

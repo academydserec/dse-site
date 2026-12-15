@@ -5,6 +5,8 @@ type Props = Readonly<{
   nome: string;
   rotulo: string;
   erro?: string;
+  /** Texto de apoio abaixo do campo, como o contador de caracteres. */
+  dica?: React.ReactNode;
   children: (atributos: {
     id: string;
     name: string;
@@ -15,7 +17,7 @@ type Props = Readonly<{
 }>;
 
 /** Rótulo, controle e mensagem de erro ligados entre si para leitores de tela. */
-export function Campo({ nome, rotulo, erro, children }: Props) {
+export function Campo({ nome, rotulo, erro, dica, children }: Props) {
   const idDoErro = `${nome}-erro`;
   return (
     <div className="flex flex-col gap-1">
@@ -29,6 +31,7 @@ export function Campo({ nome, rotulo, erro, children }: Props) {
         "aria-invalid": Boolean(erro),
         "aria-describedby": erro ? idDoErro : undefined,
       })}
+      {dica && <div className="text-right text-xs text-texto-secundario">{dica}</div>}
       {erro && (
         <p className="text-sm text-red-700" id={idDoErro}>
           {erro}

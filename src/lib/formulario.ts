@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { mensagemDeEmail } from "./email";
 
 // O PostgreSQL não aceita o caractere nulo; o navegador envia quebras como CRLF
 export const limpar = (valor: unknown) =>
@@ -42,6 +43,20 @@ export function ehGithub(valor: string) {
     (url.hostname === "github.com" || url.hostname === "www.github.com")
   );
 }
+
+/** E-mail obrigatório, em minúsculas, com mensagem clara (ex.: quando falta o @). */
+export const emailObrigatorio = () =>
+  z.preprocess(
+    (v) => limpar(v).toLowerCase(),
+    z
+      .string()
+      .superRefine((valor, ctx) => {
+        const mensagem = mensagemDeEmail(valor);
+        if (mensagem) ctx.addIssue({ code: "custom", message: mensagem });
+      })
+      // O formato final fica a cargo do zod, que cobre casos que a regra simples não pega
+      .pipe(z.email("Informe um e-mail válido, como nome@exemplo.com.")),
+  );
 
 /** Telefone com DDD (e DDI, se tiver): só dígitos, espaços, +, ( ), - e ponto; de 10 a 15 dígitos. */
 export function ehTelefone(valor: string) {
