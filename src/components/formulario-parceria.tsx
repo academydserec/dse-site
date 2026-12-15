@@ -4,6 +4,7 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarPedidoDeParceria, type Estado } from "@/app/(site)/parcerias/acoes";
 import { Campo } from "@/components/campo";
+import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { LIMITES, TIPOS_DE_PARCEIRO } from "@/lib/parceria/validacao";
 
 const botao =
@@ -19,6 +20,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   const [estado, acao, enviando] = useActionState<Estado, FormData>(enviarPedidoDeParceria, {
     situacao: "inicial",
   });
+  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined);
   const formulario = useRef<HTMLFormElement>(null);
   const confirmacao = useRef<HTMLDivElement>(null);
 
@@ -58,6 +60,8 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       onSubmit={(evento) => {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
+        // Avisa do e-mail na hora, sem gastar a verificação anti-spam nem esperar o servidor
+        if (!email.conferir(evento.currentTarget, dados)) return;
         startTransition(() => acao(dados));
       }}
     >
@@ -79,9 +83,17 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       <Campo nome="contato" rotulo="Seu nome" erro={erros.contato}>
         {(a) => <input {...a} autoComplete="name" maxLength={LIMITES.contato} required />}
       </Campo>
-      <Campo nome="email" rotulo="E-mail" erro={erros.email}>
+      <Campo nome="email" rotulo="E-mail" erro={email.erro}>
         {(a) => (
-          <input {...a} type="email" autoComplete="email" maxLength={LIMITES.email} required />
+          <input
+            {...a}
+            type="email"
+            autoComplete="email"
+            placeholder="nome@exemplo.com"
+            maxLength={LIMITES.email}
+            required
+            {...email.propsDoCampo}
+          />
         )}
       </Campo>
       <Campo nome="telefone" rotulo="Telefone ou WhatsApp (opcional)" erro={erros.telefone}>

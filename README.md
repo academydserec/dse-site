@@ -76,6 +76,24 @@ Textos, fundadores e links ficam em `src/lib/conteudo.ts`; as fotos, em `public/
 - O aviso de privacidade em `src/lib/spotlight/opcoes.ts` é **provisório**. Não publique
   sem a validação jurídica.
 
+## Limites dos formulários
+
+Os limites ficam em `LIMITES` (`src/lib/call4papers/avisos.ts` e `src/lib/parceria/validacao.ts`) e valem
+no navegador (`maxLength` e contador) e no servidor, que é quem decide.
+
+| Campo | Call4Papers | Parcerias |
+|---|---|---|
+| Nome | 2 a 80 caracteres | 2 a 120 (organização e contato) |
+| E-mail | até 254, precisa de `@` e formato válido | igual |
+| Telefone (opcional) | 10 a 15 dígitos, com DDD | até 30 caracteres |
+| LinkedIn / GitHub (opcionais) | https do próprio site, até 200 | site: https, até 200 |
+| Título | 1 a 160 | não tem |
+| Resumo | até 2.000, ou link | mensagem até 2.000 |
+| Link do documento | https, sem usuário e senha, até 500 | não tem |
+
+- **E-mail errado:** o aviso aparece na hora (ao sair do campo e ao tentar enviar), nos dois formulários.
+- Até 5 envios por hora por endereço no Call4Papers e 3 nas parcerias, com verificação anti-spam.
+
 ## Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de

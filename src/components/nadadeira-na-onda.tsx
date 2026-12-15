@@ -43,7 +43,8 @@ export function NadadeiraNaOnda({
   movimento,
   largura,
   altura,
-  afundamento = 3,
+  afundamento = 4,
+  saia = 14,
   className = "",
 }: Readonly<{
   onda: NomeDaOnda;
@@ -54,6 +55,8 @@ export function NadadeiraNaOnda({
   altura: number;
   /** Quanto a base afunda na água, em px. */
   afundamento?: number;
+  /** Prolongamento da base para dentro da água, em px: cobre brechas sobre a onda. */
+  saia?: number;
   /** Cor (texto) e opacidade da nadadeira. */
   className?: string;
 }>) {
@@ -159,6 +162,9 @@ export function NadadeiraNaOnda({
     };
   }, [onda, movimento, largura, altura, afundamento]);
 
+  // A saia é proporcional ao desenho: altura px correspondem a 52 unidades
+  const unidadesDaSaia = Math.round((saia / altura) * 52);
+
   return (
     <div ref={caixaRef} aria-hidden="true" className={`pointer-events-none absolute ${caixa}`}>
       <div
@@ -169,13 +175,14 @@ export function NadadeiraNaOnda({
           left: 0,
           top: 0,
           width: largura,
-          height: altura,
-          transformOrigin: "50% 100%",
+          height: altura + saia,
+          // Gira em torno do centro da base da nadadeira (a saia fica abaixo desse ponto)
+          transformOrigin: `50% ${altura}px`,
           visibility: "hidden",
           willChange: "transform",
         }}
       >
-        <Barbatana largura={largura} altura={altura} />
+        <Barbatana largura={largura} altura={altura + saia} saia={unidadesDaSaia} />
       </div>
     </div>
   );
