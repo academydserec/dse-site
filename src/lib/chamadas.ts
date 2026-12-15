@@ -3,6 +3,7 @@
 export const CHAMADAS = {
   "pgday-recife-2027": {
     nome: "PGDay Recife 2027",
+    logo: { src: "/brand/postgresql.png", alt: "Logo do PostgreSQL", largura: 540, altura: 557 },
     // Formato do prazo: "2027-01-15T23:59:00-03:00" (fim do dia, horário de Recife)
     prazoFinal: "2027-01-15T23:59:00-03:00" as string | null,
     divulgacaoDosAprovados: null as string | null,
