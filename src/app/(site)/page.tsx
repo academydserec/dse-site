@@ -56,7 +56,7 @@ export default function Inicio() {
 
       <section id="comunidade" className="scroll-mt-4 bg-white">
         <div className="mx-auto flex max-w-280 flex-wrap items-center gap-12 px-6 pb-18 pt-10">
-          <div className="flex min-w-80 flex-1 flex-col gap-4.5">
+          <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-4.5">
             <h2 className="text-[2.125rem] font-bold">O que é a DSE</h2>
             <p className="text-[1.0625rem]">
               Uma comunidade educacional de dados, nascida em Recife, que reúne pessoas de todos
@@ -70,7 +70,7 @@ export default function Inicio() {
               </p>
             </div>
           </div>
-          <div className="fundo-marca flex min-w-80 flex-[1_1_30rem] flex-col gap-4.5 rounded-[3.5rem_3.5rem_3.5rem_0.75rem] p-7 text-white sm:p-13">
+          <div className="fundo-marca flex min-w-0 flex-[1_1_30rem] flex-col gap-4.5 rounded-[3.5rem_3.5rem_3.5rem_0.75rem] p-7 text-white sm:p-13">
             <h2 className="text-[1.625rem] font-bold">Manifesto</h2>
             <p className="text-lg">
               Na DSE, independente do seu nível na área de dados, cada pessoa encontra um novo
@@ -157,7 +157,7 @@ export default function Inicio() {
               height={logoDaChamada.altura}
             />
           </div>
-          <div className="flex min-w-80 flex-1 flex-col items-start gap-2.5">
+          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-2.5">
             <p className="rounded-full bg-azul-suave px-3.5 py-1 text-[0.8125rem] font-semibold text-azul">
               Chamada de trabalhos
             </p>
@@ -184,7 +184,7 @@ export default function Inicio() {
               <span className="text-xs">nov</span>
             </div>
           </div>
-          <div className="flex min-w-80 flex-1 flex-col items-start gap-1.5">
+          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-1.5">
             <p className="text-sm font-semibold text-texto-secundario">
               Edição passada · 28 nov 2026 · presencial
             </p>
@@ -209,7 +209,7 @@ export default function Inicio() {
               <span className="text-xs">ago</span>
             </div>
           </div>
-          <div className="flex min-w-80 flex-1 flex-col items-start gap-1.5">
+          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-1.5">
             <p className="text-sm font-semibold text-texto-secundario">
               Edição passada · 22 ago 2026
             </p>
@@ -246,11 +246,11 @@ export default function Inicio() {
               height={667}
             />
           </Aparecer>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {FOTOS_DATA_TALKS.map((f, i) => (
               <Aparecer
                 atraso={i * 140}
-                className="overflow-hidden rounded-2xl shadow-cartao"
+                className="overflow-hidden rounded-2xl shadow-cartao last:col-span-2 sm:last:col-span-1"
                 key={f.src}
               >
                 <Image

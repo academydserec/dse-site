@@ -19,10 +19,13 @@ const prazo = prazoFinal
   : null;
 
 const PASSOS = [
-  { titulo: "Seus dados", texto: "Nome, e-mail e, se quiser, o seu LinkedIn e o seu GitHub." },
+  {
+    titulo: "Seus dados",
+    texto: "Nome, e-mail, telefone e, se quiser, o seu LinkedIn e o seu GitHub.",
+  },
   {
     titulo: "Seu trabalho",
-    texto: "Escreva o texto aqui ou envie o link de um documento com o acesso liberado.",
+    texto: "Dê um título e escreva o resumo aqui, ou envie o link do documento completo com o acesso liberado.",
   },
   {
     titulo: "Autorizações",
@@ -79,7 +82,7 @@ export default function Call4Papers() {
         </div>
       </Topo>
 
-      <main className="mx-auto flex max-w-200 flex-col gap-8 px-6 pt-4">
+      <main className="mx-auto flex max-w-200 flex-col gap-8 px-4 pt-4 sm:px-6">
         <ol className="grid gap-4 sm:grid-cols-3">
           {PASSOS.map((p, i) => (
             <Aparecer como="li" atraso={i * 120} key={p.titulo} className="flex">

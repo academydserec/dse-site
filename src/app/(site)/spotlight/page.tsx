@@ -17,7 +17,7 @@ export default function Spotlight() {
           Proponha um tema ou uma palestra para os eventos remotos da comunidade.
         </p>
       </Topo>
-      <main className="mx-auto max-w-200 px-6 pt-4">
+      <main className="mx-auto max-w-200 px-4 pt-4 sm:px-6">
         <Cartao>
           <FormularioSpotlight />
         </Cartao>

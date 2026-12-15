@@ -49,7 +49,7 @@ export function Abertura() {
 
   return (
     <div className={`abertura ${fase === "saindo" ? "abertura-saindo" : ""}`} onClick={fechar}>
-      <div className="fundo-marca relative flex h-screen max-h-215 flex-col items-center justify-center gap-10 overflow-hidden pb-12">
+      <div className="fundo-marca relative flex h-dvh max-h-215 flex-col items-center justify-center gap-10 overflow-hidden pb-12">
         <div
           className="abertura-logo w-[min(440px,78vw)] py-6"
           onMouseMove={() => Date.now() - inicio.current > 900 && fechar()}
