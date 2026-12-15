@@ -1,5 +1,6 @@
-import type { FormEvent } from "react";
+import type { FocusEvent, FormEvent } from "react";
 import { normalizarEmailDigitado } from "@/lib/email";
+import { completarEndereco } from "@/lib/formulario";
 import { formatarTelefone, posicaoDoCursor } from "@/lib/telefone";
 
 /** Reescreve o campo mantendo o cursor no mesmo ponto, contado em dígitos ou caracteres úteis. */
@@ -28,3 +29,12 @@ export function aoDigitarEmail(e: FormEvent<HTMLInputElement>) {
   const novoCursor = normalizarEmailDigitado(antes.slice(0, cursor)).length;
   reescrever(campo, depois, novoCursor);
 }
+
+/** Ao sair do campo, completa o endereço (https://, ou o link do GitHub a partir de @usuario). */
+export const aoSairDoEndereco =
+  (github = false) =>
+  (e: FocusEvent<HTMLInputElement>) => {
+    const campo = e.currentTarget;
+    const completo = completarEndereco(campo.value, github);
+    if (completo !== campo.value) campo.value = completo;
+  };

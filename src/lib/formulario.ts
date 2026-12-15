@@ -16,9 +16,24 @@ export const obrigatorio = (maximo: number, mensagem: string, minimo = 1) =>
       .max(maximo, `Use no máximo ${maximo} caracteres.`),
   );
 
-export const opcional = (maximo: number) =>
+/**
+ * Aceita o endereço do jeito que a pessoa costuma digitar: sem https://, com http:// ou, no GitHub,
+ * só o usuário (@usuario). Devolve o endereço completo; o que não parece endereço fica como veio.
+ */
+export function completarEndereco(valor: string, github = false) {
+  const texto = valor.trim();
+  if (!texto) return texto;
+  if (github && /^@?[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(texto)) {
+    return `https://github.com/${texto.replace(/^@/, "")}`;
+  }
+  if (/^http:\/\//i.test(texto)) return texto.replace(/^http:/i, "https:");
+  if (/^[a-z][a-z0-9+.-]*:/i.test(texto)) return texto;
+  return /^[^\s/]+\.[^\s/]{2,}/.test(texto) ? `https://${texto}` : texto;
+}
+
+export const opcional = (maximo: number, preparar: (texto: string) => string = (t) => t) =>
   z.preprocess(
-    limpar,
+    (v) => preparar(limpar(v)),
     z
       .string()
       .max(maximo, `Use no máximo ${maximo} caracteres.`)

@@ -44,7 +44,9 @@ describe("validarPedido", () => {
   });
 
   it("só aceita site com https e tipos conhecidos", () => {
-    expect(camposComErro({ site: "http://exemplo.test" })).toEqual(["site"]);
+    expect(camposComErro({ site: "meu instagram" })).toEqual(["site"]);
+    expect(camposComErro({ site: "http://exemplo.test" })).toEqual([]); // vira https://
+    expect(camposComErro({ site: "exemplo.test" })).toEqual([]); // ganha https://
     expect(camposComErro({ site: "https://instagram.com/exemplo" })).toEqual([]);
     expect(camposComErro({ tipo: "outro" })).toEqual(["tipo"]);
   });

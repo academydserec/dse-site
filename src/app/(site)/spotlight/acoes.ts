@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { getDb } from "@/db";
 import { conferirSolucao } from "@/lib/altcha";
 import { lerSegredoAltcha } from "@/lib/env";
+import { mensagemDeDominio } from "@/lib/dominio-de-email";
 import { ipDoCliente, permitirAcesso } from "@/lib/limite";
 import { RECURSOS } from "@/lib/recursos";
 import { gravarProposta } from "@/lib/spotlight/gravar";
@@ -21,6 +22,10 @@ export async function enviarProposta(_anterior: Estado, dados: FormData): Promis
 
   const validacao = validarProposta(dados);
   if (!validacao.ok) return erro("Revise os campos destacados.", validacao.erros);
+
+  // O formato pode estar certo e o domínio não existir (ex.: maria@ifos.com): avisa antes do envio
+  const problemaNoEmail = await mensagemDeDominio(validacao.proposta.email);
+  if (problemaNoEmail) return erro("Revise os campos destacados.", { email: problemaNoEmail });
 
   try {
     const db = getDb();

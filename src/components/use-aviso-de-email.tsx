@@ -9,9 +9,18 @@ import { mensagemDeEmail, sugerirEmail } from "@/lib/email";
  * - sugere o domínio certo quando parece um erro de digitação (gmial.com → gmail.com).
  * `aviso`: `undefined` = ainda não conferido; `null` = ok; texto = o problema.
  */
-export function useAvisoDeEmail(erroDoServidor?: string) {
+export function useAvisoDeEmail(erroDoServidor?: string, respostaDoServidor?: unknown) {
   const [aviso, setAviso] = useState<string | null | undefined>(undefined);
   const [sugestao, setSugestao] = useState<string | null>(null);
+  // Cada resposta nova do servidor volta a valer sobre o aviso local (ex.: "domínio não encontrado")
+  const [respostaVista, setRespostaVista] = useState(respostaDoServidor);
+  if (respostaDoServidor !== respostaVista) {
+    setRespostaVista(respostaDoServidor);
+    if (erroDoServidor) {
+      setAviso(undefined);
+      setSugestao(null);
+    }
+  }
 
   const conferir = (valor: string) => {
     const problema = mensagemDeEmail(valor);
@@ -24,11 +33,15 @@ export function useAvisoDeEmail(erroDoServidor?: string) {
     /** Mensagem a mostrar no campo. Depois que a pessoa mexe, vale só o aviso local. */
     erro: aviso === undefined ? erroDoServidor : (aviso ?? undefined),
     propsDoCampo: {
-      onBlur: (e: FocusEvent<HTMLInputElement>) => conferir(e.currentTarget.value),
+      onBlur: (e: FocusEvent<HTMLInputElement>) => {
+        // Erro vindo do servidor continua até a pessoa mexer no campo
+        if (aviso === undefined && erroDoServidor) return;
+        conferir(e.currentTarget.value);
+      },
       onInput: (e: FormEvent<HTMLInputElement>) => {
         aoDigitarEmail(e);
         setSugestao(null);
-        if (aviso !== undefined) setAviso(mensagemDeEmail(e.currentTarget.value));
+        if (aviso !== undefined || erroDoServidor) setAviso(mensagemDeEmail(e.currentTarget.value));
       },
     },
     /** "Você quis dizer ...?", com um botão que aplica a correção. */

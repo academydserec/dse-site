@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ehLinkHttps, emailObrigatorio, limpar, marcado, obrigatorio, opcional } from "../formulario";
+import { ehLinkHttps, emailObrigatorio, limpar, marcado, obrigatorio, opcional, completarEndereco } from "../formulario";
 
 export const TIPOS_DE_PARCEIRO = {
   empresa: "Empresa",
@@ -24,7 +24,7 @@ export const esquemaPedido = z.object({
   contato: obrigatorio(LIMITES.contato, "Informe o seu nome.", 2),
   email: emailObrigatorio(),
   telefone: opcional(LIMITES.telefone),
-  site: opcional(LIMITES.site).refine(
+  site: opcional(LIMITES.site, (t) => completarEndereco(t)).refine(
     (v) => v === null || ehLinkHttps(v),
     "Use o endereço completo, começando com https://",
   ),

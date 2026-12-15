@@ -5,7 +5,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { enviarSubmissao, type Estado } from "@/app/(site)/eventos/call4papers/acoes";
 import { Campo } from "@/components/campo";
 import { Contador } from "@/components/contador";
-import { aoDigitarTelefone } from "@/components/mascaras";
+import { aoDigitarTelefone, aoSairDoEndereco } from "@/components/mascaras";
 import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { AVISO_DADOS, AVISO_TEXTO, LIMITES } from "@/lib/call4papers/avisos";
 
@@ -24,7 +24,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   });
   const [forma, setForma] = useState("resumo");
   const [tamanhos, setTamanhos] = useState<Record<string, number>>({});
-  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined);
+  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined, estado);
   // Atualiza o contador do campo a cada tecla
   const contar = (nome: string) => ({
     onInput: (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -123,6 +123,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
             type="url"
             placeholder="https://www.linkedin.com/in/seu-perfil"
             maxLength={LIMITES.linkedinUrl}
+            onBlur={aoSairDoEndereco()}
           />
         )}
       </Campo>
@@ -134,6 +135,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
             type="url"
             placeholder="https://github.com/seu-usuario"
             maxLength={LIMITES.githubUrl}
+            onBlur={aoSairDoEndereco(true)}
           />
         )}
       </Campo>
@@ -189,6 +191,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
               type="url"
               placeholder="https://docs.google.com/..."
               maxLength={LIMITES.link}
+              onBlur={aoSairDoEndereco()}
             />
           )}
         </Campo>

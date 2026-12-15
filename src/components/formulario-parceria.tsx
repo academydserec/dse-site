@@ -4,7 +4,7 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarPedidoDeParceria, type Estado } from "@/app/(site)/parcerias/acoes";
 import { Campo } from "@/components/campo";
-import { aoDigitarTelefone } from "@/components/mascaras";
+import { aoDigitarTelefone, aoSairDoEndereco } from "@/components/mascaras";
 import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { LIMITES, TIPOS_DE_PARCEIRO } from "@/lib/parceria/validacao";
 
@@ -21,7 +21,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   const [estado, acao, enviando] = useActionState<Estado, FormData>(enviarPedidoDeParceria, {
     situacao: "inicial",
   });
-  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined);
+  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined, estado);
   const formulario = useRef<HTMLFormElement>(null);
   const confirmacao = useRef<HTMLDivElement>(null);
 
@@ -116,7 +116,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       </Campo>
       <Campo nome="site" rotulo="Site ou Instagram (opcional)" erro={erros.site}>
         {(a) => (
-          <input {...a} type="url" placeholder="https://" maxLength={LIMITES.site} />
+          <input {...a} type="url" placeholder="https://" maxLength={LIMITES.site} onBlur={aoSairDoEndereco()} />
         )}
       </Campo>
       <Campo nome="mensagem" rotulo="Como você quer apoiar a DSE?" erro={erros.mensagem}>
