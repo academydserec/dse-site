@@ -3,6 +3,8 @@ import {
   boolean,
   check,
   index,
+  integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -53,6 +55,7 @@ export const finalidadeConsentimento = pgEnum("finalidade_consentimento", [
   "avaliar_proposta",
   "acesso_ao_texto",
   "novidades_por_email",
+  "perfil_academy",
 ]);
 export const origemConsentimento = pgEnum("origem_consentimento", [
   "spotlight",
@@ -60,6 +63,7 @@ export const origemConsentimento = pgEnum("origem_consentimento", [
   "newsletter",
   "even3",
   "call4papers",
+  "academy",
 ]);
 
 export const parceiro = pgTable("parceiro", {
@@ -231,3 +235,77 @@ export const desafioAltchaUsado = pgTable(
   },
   (t) => [index("desafio_altcha_expira_idx").on(t.expiraEm)],
 );
+
+// Perfil da Academy: entra só com a conta Google. Guardamos o mínimo (identificador do Google,
+// e-mail e nome) e a prova do aceite do aviso de privacidade.
+export const usuario = pgTable(
+  "usuario",
+  {
+    id: id(),
+    googleSub: text("google_sub").notNull().unique(),
+    email: text("email").notNull(),
+    nome: text("nome").notNull(),
+    consentimentoId: uuid("consentimento_id").references(() => consentimento.id),
+    criadoEm: criadoEm(),
+    ultimoAcessoEm: instante("ultimo_acesso_em"),
+  },
+  (t) => [
+    index("usuario_email_idx").on(t.email),
+    check("usuario_email_minusculo", sql`${t.email} = lower(${t.email})`),
+  ],
+).enableRLS();
+
+// Só o resumo do que a pessoa tem aberto no navegador; o token em si nunca é guardado
+export const sessaoUsuario = pgTable(
+  "sessao_usuario",
+  {
+    id: id(),
+    tokenHash: text("token_hash").notNull().unique(),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => usuario.id, { onDelete: "cascade" }),
+    expiraEm: instante("expira_em").notNull(),
+    criadoEm: criadoEm(),
+  },
+  (t) => [index("sessao_usuario_usuario_idx").on(t.usuarioId)],
+).enableRLS();
+
+// Vaga salva: guarda uma cópia do que foi exibido, porque a vaga some da Gupy quando expira
+export const vagaSalva = pgTable(
+  "vaga_salva",
+  {
+    id: id(),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => usuario.id, { onDelete: "cascade" }),
+    vagaId: integer("vaga_id").notNull(),
+    titulo: text("titulo").notNull(),
+    empresa: text("empresa").notNull(),
+    local: text("local").notNull(),
+    nivel: text("nivel").notNull(),
+    stack: text("stack").array().notNull().default(sql`'{}'::text[]`),
+    url: text("url").notNull(),
+    salvaEm: instante("salva_em").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("vaga_salva_unica").on(t.usuarioId, t.vagaId),
+    check("vaga_salva_url_https", sql`${t.url} like 'https://%'`),
+  ],
+).enableRLS();
+
+export const trilhaSalva = pgTable(
+  "trilha_salva",
+  {
+    id: id(),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => usuario.id, { onDelete: "cascade" }),
+    // Vaga que inspirou a trilha, quando houver
+    vagaId: integer("vaga_id"),
+    area: text("area").notNull(),
+    titulo: text("titulo").notNull(),
+    conteudo: jsonb("conteudo").notNull(),
+    criadaEm: instante("criada_em").notNull().defaultNow(),
+  },
+  (t) => [index("trilha_salva_usuario_idx").on(t.usuarioId, t.criadaEm)],
+).enableRLS();
