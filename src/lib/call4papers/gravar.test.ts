@@ -16,8 +16,10 @@ const submissao: Submissao = {
   nome: "Pessoa de Teste",
   email: "pessoa@exemplo.test",
   linkedinUrl: null,
+  telefone: "(81) 91234-5678",
   githubUrl: null,
-  texto: "Um texto",
+  titulo: "Um título",
+  resumo: "Um resumo",
   textoUrl: null,
   maiorDeIdade: true,
   autorizaDados: true,
@@ -44,6 +46,9 @@ describe("gravarSubmissao", () => {
     expect(porFinalidade.acesso_ao_texto.versaoDoTexto).toBe(AVISO_TEXTO.versao);
     expect(gravada).toMatchObject({
       chamada: "pgday-recife-2027",
+      titulo: "Um título",
+      texto: "Um resumo",
+      telefone: "(81) 91234-5678",
       status: "enviada",
       consentimentoDadosId: porFinalidade.avaliar_proposta.id,
       consentimentoTextoId: porFinalidade.acesso_ao_texto.id,
@@ -54,7 +59,7 @@ describe("gravarSubmissao", () => {
     await gravarSubmissao(db, submissao, "pgday-recife-2027");
     await gravarSubmissao(
       db,
-      { ...submissao, texto: null, textoUrl: "https://github.com/pessoa/texto" },
+      { ...submissao, resumo: null, textoUrl: "https://github.com/pessoa/texto" },
       "pgday-recife-2027",
     );
 
@@ -66,7 +71,7 @@ describe("gravarSubmissao", () => {
     await expect(
       gravarSubmissao(db, { ...submissao, textoUrl: "https://github.com/x" }, "pgday-recife-2027"),
     ).rejects.toThrow();
-    await expect(gravarSubmissao(db, { ...submissao, texto: null }, "pgday-recife-2027")).rejects.toThrow();
+    await expect(gravarSubmissao(db, { ...submissao, resumo: null }, "pgday-recife-2027")).rejects.toThrow();
     expect(await db.select().from(schema.consentimento)).toHaveLength(0);
   });
 });

@@ -178,9 +178,12 @@ export const submissaoCall4papers = pgTable(
     chamada: text("chamada").notNull(),
     nome: text("nome").notNull(),
     email: text("email").notNull(),
+    telefone: text("telefone"),
     linkedinUrl: text("linkedin_url"),
-    texto: text("texto"),
     githubUrl: text("github_url"),
+    titulo: text("titulo").notNull(),
+    // Resumo escrito no formulário (a coluna manteve o nome original); nulo quando veio um link
+    texto: text("texto"),
     textoUrl: text("texto_url"),
     maiorDeIdade: boolean("maior_de_idade").notNull(),
     status: statusProposta("status").notNull().default("enviada"),
@@ -195,6 +198,7 @@ export const submissaoCall4papers = pgTable(
   },
   (t) => [
     index("submissao_chamada_status_idx").on(t.chamada, t.status),
+    check("submissao_titulo_tamanho", sql`char_length(${t.titulo}) between 1 and 160`),
     check("submissao_texto_ou_link", sql`(${t.texto} is null) <> (${t.textoUrl} is null)`),
     check("submissao_texto_tamanho", sql`${t.texto} is null or char_length(${t.texto}) between 1 and 20000`),
     check("submissao_link_https", sql`${t.textoUrl} is null or ${t.textoUrl} like 'https://%'`),

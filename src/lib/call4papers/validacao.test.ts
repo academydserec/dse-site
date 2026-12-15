@@ -4,10 +4,12 @@ import { validarSubmissao } from "./validacao";
 const valida = {
   nome: "Pessoa de Teste",
   email: "  Pessoa@Exemplo.COM ",
+  telefone: "",
   linkedinUrl: "",
   githubUrl: "",
-  forma: "texto",
-  texto: "Primeira linha\r\nSegunda linha",
+  titulo: "  Um título  ",
+  forma: "resumo",
+  resumo: "Primeira linha\r\nSegunda linha",
   link: "",
   maiorDeIdade: "on",
   autorizaDados: "on",
@@ -28,12 +30,14 @@ const camposComErro = (mudancas: Record<string, string>) => {
 };
 
 describe("validarSubmissao", () => {
-  it("aceita o texto por extenso e normaliza os campos", () => {
+  it("aceita título e resumo, e normaliza os campos", () => {
     const resultado = validar();
     expect(resultado.ok && resultado.submissao).toMatchObject({
       email: "pessoa@exemplo.com",
-      texto: "Primeira linha\nSegunda linha",
+      titulo: "Um título",
+      resumo: "Primeira linha\nSegunda linha",
       textoUrl: null,
+      telefone: null,
       linkedinUrl: null,
       githubUrl: null,
     });
@@ -46,20 +50,34 @@ describe("validarSubmissao", () => {
     }
   });
 
-  it("aceita um link e descarta o texto digitado", () => {
+  it("aceita telefones com DDD em formatos comuns", () => {
+    for (const telefone of ["(81) 91234-5678", "81912345678", "+55 81 91234-5678", "081 3333-4444"]) {
+      expect(camposComErro({ telefone })).toEqual([]);
+    }
+  });
+
+  it("recusa telefones inválidos", () => {
+    for (const telefone of ["123", "abc", "(81) 9123", "81 91234-5678 ramal 9", "9".repeat(16), "81<script>"]) {
+      expect(camposComErro({ telefone })).toEqual(["telefone"]);
+    }
+  });
+
+  it("aceita um link e descarta o resumo digitado, mantendo o título", () => {
     const resultado = validar({
       forma: "link",
       link: "https://docs.google.com/document/d/abc",
-      texto: "sobra",
+      resumo: "sobra",
     });
     expect(resultado.ok && resultado.submissao).toMatchObject({
-      texto: null,
+      titulo: "Um título",
+      resumo: null,
       textoUrl: "https://docs.google.com/document/d/abc",
     });
   });
 
-  it("exige o conteúdo da forma escolhida", () => {
-    expect(camposComErro({ texto: " " })).toEqual(["texto"]);
+  it("exige título e o conteúdo da forma escolhida", () => {
+    expect(camposComErro({ titulo: " " })).toEqual(["titulo"]);
+    expect(camposComErro({ resumo: " " })).toEqual(["resumo"]);
     expect(camposComErro({ forma: "link", link: "" })).toEqual(["link"]);
   });
 
@@ -77,8 +95,11 @@ describe("validarSubmissao", () => {
     ]);
   });
 
-  it("limita o tamanho do texto e aceita apenas LinkedIn no perfil", () => {
-    expect(camposComErro({ texto: "a".repeat(20001) })).toEqual(["texto"]);
+  it("limita o tamanho do título e do resumo e aceita apenas LinkedIn no perfil", () => {
+    expect(camposComErro({ titulo: "a".repeat(161), resumo: "a".repeat(4001) })).toEqual([
+      "resumo",
+      "titulo",
+    ]);
     expect(camposComErro({ linkedinUrl: "https://linkedin.com.evil.test/x" })).toEqual([
       "linkedinUrl",
     ]);

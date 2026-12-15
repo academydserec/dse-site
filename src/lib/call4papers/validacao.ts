@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   ehGithub,
+  ehTelefone,
   ehLinkedin,
   ehLinkHttps,
   limpar,
@@ -19,6 +20,10 @@ export const esquemaSubmissao = z
       (v) => limpar(v).toLowerCase(),
       z.email("Informe um e-mail válido.").max(LIMITES.email, "E-mail longo demais."),
     ),
+    telefone: opcional(LIMITES.telefone).refine(
+      (v) => v === null || ehTelefone(v),
+      "Use um telefone válido, com DDD. Ex.: (81) 91234-5678",
+    ),
     linkedinUrl: opcional(LIMITES.linkedinUrl).refine(
       (v) => v === null || ehLinkedin(v),
       "Use o endereço completo do perfil, começando com https://www.linkedin.com/",
@@ -27,16 +32,17 @@ export const esquemaSubmissao = z
       (v) => v === null || ehGithub(v),
       "Use o endereço completo do perfil, começando com https://github.com/",
     ),
-    forma: z.preprocess(limpar, z.enum(["texto", "link"], "Escolha como enviar o texto.")),
-    texto: opcional(LIMITES.texto),
+    titulo: obrigatorio(LIMITES.titulo, "Informe o título do trabalho."),
+    forma: z.preprocess(limpar, z.enum(["resumo", "link"], "Escolha como enviar o conteúdo.")),
+    resumo: opcional(LIMITES.resumo),
     link: opcional(LIMITES.link),
     maiorDeIdade: marcado("No momento, só recebemos submissões de maiores de 18 anos."),
     autorizaDados: marcado("É preciso autorizar o armazenamento dos dados para enviar."),
     autorizaTexto: marcado("É preciso autorizar o acesso ao texto para enviar."),
   })
-  .refine((s) => s.forma !== "texto" || s.texto !== null, {
-    path: ["texto"],
-    message: "Escreva o texto.",
+  .refine((s) => s.forma !== "resumo" || s.resumo !== null, {
+    path: ["resumo"],
+    message: "Escreva o resumo.",
     ...quando,
   })
   .refine((s) => s.forma !== "link" || (s.link !== null && ehLinkHttps(s.link)), {
@@ -45,9 +51,9 @@ export const esquemaSubmissao = z
     ...quando,
   })
   // Só vale o que corresponde à forma escolhida
-  .transform(({ forma, texto, link, ...resto }) => ({
+  .transform(({ forma, resumo, link, ...resto }) => ({
     ...resto,
-    texto: forma === "texto" ? texto : null,
+    resumo: forma === "resumo" ? resumo : null,
     textoUrl: forma === "link" ? link : null,
   }));
 
