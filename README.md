@@ -55,7 +55,8 @@ src/
       page.tsx              início: Somos a DSE, Eventos e Parceiros
       eventos/call4papers/  formulário do Call4Papers
       parcerias/            formulário "Seja parceiro"
-      spotlight/, academy/  desligados (404)
+      spotlight/            Spotlight: proposta de tema ou palestra
+      academy/              desligado (404)
     admin/                  área restrita, desligada (404)
     api/health/             verificação de saúde (testa o banco)
     api/altcha/             desafio anti-spam dos formulários
@@ -72,8 +73,8 @@ public/                     marca (brand), fotos e logos dos parceiros
 
 ## O que está no ar
 
-`src/lib/recursos.ts` liga e desliga páginas: desligada = 404 e envio recusado. Hoje só **Somos a DSE**,
-**Eventos**, **Call4Papers** e **Parcerias** estão ligados.
+`src/lib/recursos.ts` liga e desliga páginas: desligada = 404 e envio recusado. Hoje estão ligados
+**Somos a DSE**, **Eventos**, **Call4Papers**, **Spotlight** e **Parcerias**; a Academy segue desligada.
 
 Textos, founders, parceiros e links ficam em `src/lib/conteudo.ts`; fotos em `public/fotos/` e logos
 dos parceiros em `public/parceiros/`.
@@ -88,6 +89,17 @@ dos parceiros em `public/parceiros/`.
 - As submissões vão para `submissao_call4papers`. Os textos de autorização em
   `src/lib/call4papers/avisos.ts` são **provisórios** (dependem de validação jurídica).
 
+### Spotlight
+
+- `/spotlight`: qualquer pessoa propõe uma palestra ou sugere um tema para os eventos remotos, em fluxo contínuo (sem prazo).
+- Campos: nome, e-mail, LinkedIn e cidade/UF (opcionais), nível, tipo (palestrar ou sugerir tema), área,
+  formato e disponibilidade (só para quem vai palestrar), título e resumo; confirma a idade e autoriza o uso
+  dos dados. Marcar "receber novidades por e-mail" é opcional e só então vira um registro de consentimento.
+- As propostas vão para `proposta_palestra`; as autorizações, para `consentimento` (`origem = spotlight`),
+  cada uma com a versão do texto aceito. Os textos em `src/lib/spotlight/opcoes.ts` são **provisórios**.
+- Mesmas proteções do Call4Papers: validação no servidor, verificação ALTCHA e limite de 5 envios por hora
+  por endereço. Hoje as propostas só são lidas pelo banco.
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`
@@ -98,7 +110,7 @@ dos parceiros em `public/parceiros/`.
 
 - Verificação **ALTCHA** em todos os formulários: cada desafio vale uma única vez.
 - Limite de envios por endereço, guardado no banco (`limite_acesso`, `desafio_altcha_usado`), então
-  vale para todas as instâncias e sobrevive a reinícios: Call4Papers 5 por hora, Parcerias 3 por hora.
+  vale para todas as instâncias e sobrevive a reinícios: Call4Papers e Spotlight 5 por hora, Parcerias 3 por hora.
 - O IP vem de `x-vercel-forwarded-for` na Vercel; em servidor próprio, do último valor de
   `X-Forwarded-For` (a aplicação só pode ficar acessível pelo proxy).
 
@@ -107,15 +119,16 @@ dos parceiros em `public/parceiros/`.
 Os limites ficam em `LIMITES` (`src/lib/call4papers/avisos.ts` e `src/lib/parceria/validacao.ts`) e
 valem no navegador (`maxLength` e contador) e no servidor, que é quem decide.
 
-| Campo | Call4Papers | Parcerias |
-|---|---|---|
-| Nome | 2 a 80 caracteres | 2 a 120 (organização e contato) |
-| E-mail | até 254, precisa de `@` e formato válido | igual |
-| Telefone (opcional) | 10 a 15 dígitos, com DDD | até 30 caracteres |
-| LinkedIn / GitHub (opcionais) | https do próprio site, até 200 | site: https, até 200 |
-| Título | 1 a 160 | não tem |
-| Resumo | até 2.000, ou link | mensagem até 2.000 |
-| Link do documento | https, sem usuário e senha, até 500 | não tem |
+| Campo | Call4Papers | Spotlight | Parcerias |
+|---|---|---|---|
+| Nome | 2 a 80 caracteres | 2 a 80 | 2 a 120 (organização e contato) |
+| E-mail | até 254, precisa de `@` e formato válido | igual | igual |
+| Telefone (opcional) | 10 a 15 dígitos, com DDD | não tem | até 30 caracteres |
+| LinkedIn / GitHub (opcionais) | https do próprio site, até 200 | só LinkedIn | site: https, até 200 |
+| Cidade e UF (opcional) | não tem | letras, UF existente, até 80 | não tem |
+| Título | 1 a 160 | 1 a 160 | não tem |
+| Resumo | até 2.000, ou link | até 2.000 | mensagem até 2.000 |
+| Link do documento | https, sem usuário e senha, até 500 | não tem | não tem |
 
 - **E-mail:** fica em minúsculas e sem espaços enquanto se digita; avisa na hora quando está errado
   (ao sair do campo e ao tentar enviar); sugere o domínio certo quando parece erro de digitação

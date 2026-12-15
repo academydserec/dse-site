@@ -30,20 +30,26 @@ export const FORMATOS: Record<Valor<typeof schema.formatoProposta>, string> = {
 };
 
 export const LIMITES = {
-  nome: 120,
+  nome: 80,
   email: 254,
   linkedinUrl: 200,
   cidadeUf: 80,
   disponibilidade: 300,
   titulo: 160,
-  resumo: 4000,
+  resumo: 2000,
 } as const;
 
 // PROVISÓRIO: o texto e a base legal dependem de validação jurídica.
 // Alterou o texto? Mude também a versão, que fica registrada no consentimento.
 export const AVISO_DE_PRIVACIDADE = {
-  versao: "spotlight-rascunho-1",
+  versao: "spotlight-rascunho-2",
   texto:
-    "Autorizo a DSE a usar os dados deste formulário para avaliar a minha proposta " +
-    "e entrar em contato comigo sobre ela.",
+    "Autorizo a DSE a armazenar os meus dados pessoais (nome, e-mail, LinkedIn e cidade) para " +
+    "avaliar a minha proposta e entrar em contato comigo sobre ela.",
+};
+
+// Opcional: só vira registro de consentimento se a pessoa marcar
+export const AVISO_NOVIDADES = {
+  versao: "spotlight-novidades-rascunho-1",
+  texto: "Quero receber novidades de eventos e cursos da DSE por e-mail (opcional).",
 };

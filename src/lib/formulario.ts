@@ -64,6 +64,21 @@ export function ehTelefone(valor: string) {
   return /^[+\d\s().-]+$/.test(valor) && digitos >= 10 && digitos <= 15;
 }
 
+const UFS = new Set([
+  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
+  "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+]);
+
+/** "Recife", "Recife - PE", "Recife/PE" ou "São José do Rio Preto, SP": sem números, UF existente. */
+export function ehCidadeUf(valor: string) {
+  const texto = valor.trim();
+  if (texto.length < 2) return false;
+  // Palavras separadas por espaço ou hífen colado nas letras; a UF vem depois de "-", "," ou "/"
+  const partes = /^(\p{L}[\p{L}.'’]*(?:[\s-]\p{L}[\p{L}.'’]*)*)\s*(?:[-,/]\s*([A-Za-z]{2}))?$/u.exec(texto);
+  if (!partes) return false;
+  return !partes[2] || UFS.has(partes[2].toUpperCase());
+}
+
 /** Endereço https, sem usuário e senha embutidos. */
 export function ehLinkHttps(valor: string) {
   const url = URL.parse(valor);
