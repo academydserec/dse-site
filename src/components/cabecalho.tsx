@@ -11,8 +11,8 @@ export function Cabecalho() {
           src="/brand/dse-logo.png"
             unoptimized
           alt="DSE — Data Science Engineering Community"
-          width={232}
-          height={40}
+          width={1642}
+          height={271}
           preload
         />
       </Link>
