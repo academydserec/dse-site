@@ -1,5 +1,5 @@
 {
-  "id": "a447e2fe-e37b-4eeb-a6a6-99327672c8be",
+  "id": "c70e0d4e-58cc-4eda-af36-dc7c407c1e81",
   "prevId": "aaaaf988-16fc-4f93-8876-4a60931b9425",
   "version": "7",
   "dialect": "postgresql",
@@ -953,6 +953,19 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "nivel": {
+          "name": "nivel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "stacks": {
+          "name": "stacks",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
         },
         "consentimento_id": {
           "name": "consentimento_id",

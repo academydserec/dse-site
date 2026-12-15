@@ -245,6 +245,9 @@ export const usuario = pgTable(
     googleSub: text("google_sub").notNull().unique(),
     email: text("email").notNull(),
     nome: text("nome").notNull(),
+    // Perfil profissional, preenchido pela própria pessoa: base do "match" com as vagas salvas
+    nivel: text("nivel"),
+    stacks: text("stacks").array().notNull().default(sql`'{}'::text[]`),
     consentimentoId: uuid("consentimento_id").references(() => consentimento.id),
     criadoEm: criadoEm(),
     ultimoAcessoEm: instante("ultimo_acesso_em"),

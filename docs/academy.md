@@ -48,3 +48,34 @@ trilhas (em abas). Não há banco nem chamada externa nas visitas.
 
 A chave **nunca** vai para o Git. A rotina usa o token do próprio Actions (`GITHUB_TOKEN`) para gravar na `main`
 e disparar o deploy.
+
+## Perfil (login com Google)
+
+Para **salvar vagas**, ver o **match** com o seu perfil e **criar trilhas para uma vaga**, a pessoa entra com a conta
+Google. O login só pede nome e e-mail (escopos `openid email profile`), nunca a senha.
+
+- **Fluxo** (`src/lib/conta/google.ts`, `src/app/api/conta/google/*`): OpenID Connect com código + PKCE, `state` e
+  `nonce` num cookie httpOnly de 10 minutos; o código é trocado no servidor; o token é conferido (emissor,
+  destinatário, validade, nonce e e-mail verificado). Só se volta para `/academy` e `/conta`.
+- **Autorização (LGPD):** quem ainda não tem perfil só cria um se marcar a autorização, que fica registrada em
+  `consentimento` (finalidade `perfil_academy`, com a versão do texto). Quem já tem perfil entra sem marcar de novo.
+  O texto está em `src/lib/conta/usuarios.ts` e é **provisório**, aguardando revisão jurídica.
+- **Sessão:** cookie `__Host-dse_sessao` (httpOnly, Secure, SameSite=Lax) de 30 dias; no banco fica só o
+  resumo (SHA-256) do token.
+- **Match** (`src/lib/conta/match.ts`): 70% pelas ferramentas da vaga que a pessoa tem e 30% pelo nível (sobrar nível
+  pesa menos do que faltar). Mostra o que a pessoa tem e o que falta aprender.
+- **Trilha da vaga:** a IA recebe a vaga (como dado), o nível e as ferramentas que a pessoa tem e as que faltam.
+  Limites: 5 por hora por pessoa e o teto diário geral de 300; no máximo 20 trilhas e 50 vagas salvas por pessoa.
+- **Exclusão:** "Excluir meu perfil e meus dados" apaga perfil, sessões, vagas e trilhas; o registro do aceite
+  permanece, marcado como revogado.
+- **Banco:** tabelas `usuario`, `sessao_usuario`, `vaga_salva` e `trilha_salva` (todas com RLS).
+
+### Configuração do login
+
+| Variável | Para quê |
+|---|---|
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | credenciais OAuth criadas no Google Cloud Console |
+| `SITE_URL` | endereço público do site (https em produção); define o endereço de retorno |
+
+URIs de redirecionamento autorizados no Google: `http://localhost:3000/api/conta/google/retorno` e
+`https://SEU-SITE/api/conta/google/retorno`.

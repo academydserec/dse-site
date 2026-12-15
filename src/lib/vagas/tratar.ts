@@ -86,6 +86,9 @@ const FERRAMENTAS: [string, RegExp][] = [
   ["ETL", /\betl\b/i],
 ];
 
+/** Nomes das ferramentas que reconhecemos nas vagas; o perfil usa os mesmos, para o match comparar igual com igual. */
+export const STACKS_CONHECIDAS = FERRAMENTAS.map(([nome]) => nome);
+
 /** Até 4 ferramentas conhecidas citadas no título ou na descrição, na ordem de FERRAMENTAS. */
 export function stackDaVaga(texto: string) {
   return FERRAMENTAS.filter(([, regra]) => regra.test(texto))

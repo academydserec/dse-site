@@ -26,6 +26,8 @@ CREATE TABLE "usuario" (
 	"google_sub" text NOT NULL,
 	"email" text NOT NULL,
 	"nome" text NOT NULL,
+	"nivel" text,
+	"stacks" text[] DEFAULT '{}'::text[] NOT NULL,
 	"consentimento_id" uuid,
 	"criado_em" timestamp with time zone DEFAULT now() NOT NULL,
 	"ultimo_acesso_em" timestamp with time zone,

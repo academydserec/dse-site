@@ -62,6 +62,15 @@ export async function entrarComGoogle(
   });
 }
 
+/** Grava o nível e as ferramentas que a pessoa escolheu no perfil (já validados por lerPerfilProfissional). */
+export async function salvarPerfilProfissional(
+  db: Banco,
+  usuarioId: string,
+  perfil: { nivel: string | null; stacks: string[] },
+) {
+  await db.update(usuario).set({ nivel: perfil.nivel, stacks: perfil.stacks }).where(eq(usuario.id, usuarioId));
+}
+
 /** Direito de exclusão: apaga o perfil, as sessões, as vagas e as trilhas, e revoga o aceite. */
 export async function excluirPerfil(db: Banco, usuarioId: string) {
   await db.transaction(async (tx) => {

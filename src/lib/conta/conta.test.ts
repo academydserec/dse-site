@@ -150,3 +150,15 @@ describe("vagas e trilhas salvas", () => {
     expect(aceites.find((c) => c.email === "b@exemplo.com")?.revogadoEm).toBeNull();
   });
 });
+
+describe("perfil profissional", () => {
+  it("guarda o nível e as ferramentas e devolve na sessão (base do match)", async () => {
+    const { salvarPerfilProfissional } = await import("./usuarios");
+    const r = await entrarComGoogle(db, { sub: "g-9", email: "p@exemplo.com", nome: "P" }, true);
+    if (!r.ok) throw new Error("falhou");
+    expect((await usuarioDaSessao(db, await abrirSessao(db, r.usuarioId)))).toMatchObject({ nivel: null, stacks: [] });
+    await salvarPerfilProfissional(db, r.usuarioId, { nivel: "Pleno", stacks: ["SQL", "Python"] });
+    const token = await abrirSessao(db, r.usuarioId);
+    expect(await usuarioDaSessao(db, token)).toMatchObject({ nivel: "Pleno", stacks: ["SQL", "Python"] });
+  });
+});

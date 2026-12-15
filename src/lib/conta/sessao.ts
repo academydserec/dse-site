@@ -29,7 +29,7 @@ export async function abrirSessao(db: Banco, usuarioId: string) {
 export async function usuarioDaSessao(db: Banco, token: string) {
   if (!token || token.length > 200) return null;
   const [achado] = await db
-    .select({ id: usuario.id, nome: usuario.nome, email: usuario.email })
+    .select({ id: usuario.id, nome: usuario.nome, email: usuario.email, nivel: usuario.nivel, stacks: usuario.stacks })
     .from(sessaoUsuario)
     .innerJoin(usuario, eq(usuario.id, sessaoUsuario.usuarioId))
     .where(and(eq(sessaoUsuario.tokenHash, resumoDoToken(token)), gt(sessaoUsuario.expiraEm, sql`now()`)));
