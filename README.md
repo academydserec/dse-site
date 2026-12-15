@@ -1,11 +1,22 @@
 # dse-site
 
-Site institucional da DSE.
+Site da **DSE — Data Science Engineering Community**, comunidade de dados de Recife.
+
+No ar: <https://dse-community-site.vercel.app>
+
+- **Somos a DSE:** propósito, manifesto e founders.
+- **Eventos:** o **Call4Papers do PGDay Recife 2027** em destaque (submissões até 15/01/2027) e as edições passadas.
+- **Parceiros:** comunidades e empresas parceiras, com um formulário para quem quer ser parceiro.
+
+## Tecnologias
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · PostgreSQL 18 com Drizzle ORM ·
+Zod · ALTCHA (anti-spam) · Nodemailer · Vitest. Banco em produção no Supabase; site na Vercel.
 
 ## Pré-requisitos
 
 - Node.js 24 (versão indicada no `.nvmrc`)
-- Docker com Compose (no Windows, Docker Desktop)
+- Docker com Compose (no Windows, Docker Desktop), para o banco de desenvolvimento
 - Git
 
 ## Como rodar
@@ -24,62 +35,77 @@ Para conferir a conexão com o banco: <http://localhost:3000/api/health>.
 
 | Comando | O que faz |
 |---|---|
+| `npm run dev` | Servidor de desenvolvimento |
 | `npm run lint` | Análise estática |
 | `npm run typecheck` | Checagem de tipos |
-| `npm test` | Testes |
+| `npm test` | Testes (os de banco usam PGlite, sem Docker) |
 | `npm run build` | Build de produção |
+| `npm run db:up` / `db:down` | Sobe / para o banco local (os dados permanecem) |
 | `npm run db:generate` | Gera uma migração a partir do schema |
-| `npm run db:down` | Para o banco (os dados permanecem) |
+| `npm run db:migrate` | Aplica as migrações no banco local |
+| `npm run db:migrate:producao` | Aplica as migrações **no banco de produção** (veja abaixo) |
+| `npm run email:testar` | Envia um e-mail de teste com o SMTP do `.env` |
 
 ## Estrutura
 
 ```
 src/
   app/
-    (site)/       páginas públicas: início (Somos a DSE e Eventos) e Call4Papers (Academy e Spotlight desligados)
-    admin/        área restrita (ainda sem autenticação e sem dados)
-    api/health/   verificação de saúde
-    api/altcha/   desafio anti-spam do formulário
-  components/     componentes de interface
-  db/             schema (Drizzle) e conexão
-  lib/            código compartilhado
-drizzle/          migrações SQL (versionadas)
-docker/           inicialização do PostgreSQL
-scripts/          utilitários
-docs/             decisões do projeto
+    (site)/                 páginas públicas
+      page.tsx              início: Somos a DSE, Eventos e Parceiros
+      eventos/call4papers/  formulário do Call4Papers
+      parcerias/            formulário "Seja parceiro"
+      spotlight/, academy/  desligados (404)
+    admin/                  área restrita, desligada (404)
+    api/health/             verificação de saúde (testa o banco)
+    api/altcha/             desafio anti-spam dos formulários
+  components/               interface: cabeçalho, rodapé, formulários, ondas e nadadeiras
+  db/                       schema (Drizzle), conexão e SSL
+  lib/                      regras: validação, anti-spam, limites, e-mail, telefone, chamadas
+drizzle/                    migrações SQL (versionadas)
+docker/                     inicialização do PostgreSQL local
+scripts/                    utilitários (criar .env, testar e-mail)
+docs/                       decisões e guias de produção
+public/                     marca (brand), fotos e logos dos parceiros
+.github/workflows/          CI e deploy
 ```
 
 ## O que está no ar
 
-O layout segue o protótipo do site: topo em degradê, seções da página inicial e rodapé.
-Textos, fundadores e links ficam em `src/lib/conteudo.ts`; as fotos, em `public/fotos/`.
+`src/lib/recursos.ts` liga e desliga páginas: desligada = 404 e envio recusado. Hoje só **Somos a DSE**,
+**Eventos**, **Call4Papers** e **Parcerias** estão ligados.
 
-`src/lib/recursos.ts` liga e desliga páginas (desligada = 404 e envio recusado). Hoje só
-**Somos a DSE**, **Eventos** e o **Call4Papers** estão ligados.
+Textos, founders, parceiros e links ficam em `src/lib/conteudo.ts`; fotos em `public/fotos/` e logos
+dos parceiros em `public/parceiros/`.
 
-## Call4Papers
+### Call4Papers
 
-- Os dados da chamada ficam em `src/lib/chamadas.ts` (hoje: PGDay Recife 2027, até 15/01/2027).
-  Sem `prazoFinal`, o envio fica fechado; com ele, fecha sozinho após o prazo.
-- A pessoa envia o texto por extenso (até 20 mil caracteres) ou o link de um documento (https).
-- Ficam registradas duas autorizações, com a versão do texto: guardar os dados e acessar o texto.
-  Os textos em `src/lib/call4papers/avisos.ts` são **provisórios** (validação jurídica).
-- As submissões vão para a tabela `submissao_call4papers`.
+- Os dados da chamada ficam em `src/lib/chamadas.ts` (hoje: PGDay Recife 2027, até 15/01/2027,
+  23h59 de Recife). Sem `prazoFinal` o envio fica fechado; com ele, fecha sozinho depois do prazo.
+- A pessoa informa nome, e-mail, telefone (opcional), LinkedIn e GitHub (opcionais), **título** e
+  **resumo** (ou o link do documento completo) e confirma a idade e duas autorizações: guardar os
+  dados e acessar o texto. Cada autorização é gravada com a versão do texto aceito.
+- As submissões vão para `submissao_call4papers`. Os textos de autorização em
+  `src/lib/call4papers/avisos.ts` são **provisórios** (dependem de validação jurídica).
 
-## Spotlight (desligado)
+### Parcerias
 
-- Anti-spam com ALTCHA (cada desafio vale uma vez) e limite de 5 envios por hora por IP.
-- Os dois controles ficam no banco (`limite_acesso`, `desafio_altcha_usado`), então valem para
-  todas as instâncias e sobrevivem a reinícios.
+- `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`
+  em `src/lib/conteudo.ts`. **Nada é gravado no banco**: o pedido só existe no e-mail.
+- Precisa das variáveis `SMTP_*` (veja o `.env.example`); sem elas, o envio responde erro.
+
+### Anti-spam e limites
+
+- Verificação **ALTCHA** em todos os formulários: cada desafio vale uma única vez.
+- Limite de envios por endereço, guardado no banco (`limite_acesso`, `desafio_altcha_usado`), então
+  vale para todas as instâncias e sobrevive a reinícios: Call4Papers 5 por hora, Parcerias 3 por hora.
 - O IP vem de `x-vercel-forwarded-for` na Vercel; em servidor próprio, do último valor de
-  `X-Forwarded-For`, e a aplicação só pode ser acessada pelo proxy.
-- O aviso de privacidade em `src/lib/spotlight/opcoes.ts` é **provisório**. Não publique
-  sem a validação jurídica.
+  `X-Forwarded-For` (a aplicação só pode ficar acessível pelo proxy).
 
-## Limites dos formulários
+### Limites e ajudas dos formulários
 
-Os limites ficam em `LIMITES` (`src/lib/call4papers/avisos.ts` e `src/lib/parceria/validacao.ts`) e valem
-no navegador (`maxLength` e contador) e no servidor, que é quem decide.
+Os limites ficam em `LIMITES` (`src/lib/call4papers/avisos.ts` e `src/lib/parceria/validacao.ts`) e
+valem no navegador (`maxLength` e contador) e no servidor, que é quem decide.
 
 | Campo | Call4Papers | Parcerias |
 |---|---|---|
@@ -91,40 +117,66 @@ no navegador (`maxLength` e contador) e no servidor, que é quem decide.
 | Resumo | até 2.000, ou link | mensagem até 2.000 |
 | Link do documento | https, sem usuário e senha, até 500 | não tem |
 
-- **Máscaras e ajudas (Call4Papers e Parcerias):** o e-mail fica em minúsculas e sem espaços enquanto se
-  digita, e uma sugestão aparece quando o domínio parece erro de digitação (`gmial.com` →
-  `gmail.com`); o telefone é formatado como `(81) 91234-5678` (ou `+55 (81) 91234-5678`).
-  As regras ficam em `src/lib/email.ts` e `src/lib/telefone.ts`, com testes.
-- **E-mail errado:** o aviso aparece na hora (ao sair do campo e ao tentar enviar), nos dois formulários.
-- Até 5 envios por hora por endereço no Call4Papers e 3 nas parcerias, com verificação anti-spam.
+- **E-mail:** fica em minúsculas e sem espaços enquanto se digita; avisa na hora quando está errado
+  (ao sair do campo e ao tentar enviar); sugere o domínio certo quando parece erro de digitação
+  (`gmial.com` → `gmail.com`).
+- **Telefone:** máscara `(81) 91234-5678`, ou `+55 (81) 91234-5678` com o código do país.
+- As regras ficam em `src/lib/email.ts` e `src/lib/telefone.ts`, com testes.
 
-## Parcerias
+## Variáveis de ambiente
 
-- `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de
-  `CONTATO_PARCERIA` em `src/lib/conteudo.ts` (hoje: academydserec e recdseng, no Gmail).
-- Usa o mesmo anti-spam do Call4Papers e limita a 3 pedidos por hora por IP. **Nada é gravado
-  no banco**: o pedido só existe no e-mail.
-- Precisa das variáveis `SMTP_*` (veja o `.env.example`). Sem elas, o envio responde erro.
+Veja o `.env.example`. `npm run setup:env` cria o `.env` de desenvolvimento.
 
-## Banco de produção
+| Variável | Para quê |
+|---|---|
+| `DATABASE_URL` | Conexão da aplicação com o banco |
+| `DATABASE_ADMIN_URL` | Só para as migrações (não vai para a Vercel) |
+| `DATABASE_SSL` | `require` (ou `verify` com `DATABASE_SSL_CA_FILE`) em banco hospedado |
+| `DATABASE_POOL_MAX` | Conexões por instância (use 3 na Vercel) |
+| `ALTCHA_HMAC_SECRET` | Assina o desafio anti-spam (32+ caracteres) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | E-mail dos pedidos de parceria (Gmail: senha de app) |
+| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | Chave fixa entre deploys (produção) |
 
-- Fica em `.env.producao` (ignorado pelo Git), com `DATABASE_URL`, `DATABASE_ADMIN_URL` e
-  `DATABASE_SSL` (veja o `.env.example`). Nunca coloque esses valores no `.env` de desenvolvimento.
-- `npm run db:migrate:producao` aplica as migrações **no banco de produção**. Rode só de propósito.
-- Em banco hospedado no Supabase, ative RLS nas tabelas (ou desative a API de dados do projeto):
-  elas guardam dados pessoais.
+## Produção
+
+- **Site:** Vercel, na região `iad1` (`vercel.json`), perto do banco.
+- **Banco:** Supabase (PostgreSQL), pelo pooler em modo transação (porta 6543) com SSL.
+- **Deploy:** a cada merge na `main`, o fluxo `.github/workflows/deploy.yml` publica na Vercel com o
+  segredo `VERCEL_TOKEN`. A Vercel não está ligada ao repositório pela integração Git, porque a conta
+  da Vercel e a do repositório são diferentes.
+- **Migrações de produção:** ficam em `.env.producao` (ignorado pelo Git, com `DATABASE_URL`,
+  `DATABASE_ADMIN_URL` e `DATABASE_SSL`), e `npm run db:migrate:producao` as aplica. Rode **antes** de
+  mesclar um PR que mude o schema, e só de propósito. Nunca coloque esses valores no `.env` de
+  desenvolvimento.
+- **Supabase:** mantenha RLS ativo nas tabelas (elas guardam dados pessoais), inclusive nas novas.
+
+Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
+[`docs/producao-call4papers.md`](docs/producao-call4papers.md); decisões em
+[`docs/arquitetura.md`](docs/arquitetura.md).
+
+## Fluxo de trabalho
+
+- Crie uma branch por entrega e abra um pull request para a `main`.
+- A **CI** (`.github/workflows/ci.yml`) roda em cada pull request: lint, tipos, testes, conferência de
+  que as migrações acompanham o schema, migração em banco descartável e build.
+- Alterou o `schema.ts`? Rode `npm run db:generate` e versione a migração; em produção, aplique-a
+  antes do merge.
+- Este projeto usa uma versão do Next.js com mudanças em relação ao que você conhece: leia o guia
+  correspondente em `node_modules/next/dist/docs/` antes de mexer em convenções (veja o `AGENTS.md`).
+- Nunca versione `.env`, `.env.producao` ou qualquer senha.
 
 ## Estilos
 
 - Use classes do Tailwind direto nos componentes.
 - Cores, fontes, raio e sombra da marca ficam no `@theme` de `src/app/globals.css`.
 - Repetiu o mesmo conjunto de classes? Crie um componente (exemplo: `Cartao`).
+- Animações respeitam "reduzir movimento"; as ondas e nadadeiras vêm de `src/lib/onda.ts`.
 
-## Fluxo de trabalho
+## Pendências conhecidas
 
-- Crie uma branch por entrega e abra um pull request para a `main`.
-- Alterou o `schema.ts`? Rode `npm run db:generate` e versione a migração.
-- Nunca versione o `.env`.
+- Textos de autorização, regra para menores de 18 anos e política de privacidade: validação jurídica.
+- Autorização de uso das fotos, das logos dos parceiros e do logo do PostgreSQL (marca registrada).
+- Administração e leitura das submissões ainda não existem (hoje, consulta pelo banco).
 
 ## Problemas comuns
 
@@ -132,3 +184,7 @@ no navegador (`maxLength` e contador) e no servidor, que é quem decide.
   `docker-compose.yml` e nas duas URLs do `.env`.
 - **Senha recusada depois de recriar o `.env`:** o banco guarda a senha do primeiro uso.
   Em desenvolvimento, `docker compose down -v` apaga o volume **e todos os dados**.
+- **Envio de e-mail falha:** rode `npm run email:testar`. `EAUTH` costuma ser senha comum no lugar da
+  senha de app do Gmail.
+- **`git push` trava no Windows:** o gerenciador de credenciais pode estar esperando uma janela de
+  login; use `git -c credential.helper="!gh auth git-credential" push`.
