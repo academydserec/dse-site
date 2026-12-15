@@ -147,8 +147,9 @@ export default function Inicio() {
       <section id="eventos" className="mx-auto flex max-w-225 scroll-mt-4 flex-col gap-8 px-6 pb-16 pt-10">
         <h2 className="text-center text-[2.125rem] font-bold">Eventos</h2>
 
-        <div className="flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
-          <div className="flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave">
+        <Aparecer atraso={0}>
+        <div className="lift flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
+          <div className="anel-pulsante flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave">
             <Image
               className="h-auto w-16"
               src={logoDaChamada.src}
@@ -176,9 +177,11 @@ export default function Inicio() {
             </Link>
           </div>
         </div>
+        </Aparecer>
 
-        <div className="flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
-          <div className="flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave text-azul">
+        <Aparecer atraso={130}>
+        <div className="lift flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
+          <div className="anel-pulsante flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave text-azul">
             <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <rect x="9" y="3" width="6" height="11" rx="3" />
               <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
@@ -200,7 +203,9 @@ export default function Inicio() {
             </Link>
           </div>
         </div>
+        </Aparecer>
 
+        <Aparecer atraso={260}>
         <div className="flex flex-wrap items-center gap-7 px-8">
           <div className="flex w-28 shrink-0 justify-center">
             <div className="flex size-18 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#6c769e] leading-tight">
@@ -225,7 +230,9 @@ export default function Inicio() {
             </a>
           </div>
         </div>
+        </Aparecer>
 
+        <Aparecer atraso={390}>
         <div className="flex flex-wrap items-center gap-7 px-8">
           <div className="flex w-28 shrink-0 justify-center">
             <div className="flex size-18 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#6c769e] leading-tight">
@@ -259,6 +266,7 @@ export default function Inicio() {
             </div>
           </div>
         </div>
+        </Aparecer>
 
         <div className="flex flex-col gap-2">
           <Aparecer className="overflow-hidden rounded-[1.75rem] shadow-cartao">
