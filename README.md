@@ -91,6 +91,10 @@ no navegador (`maxLength` e contador) e no servidor, que é quem decide.
 | Resumo | até 2.000, ou link | mensagem até 2.000 |
 | Link do documento | https, sem usuário e senha, até 500 | não tem |
 
+- **Máscaras e ajudas (Call4Papers e Parcerias):** o e-mail fica em minúsculas e sem espaços enquanto se
+  digita, e uma sugestão aparece quando o domínio parece erro de digitação (`gmial.com` →
+  `gmail.com`); o telefone é formatado como `(81) 91234-5678` (ou `+55 (81) 91234-5678`).
+  As regras ficam em `src/lib/email.ts` e `src/lib/telefone.ts`, com testes.
 - **E-mail errado:** o aviso aparece na hora (ao sair do campo e ao tentar enviar), nos dois formulários.
 - Até 5 envios por hora por endereço no Call4Papers e 3 nas parcerias, com verificação anti-spam.
 
