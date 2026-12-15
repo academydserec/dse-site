@@ -26,12 +26,12 @@ export function Rodape() {
       <footer className="bg-linear-to-b from-marinho to-azul text-azul-gelo">
         <div className="mx-auto flex max-w-280 flex-col items-center gap-6 px-6 pb-12 pt-6 text-center">
           <Image
-            className="h-auto"
+            className="h-auto w-58 max-w-full"
             src="/brand/dse-logo.png"
             unoptimized
             alt="DSE — Data Science Engineering Community"
-            width={232}
-            height={40}
+            width={1642}
+            height={271}
           />
           <p className="font-semibold">Links da comunidade</p>
           <ul className="flex flex-wrap justify-center gap-3">
