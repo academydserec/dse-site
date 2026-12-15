@@ -102,10 +102,12 @@ dos parceiros em `public/parceiros/`.
 
 ### Academy
 
-- `/academy`: portal de vagas em dados (coletadas do Portal Gupy, validadas e com link para a origem) e
-  gerador de trilhas de estudo e projetos open-source com IA (Groq). Detalhes e limites em
-  [docs/academy.md](docs/academy.md).
-- Variável nova: `GROQ_API_KEY` (opcional `GROQ_MODEL`). Sem a chave, só o gerador fica indisponível.
+- `/academy`: vagas em dados (do Portal Gupy, validadas, com link para a origem) e uma trilha de estudo com
+  projetos open-source por área, gerada por IA (Groq) e igual para todas as pessoas.
+- Os dados são atualizados **toda segunda-feira** por uma rotina no GitHub Actions
+  (`.github/workflows/atualizar-semanal.yml`), que grava `src/data/semanal.json` e publica. O site não consulta
+  a Gupy nem a IA durante as visitas. Detalhes, proteções e como rodar à mão em [docs/academy.md](docs/academy.md).
+- Segredo do GitHub Actions: `GROQ_API_KEY`. Sem ele, só as vagas se atualizam.
 
 ### Parcerias
 

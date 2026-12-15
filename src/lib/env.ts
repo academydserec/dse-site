@@ -35,7 +35,7 @@ const esquemaGroq = z.object({
   GROQ_MODEL: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(3).default("openai/gpt-oss-120b")),
 });
 
-/** Chave e modelo da IA (Groq). Separado de `lerEnv`: sem a chave, só o gerador de trilhas fica indisponível. */
+/** Chave e modelo da IA (Groq). Separado de `lerEnv`: sem a chave, só as trilhas deixam de ser atualizadas. */
 export function lerConfigGroq(origem: Record<string, string | undefined> = process.env) {
   const resultado = esquemaGroq.safeParse(origem);
   if (!resultado.success) return null;

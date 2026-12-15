@@ -1,0 +1,51 @@
+name: Atualização semanal (vagas e trilhas)
+
+# Toda segunda-feira, busca as vagas na Gupy, valida e gera as trilhas de estudo com IA, grava os
+# dados em src/data/semanal.json, publica na main e dispara o deploy. Pode ser rodada à mão
+# (Actions > Atualização semanal > Run workflow). Precisa do segredo GROQ_API_KEY; sem ele, só as
+# vagas são atualizadas.
+on:
+  schedule:
+    - cron: "0 11 * * 1" # segunda, 11:00 UTC = 08:00 em Recife
+  workflow_dispatch:
+
+concurrency:
+  group: atualizacao-semanal
+  cancel-in-progress: false
+
+permissions:
+  contents: write # grava o arquivo de dados na main
+  actions: write # dispara o deploy (um push feito com o token do Actions não dispara outros workflows)
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Buscar vagas e gerar as trilhas
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npx tsx scripts/atualizar-semanal.mts
+      - name: Publicar na main e disparar o deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/semanal.json; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/semanal.json
+          git commit -m "Atualização semanal: vagas da Gupy e trilhas de estudo"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
