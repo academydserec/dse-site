@@ -4,6 +4,7 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarPedidoDeParceria, type Estado } from "@/app/(site)/parcerias/acoes";
 import { Campo } from "@/components/campo";
+import { aoDigitarTelefone } from "@/components/mascaras";
 import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { LIMITES, TIPOS_DE_PARCEIRO } from "@/lib/parceria/validacao";
 
@@ -61,7 +62,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
         // Avisa do e-mail na hora, sem gastar a verificação anti-spam nem esperar o servidor
-        if (!email.conferir(evento.currentTarget, dados)) return;
+        if (!email.conferirAntesDeEnviar(evento.currentTarget, dados)) return;
         startTransition(() => acao(dados));
       }}
     >
@@ -83,12 +84,16 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       <Campo nome="contato" rotulo="Seu nome" erro={erros.contato}>
         {(a) => <input {...a} autoComplete="name" maxLength={LIMITES.contato} required />}
       </Campo>
-      <Campo nome="email" rotulo="E-mail" erro={email.erro}>
+      <Campo nome="email" rotulo="E-mail" erro={email.erro} dica={email.dica}>
         {(a) => (
           <input
             {...a}
-            type="email"
+            type="text"
+            inputMode="email"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             placeholder="nome@exemplo.com"
             maxLength={LIMITES.email}
             required
@@ -97,7 +102,17 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         )}
       </Campo>
       <Campo nome="telefone" rotulo="Telefone ou WhatsApp (opcional)" erro={erros.telefone}>
-        {(a) => <input {...a} type="tel" autoComplete="tel" maxLength={LIMITES.telefone} />}
+        {(a) => (
+          <input
+            {...a}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="(81) 91234-5678"
+            maxLength={LIMITES.telefone}
+            onInput={aoDigitarTelefone}
+          />
+        )}
       </Campo>
       <Campo nome="site" rotulo="Site ou Instagram (opcional)" erro={erros.site}>
         {(a) => (

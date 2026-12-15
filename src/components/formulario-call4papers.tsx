@@ -4,6 +4,7 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarSubmissao, type Estado } from "@/app/(site)/eventos/call4papers/acoes";
 import { Campo } from "@/components/campo";
+import { aoDigitarTelefone } from "@/components/mascaras";
 import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { AVISO_DADOS, AVISO_TEXTO, LIMITES } from "@/lib/call4papers/avisos";
 
@@ -79,7 +80,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
         // Avisa do e-mail na hora, sem gastar a verificação anti-spam nem esperar o servidor
-        if (!email.conferir(evento.currentTarget, dados)) return;
+        if (!email.conferirAntesDeEnviar(evento.currentTarget, dados)) return;
         startTransition(() => acao(dados));
       }}
     >
@@ -93,12 +94,16 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
           <input {...a} {...contar("nome")} autoComplete="name" maxLength={LIMITES.nome} required />
         )}
       </Campo>
-      <Campo nome="email" rotulo="E-mail" erro={email.erro}>
+      <Campo nome="email" rotulo="E-mail" erro={email.erro} dica={email.dica}>
         {(a) => (
           <input
             {...a}
-            type="email"
+            type="text"
+            inputMode="email"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             placeholder="nome@exemplo.com"
             maxLength={LIMITES.email}
             required
@@ -115,6 +120,7 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
             autoComplete="tel"
             placeholder="(81) 91234-5678"
             maxLength={LIMITES.telefone}
+            onInput={aoDigitarTelefone}
           />
         )}
       </Campo>
