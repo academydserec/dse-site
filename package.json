@@ -14,6 +14,8 @@
     "db:down": "docker compose down",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "admin:criar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --env-file=.env scripts/criar-admin.mjs",
+    "admin:criar:producao": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --env-file=.env.producao scripts/criar-admin.mjs",
     "email:testar": "node --env-file=.env scripts/testar-email.mjs",
     "db:migrate:producao": "node --env-file=.env.producao node_modules/drizzle-kit/bin.cjs migrate"
   },

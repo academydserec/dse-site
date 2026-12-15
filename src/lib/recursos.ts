@@ -2,5 +2,5 @@
 export const RECURSOS = {
   spotlight: false,
   academy: false,
-  admin: false,
+  admin: true,
 } as const;

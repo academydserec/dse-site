@@ -72,7 +72,7 @@ export const parceiro = pgTable("parceiro", {
   logoAutorizada: boolean("logo_autorizada").notNull().default(false),
   ativo: boolean("ativo").notNull().default(true),
   criadoEm: criadoEm(),
-});
+}).enableRLS();
 
 export const evento = pgTable(
   "evento",
@@ -94,7 +94,7 @@ export const evento = pgTable(
     index("evento_inicio_idx").on(t.inicioEm),
     check("evento_periodo_valido", sql`${t.fimEm} is null or ${t.fimEm} >= ${t.inicioEm}`),
   ],
-);
+).enableRLS();
 
 export const vaga = pgTable(
   "vaga",
@@ -114,7 +114,7 @@ export const vaga = pgTable(
     index("vaga_status_idx").on(t.status),
     check("vaga_link_https", sql`${t.link} like 'https://%'`),
   ],
-);
+).enableRLS();
 
 export const consentimento = pgTable(
   "consentimento",
@@ -139,7 +139,7 @@ export const consentimento = pgTable(
       sql`${t.revogadoEm} is null or ${t.revogadoEm} >= ${t.concedidoEm}`,
     ),
   ],
-);
+).enableRLS();
 
 export const propostaPalestra = pgTable(
   "proposta_palestra",
@@ -168,7 +168,7 @@ export const propostaPalestra = pgTable(
     check("proposta_titulo_tamanho", sql`char_length(${t.titulo}) between 1 and 160`),
     check("proposta_resumo_tamanho", sql`char_length(${t.resumo}) between 1 and 4000`),
   ],
-);
+).enableRLS();
 
 // Submissões da Call4Papers: o texto vem por extenso OU como link para um documento
 export const submissaoCall4papers = pgTable(
@@ -187,6 +187,11 @@ export const submissaoCall4papers = pgTable(
     textoUrl: text("texto_url"),
     maiorDeIdade: boolean("maior_de_idade").notNull(),
     status: statusProposta("status").notNull().default("enviada"),
+    // Quem mudou o status por último e quando (nulo enquanto ninguém mexeu)
+    statusAtualizadoEm: instante("status_atualizado_em"),
+    statusAtualizadoPor: uuid("status_atualizado_por").references(() => adminUsuario.id, {
+      onDelete: "set null",
+    }),
     // Autorização para guardar os dados pessoais e para acessar o texto
     consentimentoDadosId: uuid("consentimento_dados_id")
       .notNull()
@@ -204,7 +209,7 @@ export const submissaoCall4papers = pgTable(
     check("submissao_link_https", sql`${t.textoUrl} is null or ${t.textoUrl} like 'https://%'`),
     check("submissao_email_minusculo", sql`${t.email} = lower(${t.email})`),
   ],
-);
+).enableRLS();
 
 // Limite de requisições por escopo e endereço. Fica no banco para valer entre as
 // várias instâncias do site (na Vercel, cada requisição pode cair em uma diferente).
@@ -220,7 +225,7 @@ export const limiteAcesso = pgTable(
     index("limite_acesso_chave_idx").on(t.escopo, t.chave, t.criadoEm),
     index("limite_acesso_criado_idx").on(t.criadoEm),
   ],
-);
+).enableRLS();
 
 // Desafios anti-spam (ALTCHA) já usados: cada um vale uma única vez
 export const desafioAltchaUsado = pgTable(
@@ -230,4 +235,35 @@ export const desafioAltchaUsado = pgTable(
     expiraEm: instante("expira_em").notNull(),
   },
   (t) => [index("desafio_altcha_expira_idx").on(t.expiraEm)],
-);
+).enableRLS();
+
+// Administradores do site. Não há cadastro público: o primeiro é criado por script (npm run admin:criar)
+export const adminUsuario = pgTable(
+  "admin_usuario",
+  {
+    id: id(),
+    email: text("email").notNull().unique(),
+    nome: text("nome"),
+    // scrypt$N$r$p$sal$hash: nunca a senha
+    senhaHash: text("senha_hash").notNull(),
+    ativo: boolean("ativo").notNull().default(true),
+    ultimoAcessoEm: instante("ultimo_acesso_em"),
+    criadoEm: criadoEm(),
+  },
+  (t) => [check("admin_email_minusculo", sql`${t.email} = lower(${t.email})`)],
+).enableRLS();
+
+// Sessões de login. Guarda só o hash do token; o token em si fica no cookie da pessoa.
+export const adminSessao = pgTable(
+  "admin_sessao",
+  {
+    id: id(),
+    tokenHash: text("token_hash").notNull().unique(),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => adminUsuario.id, { onDelete: "cascade" }),
+    expiraEm: instante("expira_em").notNull(),
+    criadoEm: criadoEm(),
+  },
+  (t) => [index("admin_sessao_expira_idx").on(t.expiraEm)],
+).enableRLS();

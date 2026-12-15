@@ -5,7 +5,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// ATENÇÃO: proteger com autenticação antes de exibir qualquer dado aqui.
+// Não há verificação de login aqui: cada página e cada ação confere a sessão por conta própria
+// (um layout não roda de novo quando se navega entre páginas, então não serve de proteção).
 export default function LayoutAdmin({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <main className="mx-auto max-w-240 px-6 py-12">{children}</main>;
+  return children;
 }
