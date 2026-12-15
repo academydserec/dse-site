@@ -131,9 +131,24 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         </Campo>
       )}
       {forma === "link" && (
-        <p className="-mt-2 text-sm text-texto-secundario">
-          Deixe o documento aberto para quem tiver o link, para a equipe conseguir ler.
-        </p>
+        <div className="-mt-2 rounded-2xl border border-azul-claro bg-azul-suave p-4 text-sm" role="note">
+          <p className="font-semibold">Antes de enviar: libere o acesso ao documento</p>
+          <p className="mt-1 text-texto-secundario">
+            A equipe precisa conseguir abrir o link para avaliar o seu trabalho. Sem a permissão de
+            acesso, a submissão não poderá ser avaliada.
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-texto-secundario">
+            <li>
+              <strong>Google Docs ou Drive:</strong> clique em <em>Compartilhar</em>, em{" "}
+              <em>Acesso geral</em> escolha <em>Qualquer pessoa com o link</em> e deixe a função como{" "}
+              <em>Leitor</em>.
+            </li>
+            <li>
+              <strong>GitHub:</strong> o repositório ou o arquivo precisa ser público.
+            </li>
+            <li>Abra o link em uma janela anônima para conferir que ele funciona sem login.</li>
+          </ul>
+        </div>
       )}
 
       {(
