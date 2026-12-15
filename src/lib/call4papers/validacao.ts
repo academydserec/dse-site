@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   ehGithub,
+  emailObrigatorio,
   ehTelefone,
   ehLinkedin,
   ehLinkHttps,
@@ -16,10 +17,7 @@ const quando = { when: () => true }; // mostra todos os erros juntos, sem espera
 export const esquemaSubmissao = z
   .object({
     nome: obrigatorio(LIMITES.nome, "Informe o seu nome.", 2),
-    email: z.preprocess(
-      (v) => limpar(v).toLowerCase(),
-      z.email("Informe um e-mail válido.").max(LIMITES.email, "E-mail longo demais."),
-    ),
+    email: emailObrigatorio(),
     telefone: opcional(LIMITES.telefone).refine(
       (v) => v === null || ehTelefone(v),
       "Use um telefone válido, com DDD. Ex.: (81) 91234-5678",

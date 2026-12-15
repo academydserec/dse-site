@@ -9,9 +9,9 @@ export function Rodape() {
       <div className="relative">
         <Onda className="text-marinho" />
         <Barbatana
-          className="nadadeira-espelhada pointer-events-none absolute bottom-[42px] left-[40%] text-marinho"
-          largura={38}
-          altura={32}
+          className="nadadeira-espelhada pointer-events-none absolute bottom-11 left-[40%] text-marinho"
+          largura={56}
+          altura={43}
         />
       </div>
       <footer className="bg-linear-to-b from-marinho to-azul text-azul-gelo">
@@ -19,6 +19,7 @@ export function Rodape() {
           <Image
             className="h-auto"
             src="/brand/dse-logo.png"
+            unoptimized
             alt="DSE — Data Science Engineering Community"
             width={232}
             height={40}
