@@ -177,6 +177,30 @@ export default function Inicio() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
+          <div className="flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave text-azul">
+            <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            </svg>
+          </div>
+          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-2.5">
+            <p className="rounded-full bg-azul-suave px-3.5 py-1 text-[0.8125rem] font-semibold text-azul">
+              Eventos remotos
+            </p>
+            <h3 className="text-2xl font-bold leading-snug">Spotlight DSE</h3>
+            <p className="text-texto-secundario">
+              Proponha um tema ou uma palestra para os eventos remotos da comunidade.
+            </p>
+            <Link
+              className="mt-2 inline-block rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
+              href="/spotlight"
+            >
+              Quero palestrar
+            </Link>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-center gap-7 px-8">
           <div className="flex w-28 shrink-0 justify-center">
             <div className="flex size-18 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#6c769e] leading-tight">

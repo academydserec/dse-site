@@ -6,7 +6,7 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "../../db/schema";
 import { gravarProposta } from "./gravar";
-import { AVISO_DE_PRIVACIDADE } from "./opcoes";
+import { AVISO_DE_PRIVACIDADE, AVISO_NOVIDADES } from "./opcoes";
 import type { Proposta } from "./validacao";
 
 const banco = drizzle(new PGlite(), { schema });
@@ -26,6 +26,7 @@ const proposta: Proposta = {
   resumo: "Um resumo",
   maiorDeIdade: true,
   consentimento: true,
+  novidades: false,
 };
 
 beforeAll(() => migrate(banco, { migrationsFolder: "drizzle" }), 30_000);
@@ -42,6 +43,20 @@ describe("gravarProposta", () => {
     const [gravada] = await db.select().from(schema.propostaPalestra);
     expect(aceite.versaoDoTexto).toBe(AVISO_DE_PRIVACIDADE.versao);
     expect(gravada).toMatchObject({ consentimentoId: aceite.id, status: "enviada" });
+  });
+
+  it("não registra novidades por e-mail quando a caixa não foi marcada", async () => {
+    await gravarProposta(db, proposta);
+    const aceites = await db.select().from(schema.consentimento);
+    expect(aceites.map((a) => a.finalidade)).toEqual(["avaliar_proposta"]);
+  });
+
+  it("registra o aceite de novidades, com a versão do texto, quando marcado", async () => {
+    await gravarProposta(db, { ...proposta, novidades: true });
+    const aceites = await db.select().from(schema.consentimento);
+    const novidades = aceites.find((a) => a.finalidade === "novidades_por_email");
+    expect(aceites).toHaveLength(2);
+    expect(novidades).toMatchObject({ origem: "spotlight", versaoDoTexto: AVISO_NOVIDADES.versao });
   });
 
   it("reaproveita o consentimento na segunda proposta do mesmo e-mail", async () => {

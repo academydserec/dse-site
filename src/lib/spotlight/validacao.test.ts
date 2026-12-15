@@ -48,6 +48,41 @@ describe("validarProposta", () => {
     ]);
   });
 
+  it("limita o nome a 80 caracteres", () => {
+    expect(camposComErro({ nome: "a".repeat(80) })).toEqual([]);
+    expect(camposComErro({ nome: "a".repeat(81) })).toEqual(["nome"]);
+  });
+
+  it("aceita cidade com ou sem UF e recusa números, símbolos e UF inexistente", () => {
+    for (const cidadeUf of ["Recife", "Recife - PE", "recife/pe", "São José do Rio Preto, SP", "Olinda-PE"]) {
+      expect(camposComErro({ cidadeUf })).toEqual([]);
+    }
+    for (const cidadeUf of ["Recife - XX", "Recife 123", "R", "<script>", "Recife - PEE", "1234"]) {
+      expect(camposComErro({ cidadeUf })).toEqual(["cidadeUf"]);
+    }
+  });
+
+  it("novidades por e-mail é opcional: marcado vira true, ausente vira false", () => {
+    const sem = validar();
+    expect(sem.ok && sem.proposta.novidades).toBe(false);
+    const com = validar({ novidades: "on" });
+    expect(com.ok && com.proposta.novidades).toBe(true);
+  });
+
+  it("explica o erro de e-mail sem @", () => {
+    const r = validar({ email: "semarroba" });
+    expect(!r.ok && r.erros.email).toContain("precisa conter @");
+  });
+
+  it("recusa tipo, nível, área e formato desconhecidos", () => {
+    expect(camposComErro({ tipo: "outro", nivel: "mestre", area: "culinaria" })).toEqual([
+      "area",
+      "nivel",
+      "tipo",
+    ]);
+    expect(camposComErro({ formato: "show" })).toEqual(["formato"]);
+  });
+
   it("exige maioridade e consentimento", () => {
     expect(camposComErro({ maiorDeIdade: "", consentimento: "" })).toEqual([
       "consentimento",
@@ -56,7 +91,7 @@ describe("validarProposta", () => {
   });
 
   it("limita o tamanho dos textos", () => {
-    expect(camposComErro({ titulo: "a".repeat(161), resumo: "a".repeat(4001) })).toEqual([
+    expect(camposComErro({ titulo: "a".repeat(161), resumo: "a".repeat(2001) })).toEqual([
       "resumo",
       "titulo",
     ]);

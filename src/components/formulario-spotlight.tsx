@@ -4,9 +4,12 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarProposta, type Estado } from "@/app/(site)/spotlight/acoes";
 import { Campo } from "@/components/campo";
+import { Contador } from "@/components/contador";
+import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import {
   AREAS,
   AVISO_DE_PRIVACIDADE,
+  AVISO_NOVIDADES,
   FORMATOS,
   LIMITES,
   NIVEIS,
@@ -29,6 +32,21 @@ function Opcoes({ opcoes }: { opcoes: Record<string, string> }) {
   );
 }
 
+/** Título de cada parte do formulário, com o número em um círculo (como no protótipo). */
+function Secao({ numero, titulo }: { numero: number; titulo: string }) {
+  return (
+    <h2 className="mt-2 flex items-center gap-3 text-xl font-bold">
+      <span
+        aria-hidden="true"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-azul-suave text-lg text-azul"
+      >
+        {numero}
+      </span>
+      {titulo}
+    </h2>
+  );
+}
+
 export function FormularioSpotlight() {
   const [envio, setEnvio] = useState(0);
   // A chave nova recria o formulário vazio para outra proposta
@@ -39,9 +57,19 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   const [estado, acao, enviando] = useActionState<Estado, FormData>(enviarProposta, {
     situacao: "inicial",
   });
+  const email = useAvisoDeEmail(estado.situacao === "erro" ? estado.erros?.email : undefined);
   const [tipo, setTipo] = useState("palestrar");
+  const [tamanhos, setTamanhos] = useState<Record<string, number>>({});
   const formulario = useRef<HTMLFormElement>(null);
   const confirmacao = useRef<HTMLDivElement>(null);
+
+  // Atualiza o contador do campo a cada tecla
+  const contar = (nome: string) => ({
+    onInput: (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const tamanho = e.currentTarget.value.length;
+      setTamanhos((t) => ({ ...t, [nome]: tamanho }));
+    },
+  });
 
   // O widget depende do navegador, então é carregado só no cliente
   useEffect(() => {
@@ -60,7 +88,10 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
   if (estado.situacao === "enviada") {
     return (
       <div className="flex flex-col items-start gap-4" ref={confirmacao} tabIndex={-1}>
-        <p className="font-semibold">Proposta enviada. Obrigado por participar!</p>
+        <p className="text-xl font-bold">Proposta recebida. Obrigado por participar!</p>
+        <p className="text-texto-secundario">
+          A equipe da DSE vai avaliar a sua proposta e entrar em contato pelo e-mail informado.
+        </p>
         <button className={botao} type="button" onClick={aoReiniciar}>
           Enviar outra proposta
         </button>
@@ -79,22 +110,37 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
       onSubmit={(evento) => {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
+        // Avisa do e-mail na hora, sem gastar a verificação anti-spam nem esperar o servidor
+        if (!email.conferirAntesDeEnviar(evento.currentTarget, dados)) return;
         startTransition(() => acao(dados));
       }}
     >
-      <Campo nome="tipo" rotulo="O que você quer fazer?" erro={erros.tipo}>
+      <Secao numero={1} titulo="Sobre você" />
+      <Campo
+        nome="nome"
+        rotulo="Nome"
+        erro={erros.nome}
+        dica={<Contador atual={tamanhos.nome ?? 0} maximo={LIMITES.nome} />}
+      >
         {(a) => (
-          <select {...a} value={tipo} onChange={(e) => setTipo(e.target.value)}>
-            <Opcoes opcoes={TIPOS} />
-          </select>
+          <input {...a} {...contar("nome")} autoComplete="name" maxLength={LIMITES.nome} required />
         )}
       </Campo>
-      <Campo nome="nome" rotulo="Nome" erro={erros.nome}>
-        {(a) => <input {...a} autoComplete="name" maxLength={LIMITES.nome} required />}
-      </Campo>
-      <Campo nome="email" rotulo="E-mail" erro={erros.email}>
+      <Campo nome="email" rotulo="E-mail" erro={email.erro} dica={email.dica}>
         {(a) => (
-          <input {...a} type="email" autoComplete="email" maxLength={LIMITES.email} required />
+          <input
+            {...a}
+            type="text"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            placeholder="nome@exemplo.com"
+            maxLength={LIMITES.email}
+            required
+            {...email.propsDoCampo}
+          />
         )}
       </Campo>
       <Campo nome="linkedinUrl" rotulo="Perfil no LinkedIn (opcional)" erro={erros.linkedinUrl}>
@@ -108,12 +154,23 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
         )}
       </Campo>
       <Campo nome="cidadeUf" rotulo="Cidade e UF (opcional)" erro={erros.cidadeUf}>
-        {(a) => <input {...a} maxLength={LIMITES.cidadeUf} />}
+        {(a) => (
+          <input {...a} autoComplete="address-level2" placeholder="Recife - PE" maxLength={LIMITES.cidadeUf} />
+        )}
       </Campo>
-      <Campo nome="nivel" rotulo="Seu nível" erro={erros.nivel}>
+      <Campo nome="nivel" rotulo="Seu nível na área" erro={erros.nivel}>
         {(a) => (
           <select {...a} required>
             <Opcoes opcoes={NIVEIS} />
+          </select>
+        )}
+      </Campo>
+
+      <Secao numero={2} titulo="Sua proposta" />
+      <Campo nome="tipo" rotulo="O que você quer fazer?" erro={erros.tipo}>
+        {(a) => (
+          <select {...a} value={tipo} onChange={(e) => setTipo(e.target.value)}>
+            <Opcoes opcoes={TIPOS} />
           </select>
         )}
       </Campo>
@@ -141,39 +198,53 @@ function Formulario({ aoReiniciar }: { aoReiniciar: () => void }) {
             {(a) => (
               <input
                 {...a}
-                placeholder="Ex.: terças e quintas à noite"
+                placeholder="Ex.: sábados pela manhã"
                 maxLength={LIMITES.disponibilidade}
               />
             )}
           </Campo>
         </>
       )}
-      <Campo nome="titulo" rotulo="Título" erro={erros.titulo}>
-        {(a) => <input {...a} maxLength={LIMITES.titulo} required />}
+      <Campo
+        nome="titulo"
+        rotulo="Título"
+        erro={erros.titulo}
+        dica={<Contador atual={tamanhos.titulo ?? 0} maximo={LIMITES.titulo} />}
+      >
+        {(a) => <input {...a} {...contar("titulo")} maxLength={LIMITES.titulo} required />}
       </Campo>
-      <Campo nome="resumo" rotulo="Resumo" erro={erros.resumo}>
-        {(a) => <textarea {...a} rows={6} maxLength={LIMITES.resumo} required />}
+      <Campo
+        nome="resumo"
+        rotulo="Resumo"
+        erro={erros.resumo}
+        dica={<Contador atual={tamanhos.resumo ?? 0} maximo={LIMITES.resumo} />}
+      >
+        {(a) => (
+          <textarea {...a} {...contar("resumo")} rows={6} maxLength={LIMITES.resumo} required />
+        )}
       </Campo>
 
+      <Secao numero={3} titulo="Autorizações" />
       {(
         [
-          ["maiorDeIdade", "Tenho 18 anos ou mais."],
-          ["consentimento", AVISO_DE_PRIVACIDADE.texto],
+          ["maiorDeIdade", "Tenho 18 anos ou mais.", true],
+          ["consentimento", AVISO_DE_PRIVACIDADE.texto, true],
+          ["novidades", AVISO_NOVIDADES.texto, false],
         ] as const
-      ).map(([nome, rotulo]) => (
+      ).map(([nome, rotulo, obrigatoria]) => (
         <div key={nome}>
           <label className="flex items-start gap-3">
             <input
               className="mt-1 size-4 shrink-0"
               type="checkbox"
               name={nome}
-              required
-              aria-invalid={Boolean(erros[nome])}
-              aria-describedby={erros[nome] ? `${nome}-erro` : undefined}
+              required={obrigatoria}
+              aria-invalid={nome !== "novidades" && Boolean(erros[nome])}
+              aria-describedby={nome !== "novidades" && erros[nome] ? `${nome}-erro` : undefined}
             />
             <span>{rotulo}</span>
           </label>
-          {erros[nome] && (
+          {nome !== "novidades" && erros[nome] && (
             <p className="text-sm text-red-700" id={`${nome}-erro`}>
               {erros[nome]}
             </p>

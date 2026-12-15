@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ehLinkedin, emailObrigatorio, limpar, marcado, obrigatorio, opcional } from "../formulario";
+import { ehCidadeUf, ehLinkedin, emailObrigatorio, limpar, marcado, obrigatorio, opcional } from "../formulario";
 import { AREAS, FORMATOS, LIMITES, NIVEIS, TIPOS } from "./opcoes";
 
 const chaves = <T extends string>(opcoes: Record<T, string>) => Object.keys(opcoes) as T[];
@@ -15,7 +15,10 @@ export const esquemaProposta = z
       (v) => v === null || ehLinkedin(v),
       "Use o endereço completo do perfil, começando com https://www.linkedin.com/",
     ),
-    cidadeUf: opcional(LIMITES.cidadeUf),
+    cidadeUf: opcional(LIMITES.cidadeUf).refine(
+      (v) => v === null || ehCidadeUf(v),
+      "Use o formato Cidade - UF, por exemplo Recife - PE.",
+    ),
     tipo: escolha(TIPOS),
     nivel: escolha(NIVEIS),
     area: escolha(AREAS),
@@ -28,6 +31,8 @@ export const esquemaProposta = z
     resumo: obrigatorio(LIMITES.resumo, "Escreva um resumo."),
     maiorDeIdade: marcado("No momento, só recebemos propostas de maiores de 18 anos."),
     consentimento: marcado("É preciso autorizar o uso dos dados para enviar."),
+    // Opcional: marcado = "on"; ausente = false
+    novidades: z.preprocess((v) => v === "on", z.boolean()),
   })
   .refine((p) => p.tipo !== "palestrar" || p.formato !== null, {
     path: ["formato"],

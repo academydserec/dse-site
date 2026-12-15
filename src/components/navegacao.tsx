@@ -7,6 +7,7 @@ const itens = [
   { href: "/#comunidade", rotulo: "Somos a DSE" },
   { href: "/#eventos", rotulo: "Eventos" },
   { href: "/#parceiros", rotulo: "Parceiros" },
+  { href: "/spotlight", rotulo: "Spotlight" },
 ];
 
 const link =

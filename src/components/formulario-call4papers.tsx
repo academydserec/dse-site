@@ -4,21 +4,13 @@ import type {} from "altcha/types/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { enviarSubmissao, type Estado } from "@/app/(site)/eventos/call4papers/acoes";
 import { Campo } from "@/components/campo";
+import { Contador } from "@/components/contador";
 import { aoDigitarTelefone } from "@/components/mascaras";
 import { useAvisoDeEmail } from "@/components/use-aviso-de-email";
 import { AVISO_DADOS, AVISO_TEXTO, LIMITES } from "@/lib/call4papers/avisos";
 
 const botao =
   "inline-block cursor-pointer rounded-full bg-azul px-6 py-3 font-semibold text-white disabled:cursor-wait disabled:opacity-60";
-
-/** Contador "n/limite": fica vermelho perto do limite. */
-function Contador({ atual, maximo }: { atual: number; maximo: number }) {
-  return (
-    <span className={atual >= maximo * 0.9 ? "font-semibold text-red-700" : undefined}>
-      {atual}/{maximo}
-    </span>
-  );
-}
 
 export function FormularioCall4Papers() {
   const [envio, setEnvio] = useState(0);
