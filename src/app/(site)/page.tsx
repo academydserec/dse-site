@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Abertura } from "@/components/abertura";
+import { Aparecer } from "@/components/aparecer";
 import { Onda } from "@/components/onda";
 import { SituacaoDaChamada } from "@/components/situacao-da-chamada";
 import { Topo } from "@/components/topo";
@@ -16,7 +17,7 @@ import {
 
 export const metadata: Metadata = { title: "Somos a DSE" };
 
-const { nome: nomeDaChamada } = CHAMADAS[CHAMADA_ATUAL];
+const { nome: nomeDaChamada, logo: logoDaChamada } = CHAMADAS[CHAMADA_ATUAL];
 const botaoPreenchido = "inline-block rounded-full px-7 py-3.5 font-semibold no-underline";
 const botaoContorno =
   "inline-block rounded-full border border-azul px-5 py-3 text-sm font-semibold text-azul no-underline";
@@ -88,11 +89,16 @@ export default function Inicio() {
         <div className="mx-auto flex max-w-280 flex-col gap-8 px-6 pb-14">
           <h2 className="text-center text-[2.125rem] font-bold">Founders</h2>
           <ul className="flex flex-wrap justify-center gap-8">
-            {FUNDADORES.map((f) => (
-              <li className="flex w-60 flex-col items-center gap-2.5 text-center" key={f.nome}>
+            {FUNDADORES.map((f, i) => (
+              <Aparecer
+                como="li"
+                atraso={i * 120}
+                className="flex w-60 flex-col items-center gap-2.5 text-center"
+                key={f.nome}
+              >
                 {f.foto ? (
                   <Image
-                    className="size-36 rounded-full border-[6px] border-white bg-azul-suave object-cover shadow-[0_0_0_2px_#b4c3f2]"
+                    className="size-36 rounded-full border-[6px] border-white bg-azul-suave object-cover shadow-[0_0_0_2px_#b4c3f2] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105"
                     src={f.foto}
                     alt={`Foto de ${f.nome}`}
                     width={288}
@@ -130,7 +136,7 @@ export default function Inicio() {
                     </a>
                   )}
                 </div>
-              </li>
+              </Aparecer>
             ))}
           </ul>
         </div>
@@ -142,9 +148,14 @@ export default function Inicio() {
         <h2 className="text-center text-[2.125rem] font-bold">Eventos</h2>
 
         <div className="flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
-          <div className="fundo-marca flex size-28 shrink-0 flex-col items-center justify-center rounded-full leading-tight text-white">
-            <span className="font-titulo text-[1.75rem] font-bold">Call</span>
-            <span className="text-sm">4Papers</span>
+          <div className="flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave">
+            <Image
+              className="h-auto w-16"
+              src={logoDaChamada.src}
+              alt={logoDaChamada.alt}
+              width={logoDaChamada.largura}
+              height={logoDaChamada.altura}
+            />
           </div>
           <div className="flex min-w-80 flex-1 flex-col items-start gap-2.5">
             <p className="rounded-full bg-azul-suave px-3.5 py-1 text-[0.8125rem] font-semibold text-azul">
@@ -226,23 +237,30 @@ export default function Inicio() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Image
-            className="h-auto w-full rounded-[1.75rem] shadow-cartao"
-            src="/fotos/data-talks-grupo.jpg"
-            alt="Foto em grupo atrás das letras Data Talks"
-            width={1600}
-            height={667}
-          />
+          <Aparecer className="overflow-hidden rounded-[1.75rem] shadow-cartao">
+            <Image
+              className="h-auto w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.03]"
+              src="/fotos/data-talks-grupo.jpg"
+              alt="Foto em grupo atrás das letras Data Talks"
+              width={1600}
+              height={667}
+            />
+          </Aparecer>
           <div className="grid grid-cols-3 gap-2">
-            {FOTOS_DATA_TALKS.map((f) => (
-              <Image
-                className="h-auto w-full rounded-2xl shadow-cartao"
+            {FOTOS_DATA_TALKS.map((f, i) => (
+              <Aparecer
+                atraso={i * 140}
+                className="overflow-hidden rounded-2xl shadow-cartao"
                 key={f.src}
-                src={f.src}
-                alt={f.alt}
-                width={640}
-                height={480}
-              />
+              >
+                <Image
+                  className="h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-110"
+                  src={f.src}
+                  alt={f.alt}
+                  width={640}
+                  height={480}
+                />
+              </Aparecer>
             ))}
           </div>
         </div>
@@ -255,10 +273,10 @@ export default function Inicio() {
         <div className="flex flex-col items-center gap-6 px-6 py-14">
           <h2 className="text-center text-[1.875rem] font-bold">Comunidades parceiras</h2>
           <ul className="flex w-full flex-wrap justify-center gap-3.5">
-            {COMUNIDADES_PARCEIRAS.map((c) => (
-              <li className="flex w-55 max-w-full" key={c.nome}>
+            {COMUNIDADES_PARCEIRAS.map((c, i) => (
+              <Aparecer como="li" atraso={i * 130} className="flex w-55 max-w-full" key={c.nome}>
                 <a
-                  className="flex flex-1 flex-col items-center gap-2 rounded-[2rem] bg-white px-4 py-6 text-center text-marinho no-underline shadow-cartao"
+                  className="lift flex flex-1 flex-col items-center gap-2 rounded-[2rem] bg-white px-4 py-6 text-center text-marinho no-underline shadow-cartao"
                   href={c.url}
                   rel="noopener noreferrer"
                 >
@@ -272,17 +290,17 @@ export default function Inicio() {
                   <span className="font-semibold">{c.nome}</span>
                   <span className="text-sm text-texto-secundario">{c.usuario}</span>
                 </a>
-              </li>
+              </Aparecer>
             ))}
           </ul>
 
           <h2 className="mt-6 text-center text-[1.875rem] font-bold">Empresas parceiras</h2>
           <ul className="flex flex-wrap justify-center gap-3.5">
-            {EMPRESAS_PARCEIRAS.map((e) => (
-              <li key={e.nome}>
+            {EMPRESAS_PARCEIRAS.map((e, i) => (
+              <Aparecer como="li" atraso={i * 80} key={e.nome}>
                 {e.url ? (
                   <a
-                    className="block rounded-full bg-white px-7 py-4 font-semibold text-marinho no-underline shadow-cartao"
+                    className="lift block rounded-full bg-white px-7 py-4 font-semibold text-marinho no-underline shadow-cartao"
                     href={e.url}
                     rel="noopener noreferrer"
                   >
@@ -293,7 +311,7 @@ export default function Inicio() {
                     {e.nome}
                   </span>
                 )}
-              </li>
+              </Aparecer>
             ))}
           </ul>
 
