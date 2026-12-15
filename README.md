@@ -56,7 +56,7 @@ src/
       eventos/call4papers/  formulário do Call4Papers
       parcerias/            formulário "Seja parceiro"
       spotlight/            Spotlight: proposta de tema ou palestra
-      academy/              desligado (404)
+      academy/              Academy: vagas (Gupy) e trilhas com IA (Groq)
     admin/                  área restrita, desligada (404)
     api/health/             verificação de saúde (testa o banco)
     api/altcha/             desafio anti-spam dos formulários
@@ -74,7 +74,7 @@ public/                     marca (brand), fotos e logos dos parceiros
 ## O que está no ar
 
 `src/lib/recursos.ts` liga e desliga páginas: desligada = 404 e envio recusado. Hoje estão ligados
-**Somos a DSE**, **Eventos**, **Call4Papers**, **Spotlight** e **Parcerias**; a Academy segue desligada.
+**Somos a DSE**, **Eventos**, **Call4Papers**, **Spotlight**, **Parcerias** e **Academy**.
 
 Textos, founders, parceiros e links ficam em `src/lib/conteudo.ts`; fotos em `public/fotos/` e logos
 dos parceiros em `public/parceiros/`.
@@ -99,6 +99,13 @@ dos parceiros em `public/parceiros/`.
   cada uma com a versão do texto aceito. Os textos em `src/lib/spotlight/opcoes.ts` são **provisórios**.
 - Mesmas proteções do Call4Papers: validação no servidor, verificação ALTCHA e limite de 5 envios por hora
   por endereço. Hoje as propostas só são lidas pelo banco.
+
+### Academy
+
+- `/academy`: portal de vagas em dados (coletadas do Portal Gupy, validadas e com link para a origem) e
+  gerador de trilhas de estudo e projetos open-source com IA (Groq). Detalhes e limites em
+  [docs/academy.md](docs/academy.md).
+- Variável nova: `GROQ_API_KEY` (opcional `GROQ_MODEL`). Sem a chave, só o gerador fica indisponível.
 
 ### Parcerias
 
