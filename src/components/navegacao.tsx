@@ -9,11 +9,12 @@ const itens = [
   { href: "/#parceiros", rotulo: "Parceiros" },
   { href: "/academy", rotulo: "Academy" },
   { href: "/spotlight", rotulo: "Spotlight" },
+  { href: "/forum", rotulo: "Fórum" },
   { href: "/conta", rotulo: "Meu perfil" },
 ];
 
 const link =
-  "block rounded-full px-4 py-3 text-white no-underline focus-visible:outline-white md:inline-block md:py-2.5";
+  "block rounded-full px-4 py-3 text-white no-underline focus-visible:outline-white lg:inline-block lg:py-2.5";
 
 /** Menu principal: recolhido atrás de um botão em telas pequenas e em linha nas largas. */
 export function Navegacao() {
@@ -31,7 +32,7 @@ export function Navegacao() {
     <>
       <button
         type="button"
-        className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold text-white focus-visible:outline-white md:hidden"
+        className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold text-white focus-visible:outline-white lg:hidden"
         aria-expanded={aberto}
         aria-controls={id}
         onClick={() => setAberto(!aberto)}
@@ -45,9 +46,9 @@ export function Navegacao() {
       <nav
         id={id}
         aria-label="Principal"
-        className={`${aberto ? "flex" : "hidden"} w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:items-center md:text-[15px]`}
+        className={`${aberto ? "flex" : "hidden"} w-full flex-col gap-2 lg:flex lg:w-auto lg:flex-row lg:items-center lg:text-sm lg:whitespace-nowrap`}
       >
-        <ul className="flex flex-col rounded-3xl bg-white/10 p-1 md:flex-row">
+        <ul className="flex flex-col rounded-3xl bg-white/10 p-1 lg:flex-row">
           {itens.map((i) => (
             <li key={i.href}>
               <Link className={link} href={i.href} onClick={() => setAberto(false)}>
