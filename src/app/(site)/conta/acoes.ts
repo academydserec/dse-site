@@ -9,7 +9,8 @@ import { vagaSalva } from "@/db/schema";
 import { usuarioAtual } from "@/lib/conta/atual";
 import { cookieDeSessao, opcoesDoCookie } from "@/lib/conta/cookies";
 import { lerPerfilProfissional } from "@/lib/conta/match";
-import { alternarVagaSalva, excluirTrilha, listarTrilhas, marcarEtapa, removerVagaSalva, salvarTrilha } from "@/lib/conta/salvos";
+import { nivelDaTrilha } from "@/lib/conta/progresso";
+import { alternarVagaSalva, atualizarTrilha, excluirTrilha, listarTrilhas, marcarEtapa, marcarTopico, removerVagaSalva, salvarRepositorio, salvarTrilha } from "@/lib/conta/salvos";
 import { encerrarSessao } from "@/lib/conta/sessao";
 import { excluirPerfil, salvarPerfilProfissional } from "@/lib/conta/usuarios";
 import { permitirAcesso } from "@/lib/limite";
@@ -95,18 +96,69 @@ export async function excluirMinhaTrilha(id: string) {
   revalidatePath("/conta");
 }
 
-/** Marca ou desmarca uma etapa da trilha que a pessoa está seguindo. */
-export async function concluirEtapa(id: string, indice: number, feita: boolean): Promise<{ concluidas: number[] } | { erro: string }> {
+const SEM_CONTA = "Entre na sua conta para salvar o progresso.";
+const FALHOU = "Não foi possível salvar agora. Tente novamente.";
+const SUMIU = "Essa trilha ou etapa não existe mais.";
+
+/** Confere a sessão e o id antes de mexer numa trilha; devolve o texto do erro em vez de lançar. */
+async function naMinhaTrilha<T>(id: string, fazer: (usuarioId: string) => Promise<T | { erro: string }>) {
   const pessoa = await usuarioAtual();
-  if (!pessoa) return { erro: "Entre na sua conta para marcar o progresso." };
-  if (!/^[0-9a-f-]{36}$/i.test(id) || !Number.isInteger(indice)) return { erro: "Etapa inválida." };
+  if (!pessoa) return { erro: SEM_CONTA };
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { erro: SUMIU };
   try {
-    const concluidas = await marcarEtapa(getDb(), pessoa.id, id, indice, feita === true);
-    if (!concluidas) return { erro: "Essa trilha não existe mais." };
+    const r = await fazer(pessoa.id);
     revalidatePath("/conta");
-    return { concluidas };
+    return r;
   } catch {
-    return { erro: "Não foi possível salvar o progresso agora. Tente novamente." };
+    return { erro: FALHOU };
+  }
+}
+
+export async function concluirEtapa(id: string, indice: number, feita: boolean) {
+  return naMinhaTrilha<{ concluidas: number[] }>(id, async (usuarioId) => {
+    const concluidas = await marcarEtapa(getDb(), usuarioId, id, indice, feita === true);
+    return concluidas ? { concluidas } : { erro: SUMIU };
+  });
+}
+
+export async function concluirTopico(id: string, etapa: number, topico: number, feito: boolean) {
+  return naMinhaTrilha<{ topicos: string[] }>(id, async (usuarioId) => {
+    const topicos = await marcarTopico(getDb(), usuarioId, id, etapa, topico, feito === true);
+    return topicos ? { topicos } : { erro: SUMIU };
+  });
+}
+
+export async function guardarRepositorio(id: string, etapa: number, link: string) {
+  return naMinhaTrilha<{ repositorios: Record<string, string> }>(id, async (usuarioId) => {
+    const r = await salvarRepositorio(getDb(), usuarioId, id, etapa, String(link));
+    if (r === "link") return { erro: "Use o link https de um repositório do GitHub ou do GitLab, como github.com/voce/projeto." };
+    return r ? { repositorios: r } : { erro: SUMIU };
+  });
+}
+
+/** Troca a trilha seguida pela versão publicada, mantendo o progresso. */
+export async function atualizarMinhaTrilha(id: string) {
+  return naMinhaTrilha<{ ok: true }>(id, async (usuarioId) => {
+    const db = getDb();
+    const linha = (await listarTrilhas(db, usuarioId)).find((t) => t.id === id);
+    const publicada = linha && lerSemanal().trilhas[linha.area as keyof typeof AREAS]?.[nivelDaTrilha(linha.conteudo)];
+    if (!linha || !publicada) return { erro: "Não há versão nova desta trilha." };
+    return (await atualizarTrilha(db, usuarioId, id, publicada)) ? { ok: true as const } : { erro: SUMIU };
+  });
+}
+
+/** Acrescenta ao perfil ferramentas que a pessoa aprendeu numa etapa. */
+export async function adicionarAoPerfil(ferramentas: string[]): Promise<{ stacks: string[] } | { erro: string }> {
+  const pessoa = await usuarioAtual();
+  if (!pessoa) return { erro: SEM_CONTA };
+  const perfil = lerPerfilProfissional(pessoa.nivel ?? "", [...pessoa.stacks, ...(Array.isArray(ferramentas) ? ferramentas : [])]);
+  if (!perfil) return { erro: "Ferramenta desconhecida." };
+  try {
+    await salvarPerfilProfissional(getDb(), pessoa.id, perfil);
+    revalidatePath("/conta");
+    return { stacks: perfil.stacks };
+  } catch {
+    return { erro: FALHOU };
   }
 }
 
@@ -120,9 +172,9 @@ export async function salvarRoadmap(area: string, nivel: string): Promise<{ salv
 
   const db = getDb();
   try {
-    const jaTem = (await listarTrilhas(db, pessoa.id)).some((t) => t.area === area && t.titulo === trilha.titulo);
+    const jaTem = (await listarTrilhas(db, pessoa.id)).some((t) => t.area === area && nivelDaTrilha(t.conteudo) === nivel);
     if (!jaTem) {
-      const r = await salvarTrilha(db, pessoa.id, { vagaId: null, area, trilha });
+      const r = await salvarTrilha(db, pessoa.id, { vagaId: null, area, trilha, nivel });
       if ("erro" in r) return { erro: "Você chegou ao limite de trilhas salvas. Exclua alguma no seu perfil." };
       revalidatePath("/conta");
     }

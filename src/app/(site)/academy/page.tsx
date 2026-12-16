@@ -30,7 +30,7 @@ const YOUTUBE = LINKS_DA_COMUNIDADE.find((l) => l.nome === "YouTube")?.url ?? "h
 
 export default function Academy() {
   if (!RECURSOS.academy) notFound();
-  const { trilhas, demanda, projetos, geradoEm } = lerSemanal();
+  const { trilhas, demanda, projetos, contagem, geradoEm } = lerSemanal();
   const temTrilhas = Object.keys(trilhas).length > 0;
   return (
     <>
@@ -83,8 +83,8 @@ export default function Academy() {
           </p>
           {temTrilhas ? (
             <Cartao className="border-t-[6px] border-azul">
-              <Suspense fallback={<TrilhasDaSemana trilhas={trilhas} demanda={demanda} projetos={projetos} />}>
-                <TrilhasComConta trilhas={trilhas} demanda={demanda} projetos={projetos} />
+              <Suspense fallback={<TrilhasDaSemana trilhas={trilhas} demanda={demanda} projetos={projetos} contagem={contagem} />}>
+                <TrilhasComConta trilhas={trilhas} demanda={demanda} projetos={projetos} contagem={contagem} />
               </Suspense>
               {geradoEm && (
                 <p className="text-sm text-texto-secundario">

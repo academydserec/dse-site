@@ -7,26 +7,33 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { lerConfigGroq } from "../src/lib/env";
-import { esquemaSemanal, SEMANAL_VAZIO, type Semanal } from "../src/lib/semanal/esquema";
+import {
+  esquemaDeRoadmaps,
+  esquemaDeVagasDaSemana,
+  ROADMAPS_VAZIOS,
+  type Roadmaps,
+  type VagasDaSemana,
+} from "../src/lib/semanal/esquema";
 import { AREAS, NIVEIS_DE_TRILHA } from "../src/lib/trilhas/opcoes";
 import { FalhaDaIA, pedirIdeiaDeProjeto, pedirTrilha } from "../src/lib/trilhas/groq";
 import { areaDaVaga } from "../src/lib/trilhas/vaga";
 import { buscarVagasNaGupy } from "../src/lib/vagas/buscar";
-import { tratarVagas } from "../src/lib/vagas/tratar";
+import { ferramentasNoTexto, tratarVagas } from "../src/lib/vagas/tratar";
 
-const ARQUIVO = "src/data/semanal.json";
+const ARQUIVO_DE_VAGAS = "src/data/semanal.json";
+const ARQUIVO_DE_ROADMAPS = "src/data/roadmaps.json";
 const MINIMO_DE_VAGAS = 5;
-const PAUSA_MS = 25_000;
+const PAUSA_MS = 60_000;
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function anterior(): Semanal {
-  if (!existsSync(ARQUIVO)) return SEMANAL_VAZIO;
-  const lido = esquemaSemanal.safeParse(JSON.parse(readFileSync(ARQUIVO, "utf8")));
-  return lido.success ? lido.data : SEMANAL_VAZIO;
+function roadmapsAnteriores(): Roadmaps {
+  if (!existsSync(ARQUIVO_DE_ROADMAPS)) return ROADMAPS_VAZIOS;
+  const lido = esquemaDeRoadmaps.safeParse(JSON.parse(readFileSync(ARQUIVO_DE_ROADMAPS, "utf8")));
+  return lido.success ? lido.data : ROADMAPS_VAZIOS;
 }
 
 const areas = Object.keys(AREAS) as (keyof typeof AREAS)[];
-const antes = anterior();
+const antes = roadmapsAnteriores();
 
 // 1. Vagas
 const { brutas, respondidas } = await buscarVagasNaGupy();
@@ -48,11 +55,11 @@ const geral = maisPedidas(vagas);
 const daArea = (area: keyof typeof AREAS) => vagas.filter((v) => areaDaVaga(v.titulo) === area);
 
 // O que as vagas de cada área e nível pedem; com poucas vagas, usa a área inteira e, por fim, o geral
-const demanda: Semanal["demanda"] = {};
+const demanda: VagasDaSemana["demanda"] = {};
 for (const area of areas) {
   const daAreaToda = daArea(area);
   const base = daAreaToda.length >= 3 ? maisPedidas(daAreaToda) : geral;
-  const porNivel: NonNullable<Semanal["demanda"][typeof area]> = {};
+  const porNivel: NonNullable<VagasDaSemana["demanda"][typeof area]> = {};
   for (const nivel of niveis) {
     const doNivel = daAreaToda.filter((v) =>
       nivel === "junior" ? v.nivel === "Júnior" || v.nivel === "Estágio" : v.nivel === NIVEIS_DE_TRILHA[nivel].rotulo,
@@ -63,8 +70,8 @@ for (const area of areas) {
 }
 
 // 3. Trilhas (uma por área e nível) e uma ideia de projeto por área, iguais para todas as pessoas
-const trilhas: Semanal["trilhas"] = structuredClone(antes.trilhas);
-const projetos: Semanal["projetos"] = { ...antes.projetos };
+const trilhas: Roadmaps["trilhas"] = structuredClone(antes.trilhas);
+const projetos: Roadmaps["projetos"] = { ...antes.projetos };
 const config = lerConfigGroq();
 
 /** Tenta até 3 vezes; devolve null se não der (aí vale o que já estava publicado). */
@@ -104,14 +111,26 @@ if (!config) {
   }
 }
 
-// 4. Grava (validando o formato final antes)
-const novo = esquemaSemanal.parse({
-  geradoEm: new Date().toISOString(),
-  fonte: "Portal Gupy",
-  vagas,
-  demanda,
-  trilhas,
-  projetos,
-});
-writeFileSync(ARQUIVO, JSON.stringify(novo, null, 2) + "\n");
-console.log(`Gravado ${ARQUIVO}: ${novo.vagas.length} vagas, ${Object.values(novo.trilhas).reduce((n, t) => n + Object.keys(t ?? {}).length, 0)} trilhas, ${Object.keys(novo.projetos).length} projetos`);
+// 4. Grava (validando o formato antes). As vagas vão direto para o site; os roadmaps passam por revisão.
+const agora = new Date().toISOString();
+
+// Em quantas das vagas aprovadas cada ferramenta é citada (lê a descrição inteira, que não é guardada)
+const descricoes = new Map(
+  (brutas as { id?: number; description?: string }[]).map((b) => [b?.id, b?.description ?? ""]),
+);
+const contagem: VagasDaSemana["contagem"] = {};
+for (const v of vagas) {
+  for (const f of ferramentasNoTexto(`${v.titulo}\n${descricoes.get(v.id) ?? ""}`)) contagem[f] = (contagem[f] ?? 0) + 1;
+}
+
+const daSemana = esquemaDeVagasDaSemana.parse({ geradoEm: agora, fonte: "Portal Gupy", vagas, demanda, contagem });
+writeFileSync(ARQUIVO_DE_VAGAS, JSON.stringify(daSemana, null, 2) + "\n");
+console.log(`Gravado ${ARQUIVO_DE_VAGAS}: ${daSemana.vagas.length} vagas`);
+
+if (config) {
+  const roadmaps = esquemaDeRoadmaps.parse({ geradoEm: agora, trilhas, projetos });
+  writeFileSync(ARQUIVO_DE_ROADMAPS, JSON.stringify(roadmaps, null, 2) + "\n");
+  console.log(
+    `Gravado ${ARQUIVO_DE_ROADMAPS}: ${Object.values(roadmaps.trilhas).reduce((n, t) => n + Object.keys(t ?? {}).length, 0)} trilhas, ${Object.keys(roadmaps.projetos).length} projetos (aguardando revisão)`,
+  );
+}

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { excluirMeuPerfil, sair } from "@/app/(site)/conta/acoes";
 import { Cartao } from "@/components/cartao";
 import { FormularioDePerfil } from "@/components/conta/formulario-de-perfil";
+import { Portfolio } from "@/components/conta/portfolio";
 import { TrilhasSalvas } from "@/components/conta/trilhas-salvas";
 import { VagaSalva } from "@/components/conta/vaga-salva";
 import { Topo } from "@/components/topo";
@@ -72,7 +73,14 @@ async function Perfil() {
         <h2 id="trilhas" className="text-[1.75rem] font-bold">
           Trilhas que estou seguindo
         </h2>
-        <TrilhasSalvas trilhas={trilhas} />
+        <TrilhasSalvas trilhas={trilhas} stacksDoPerfil={pessoa.stacks} />
+      </section>
+
+      <section className="flex flex-col gap-4" aria-labelledby="portfolio">
+        <h2 id="portfolio" className="text-[1.75rem] font-bold">
+          Meu portfólio
+        </h2>
+        <Portfolio trilhas={trilhas} />
       </section>
 
       <section className="flex flex-col gap-3 rounded-3xl bg-azul-suave p-6" aria-labelledby="dados">
@@ -80,8 +88,8 @@ async function Perfil() {
           Seus dados
         </h2>
         <p className="text-sm text-texto-secundario">
-          Guardamos o seu nome e e-mail do Google, o seu nível e ferramentas, as vagas que você salvou e o seu
-          progresso nas trilhas. Você pode excluir tudo a qualquer momento.
+          Guardamos o seu nome e e-mail do Google, o seu nível e ferramentas, as vagas que você salvou, o seu progresso
+          nas trilhas e os links de repositório que registrar. Você pode excluir tudo a qualquer momento.
         </p>
         <div className="flex flex-wrap gap-4">
           <form action={sair}>

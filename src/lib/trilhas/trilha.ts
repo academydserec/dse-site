@@ -28,6 +28,14 @@ const lista = (maximo: number, tamanho: number, minimo = 0) =>
     )
     .pipe(z.array(z.string()).min(minimo));
 
+/** Contexto da etapa: campos opcionais (trilhas antigas não têm) e que nunca invalidam a trilha. */
+const listaOpcional = (maximo: number, tamanho: number) =>
+  z
+    .array(z.string())
+    .transform((itens) => itens.map((i) => limpo(i, tamanho)).filter(Boolean).slice(0, maximo))
+    .optional()
+    .catch(undefined);
+
 /**
  * O que aceitamos da IA. Tudo é texto simples (nada de links ou HTML): o que passar do tamanho é cortado
  * e o que não tiver o formato esperado faz a resposta inteira ser recusada.
@@ -50,6 +58,16 @@ export const esquemaDeTrilha = z.object({
             .transform((n) => Math.min(12, Math.max(1, Math.round(n || 1)))),
           objetivos: lista(6, 160, 1),
           ferramentas: lista(8, 50),
+          // Por que a etapa importa nas vagas
+          porque: z
+            .string()
+            .transform((t) => limpo(t, 500) || undefined)
+            .optional()
+            .catch(undefined),
+          topicos: listaOpcional(8, 220),
+          passos: listaOpcional(6, 240),
+          pronto: listaOpcional(5, 200),
+          ondeEstudar: listaOpcional(4, 100),
           // Conselho de mentor (o que priorizar, erro comum, como mostrar em entrevista); opcional
           dica: z
             .string()

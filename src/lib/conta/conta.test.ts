@@ -6,7 +6,7 @@ import { criarBancoDeTeste } from "../../test/banco";
 import type { Trilha } from "../trilhas/trilha";
 import type { Vaga } from "../vagas/tratar";
 import { abrirSessao, encerrarSessao, resumoDoToken, usuarioDaSessao } from "./sessao";
-import { alternarVagaSalva, excluirTrilha, etapasConcluidas, idsDasVagasSalvas, listarTrilhas, marcarEtapa, listarVagasSalvas, MAXIMO_DE_TRILHAS, MAXIMO_DE_VAGAS, removerVagaSalva, salvarTrilha } from "./salvos";
+import { alternarVagaSalva, excluirTrilha, atualizarTrilha, etapasConcluidas, idsDasVagasSalvas, listarTrilhas, marcarEtapa, marcarTopico, salvarRepositorio, listarVagasSalvas, MAXIMO_DE_TRILHAS, MAXIMO_DE_VAGAS, removerVagaSalva, salvarTrilha } from "./salvos";
 import { AVISO_DO_PERFIL, entrarComGoogle, excluirPerfil } from "./usuarios";
 
 let db: NodePgDatabase<typeof schema>;
@@ -201,5 +201,39 @@ describe("progresso na trilha", () => {
   it("ignora índices inválidos guardados", () => {
     expect(etapasConcluidas({ etapas: [1, 2], concluidas: [1, 9, -1, "0", 1] })).toEqual([1]);
     expect(etapasConcluidas(null)).toEqual([]);
+  });
+});
+
+describe("tópicos, repositório e atualização da trilha", () => {
+  const comTopicos: Trilha = { ...trilha, etapas: trilha.etapas.map((e) => ({ ...e, topicos: ["JOINs", "Agregações"] })) };
+
+  async function seguindo() {
+    const r = await entrarComGoogle(db, { sub: "g-t", email: "t@exemplo.com", nome: "T" }, true);
+    if (!r.ok) throw new Error("falhou");
+    const salva = await salvarTrilha(db, r.usuarioId, { vagaId: null, area: "ia", trilha: comTopicos, nivel: "pleno" });
+    if (!("id" in salva)) throw new Error("falhou");
+    return { pessoa: r.usuarioId, id: salva.id };
+  }
+
+  it("marca tópicos e guarda o repositório, recusando link de fora", async () => {
+    const { pessoa, id } = await seguindo();
+    expect(await marcarTopico(db, pessoa, id, 0, 1, true)).toEqual(["0-1"]);
+    expect(await marcarTopico(db, pessoa, id, 0, 5, true)).toBeNull();
+    expect(await salvarRepositorio(db, pessoa, id, 0, "github.com/t/projeto")).toEqual({ "0": "https://github.com/t/projeto" });
+    expect(await salvarRepositorio(db, pessoa, id, 0, "https://evil.test/a/b")).toBe("link");
+    expect(await salvarRepositorio(db, pessoa, id, 0, "  ")).toEqual({});
+  });
+
+  it("atualiza para a versão publicada levando o progresso e o nível", async () => {
+    const { pessoa, id } = await seguindo();
+    await marcarEtapa(db, pessoa, id, 1, true);
+    await salvarRepositorio(db, pessoa, id, 1, "github.com/t/dois");
+    const publicada: Trilha = { ...comTopicos, titulo: "Trilha nova", etapas: [comTopicos.etapas[1], comTopicos.etapas[0], comTopicos.etapas[2]] };
+    const p = await atualizarTrilha(db, pessoa, id, publicada);
+    expect(p?.concluidas).toEqual([0]);
+    expect(p?.repositorios).toEqual({ "0": "https://github.com/t/dois" });
+    const [linha] = await listarTrilhas(db, pessoa);
+    expect(linha.titulo).toBe("Trilha nova");
+    expect((linha.conteudo as { nivel?: string }).nivel).toBe("pleno");
   });
 });

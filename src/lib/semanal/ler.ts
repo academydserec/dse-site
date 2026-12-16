@@ -1,12 +1,13 @@
-import dados from "@/data/semanal.json";
-import { esquemaSemanal, SEMANAL_VAZIO, type Semanal } from "./esquema";
+import roadmaps from "@/data/roadmaps.json";
+import vagas from "@/data/semanal.json";
+import { esquemaDeRoadmaps, esquemaDeVagasDaSemana, ROADMAPS_VAZIOS, VAGAS_VAZIAS, type Semanal } from "./esquema";
 
-/** O instantâneo da última rotina semanal. Se o arquivo estiver inválido, o site mostra o estado "em breve". */
+/** As vagas da semana e os roadmaps publicados. Um arquivo inválido vira o estado "em breve", sem derrubar o outro. */
 export function lerSemanal(): Semanal {
-  const lido = esquemaSemanal.safeParse(dados);
-  if (!lido.success) {
-    console.error("src/data/semanal.json inválido");
-    return SEMANAL_VAZIO;
-  }
-  return lido.data;
+  const v = esquemaDeVagasDaSemana.safeParse(vagas);
+  const r = esquemaDeRoadmaps.safeParse(roadmaps);
+  if (!v.success) console.error("src/data/semanal.json inválido");
+  if (!r.success) console.error("src/data/roadmaps.json inválido");
+  const { trilhas, projetos } = r.success ? r.data : ROADMAPS_VAZIOS;
+  return { ...(v.success ? v.data : VAGAS_VAZIAS), trilhas, projetos };
 }

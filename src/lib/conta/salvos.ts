@@ -1,8 +1,9 @@
 import { and, count, desc, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "../../db/schema";
-import type { Trilha } from "../trilhas/trilha";
+import { esquemaDeTrilha, type Trilha } from "../trilhas/trilha";
 import type { Vaga } from "../vagas/tratar";
+import { lerProgresso, linkDeRepositorio, migrarProgresso, nivelDaTrilha, type Progresso } from "./progresso";
 
 type Banco = NodePgDatabase<typeof schema>;
 const { vagaSalva, trilhaSalva } = schema;
@@ -58,43 +59,96 @@ export const listarTrilhas = (db: Banco, usuarioId: string) =>
 export async function salvarTrilha(
   db: Banco,
   usuarioId: string,
-  { vagaId, area, trilha }: { vagaId: number | null; area: string; trilha: Trilha },
+  { vagaId, area, trilha, nivel }: { vagaId: number | null; area: string; trilha: Trilha; nivel?: string },
 ): Promise<{ id: string } | { erro: "limite" }> {
   return db.transaction(async (tx) => {
     const [{ total }] = await tx.select({ total: count() }).from(trilhaSalva).where(eq(trilhaSalva.usuarioId, usuarioId));
     if (total >= MAXIMO_DE_TRILHAS) return { erro: "limite" as const };
     const [criada] = await tx
       .insert(trilhaSalva)
-      .values({ usuarioId, vagaId, area, titulo: trilha.titulo, conteudo: trilha })
+      .values({ usuarioId, vagaId, area, titulo: trilha.titulo, conteudo: nivel ? { ...trilha, nivel } : trilha })
       .returning({ id: trilhaSalva.id });
     return { id: criada.id };
   });
 }
 
-/** Etapas concluídas guardadas com a trilha: só índices válidos, sem repetição e em ordem. */
-export function etapasConcluidas(conteudo: unknown): number[] {
-  const c = conteudo as { concluidas?: unknown; etapas?: unknown } | null;
-  const total = Array.isArray(c?.etapas) ? c.etapas.length : 0;
-  if (!Array.isArray(c?.concluidas)) return [];
-  const validas = c.concluidas.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < total);
-  return [...new Set(validas)].sort((a, b) => a - b);
-}
+export const etapasConcluidas = (conteudo: unknown) => lerProgresso(conteudo).concluidas;
 
-/** Marca ou desmarca uma etapa de uma trilha da própria pessoa. Devolve null se a trilha ou a etapa não existem. */
-export async function marcarEtapa(db: Banco, usuarioId: string, id: string, indice: number, feita: boolean) {
+/**
+ * Altera o conteúdo de uma trilha da própria pessoa, com a linha travada (duas marcações ao mesmo tempo
+ * não se apagam). `mudar` devolve o novo conteúdo, ou null para não fazer nada.
+ */
+async function alterarTrilha(
+  db: Banco,
+  usuarioId: string,
+  id: string,
+  mudar: (conteudo: Record<string, unknown>, progresso: Progresso) => Record<string, unknown> | null,
+) {
   return db.transaction(async (tx) => {
     const daPessoa = and(eq(trilhaSalva.usuarioId, usuarioId), eq(trilhaSalva.id, id));
-    // Trava a linha: duas marcações ao mesmo tempo não se apagam
     const [linha] = await tx.select().from(trilhaSalva).where(daPessoa).for("update");
-    const etapas = (linha?.conteudo as { etapas?: unknown } | null)?.etapas;
-    if (!linha || !Array.isArray(etapas) || !Number.isInteger(indice) || indice < 0 || indice >= etapas.length) return null;
+    if (!linha) return null;
+    const atual = linha.conteudo as Record<string, unknown>;
+    const novo = mudar(atual, lerProgresso(atual));
+    if (!novo) return null;
+    await tx
+      .update(trilhaSalva)
+      .set({ conteudo: novo, titulo: typeof novo.titulo === "string" ? novo.titulo : linha.titulo })
+      .where(daPessoa);
+    return lerProgresso(novo);
+  });
+}
 
-    const concluidas = new Set(etapasConcluidas(linha.conteudo));
-    if (feita) concluidas.add(indice);
-    else concluidas.delete(indice);
-    const conteudo = { ...(linha.conteudo as object), concluidas: [...concluidas].sort((a, b) => a - b) };
-    await tx.update(trilhaSalva).set({ conteudo }).where(daPessoa);
-    return conteudo.concluidas;
+const etapasDe = (conteudo: Record<string, unknown>) =>
+  (Array.isArray(conteudo.etapas) ? conteudo.etapas : []) as { topicos?: unknown[] }[];
+const alternar = <T>(lista: T[], item: T, marcado: boolean) =>
+  marcado ? [...new Set([...lista, item])] : lista.filter((x) => x !== item);
+
+export async function marcarEtapa(db: Banco, usuarioId: string, id: string, indice: number, feita: boolean) {
+  const p = await alterarTrilha(db, usuarioId, id, (c, atual) =>
+    Number.isInteger(indice) && indice >= 0 && indice < etapasDe(c).length
+      ? { ...c, concluidas: alternar(atual.concluidas, indice, feita).sort((a, b) => a - b) }
+      : null,
+  );
+  return p?.concluidas ?? null;
+}
+
+export async function marcarTopico(db: Banco, usuarioId: string, id: string, etapa: number, topico: number, feito: boolean) {
+  const p = await alterarTrilha(db, usuarioId, id, (c, atual) => {
+    const existe = Number.isInteger(etapa) && Number.isInteger(topico) && topico >= 0 && topico < (etapasDe(c)[etapa]?.topicos?.length ?? 0);
+    return existe ? { ...c, topicosFeitos: alternar(atual.topicos, `${etapa}-${topico}`, feito) } : null;
+  });
+  return p?.topicos ?? null;
+}
+
+/** Guarda (ou, com texto vazio, apaga) o link do repositório do projeto de uma etapa. */
+export async function salvarRepositorio(db: Banco, usuarioId: string, id: string, etapa: number, valor: string) {
+  const link = valor.trim() === "" ? "" : linkDeRepositorio(valor);
+  if (link === null) return "link" as const;
+  const p = await alterarTrilha(db, usuarioId, id, (c, atual) => {
+    if (!Number.isInteger(etapa) || etapa < 0 || etapa >= etapasDe(c).length) return null;
+    const repositorios = { ...atual.repositorios };
+    if (link) repositorios[etapa] = link;
+    else delete repositorios[etapa];
+    return { ...c, repositorios };
+  });
+  return p ? p.repositorios : null;
+}
+
+/** Troca a cópia pela versão publicada, levando o progresso. */
+export async function atualizarTrilha(db: Banco, usuarioId: string, id: string, publicada: Trilha) {
+  return alterarTrilha(db, usuarioId, id, (c, atual) => {
+    const antiga = esquemaDeTrilha.safeParse(c);
+    if (!antiga.success) return null;
+    const p = migrarProgresso(antiga.data, atual, publicada);
+    return {
+      ...publicada,
+      nivel: nivelDaTrilha(c),
+      concluidas: p.concluidas,
+      topicosFeitos: p.topicos,
+      repositorios: p.repositorios,
+      outrosRepositorios: p.outrosRepositorios,
+    };
   });
 }
 
