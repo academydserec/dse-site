@@ -53,7 +53,7 @@ e disparar o deploy.
 
 ## Perfil (login com Google)
 
-Para **salvar vagas**, ver o **match** com o seu perfil e **criar trilhas para uma vaga**, a pessoa entra com a conta
+Para **salvar vagas**, ver o **match** com o seu perfil e **seguir um roadmap marcando o progresso**, a pessoa entra com a conta
 Google. O login só pede nome e e-mail (escopos `openid email profile`), nunca a senha.
 
 - **Fluxo** (`src/lib/conta/google.ts`, `src/app/api/conta/google/*`): OpenID Connect com código + PKCE, `state` e
@@ -66,8 +66,10 @@ Google. O login só pede nome e e-mail (escopos `openid email profile`), nunca a
   resumo (SHA-256) do token.
 - **Match** (`src/lib/conta/match.ts`): 70% pelas ferramentas da vaga que a pessoa tem e 30% pelo nível (sobrar nível
   pesa menos do que faltar). Mostra o que a pessoa tem e o que falta aprender.
-- **Trilha da vaga:** a IA recebe a vaga (como dado), o nível e as ferramentas que a pessoa tem e as que faltam.
-  Limites: 5 por hora por pessoa e o teto diário geral de 300; no máximo 20 trilhas e 50 vagas salvas por pessoa.
+- **Seguir um roadmap:** a pessoa segue um dos roadmaps gerais da semana (cópia guardada em `trilha_salva`, então
+  não muda quando a semana vira) e marca as etapas concluídas. A vaga salva indica o roadmap mais próximo. O match do
+  roadmap compara as ferramentas que as vagas do nível pedem com as do perfil. Máximo de 20 trilhas e 50 vagas.
+- **Custo de IA:** nenhuma visita ou ação de usuário chama a IA; só a rotina semanal (16 chamadas).
 - **Exclusão:** "Excluir meu perfil e meus dados" apaga perfil, sessões, vagas e trilhas; o registro do aceite
   permanece, marcado como revogado.
 - **Banco:** tabelas `usuario`, `sessao_usuario`, `vaga_salva` e `trilha_salva` (todas com RLS).

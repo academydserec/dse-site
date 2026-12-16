@@ -109,8 +109,8 @@ dos parceiros em `public/parceiros/`.
   (`.github/workflows/atualizar-semanal.yml`), que grava `src/data/semanal.json` e publica. O site não consulta
   a Gupy nem a IA durante as visitas. Detalhes, proteções e como rodar à mão em [docs/academy.md](docs/academy.md).
 - Segredo do GitHub Actions: `GROQ_API_KEY`. Sem ele, só as vagas se atualizam.
-- Perfil com **login Google**: salvar vagas, informar nível e ferramentas, ver o **match** com cada vaga salva e criar
-  trilhas para uma vaga (`/conta`). Variáveis: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SITE_URL`; sem elas só o
+- Perfil com **login Google**: salvar vagas, informar nível e ferramentas, ver o **match** com cada vaga salva e seguir
+  um roadmap marcando as etapas (`/conta`). Variáveis: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SITE_URL`; sem elas só o
   login fica indisponível. Detalhes e proteções em [docs/academy.md](docs/academy.md).
 
 ### Parcerias

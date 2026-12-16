@@ -4,7 +4,16 @@ const chip = "rounded-full bg-azul-suave px-3 py-1 text-sm";
 const semanasDe = (inicio: number, fim: number) => (inicio === fim ? `semana ${inicio}` : `semanas ${inicio} a ${fim}`);
 
 /** A trilha como um caminho: ponto de partida, etapas em ordem (com o período de cada uma) e a meta. */
-export function Roadmap({ trilha, meta }: { trilha: Trilha; meta: string }) {
+export function Roadmap({
+  trilha,
+  meta,
+  progresso,
+}: {
+  trilha: Trilha;
+  meta: string;
+  /** Só para quem está seguindo a trilha: o que já concluiu e como marcar. */
+  progresso?: { concluidas: number[]; ocupado: boolean; marcar: (indice: number, feita: boolean) => void };
+}) {
   const total = trilha.etapas.reduce((soma, e) => soma + e.semanas, 0);
   // Período de cada etapa, somando as anteriores
   const periodos = trilha.etapas.map((e, i) => {
@@ -32,9 +41,11 @@ export function Roadmap({ trilha, meta }: { trilha: Trilha; meta: string }) {
           <li className="relative flex gap-4" key={`${i}-${etapa.titulo}`}>
             <span
               aria-hidden="true"
-              className="z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-azul font-titulo font-bold text-white"
+              className={`z-10 flex size-9 shrink-0 items-center justify-center rounded-full font-titulo font-bold text-white ${
+                progresso?.concluidas.includes(i) ? "bg-emerald-600" : "bg-azul"
+              }`}
             >
-              {i + 1}
+              {progresso?.concluidas.includes(i) ? "✓" : i + 1}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-3 rounded-3xl bg-fundo p-5">
               <div className="flex flex-wrap items-center gap-3">
@@ -66,6 +77,18 @@ export function Roadmap({ trilha, meta }: { trilha: Trilha; meta: string }) {
                 <strong>Pratique:</strong> {etapa.projeto.nome}. {etapa.projeto.descricao}{" "}
                 <span className="text-texto-secundario">Entregue: {etapa.projeto.entregavel}</span>
               </p>
+              {progresso && (
+                <label className="flex cursor-pointer items-center gap-3 self-start rounded-full border border-azul bg-white px-4 py-2 font-semibold has-checked:bg-azul-suave has-disabled:opacity-60">
+                  <input
+                    type="checkbox"
+                    className="size-4"
+                    checked={progresso.concluidas.includes(i)}
+                    disabled={progresso.ocupado}
+                    onChange={(e) => progresso.marcar(i, e.target.checked)}
+                  />
+                  Concluí esta etapa
+                </label>
+              )}
             </div>
           </li>
         ))}
