@@ -21,8 +21,9 @@ export function TrilhasDaSemana({
   trilhas,
   demanda,
   projetos,
+  contagem,
   perfil,
-}: Pick<Semanal, "trilhas" | "demanda" | "projetos"> & {
+}: Pick<Semanal, "trilhas" | "demanda" | "projetos" | "contagem"> & {
   /** Perfil de quem entrou; ausente para quem não entrou. */
   perfil?: PerfilProfissional;
 }) {
@@ -120,7 +121,7 @@ export function TrilhasDaSemana({
               )}
             </p>
           </div>
-          <Roadmap trilha={trilha} meta={`vaga ${NIVEIS_DE_TRILHA[nivelVisivel].rotulo} em ${AREAS[area]}`} />
+          <Roadmap contagem={contagem} trilha={trilha} meta={`vaga ${NIVEIS_DE_TRILHA[nivelVisivel].rotulo} em ${AREAS[area]}`} />
         </>
       )}
 

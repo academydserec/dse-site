@@ -1,31 +1,34 @@
 import { describe, expect, it, vi } from "vitest";
+import roadmaps from "../../data/roadmaps.json";
 import dados from "../../data/semanal.json";
 import { areaDaVaga } from "../trilhas/vaga";
 import { buscarVagasNaGupy, BUSCAS } from "../vagas/buscar";
-import { esquemaSemanal } from "./esquema";
+import { esquemaDeRoadmaps, esquemaDeVagasDaSemana } from "./esquema";
 
-describe("src/data/semanal.json", () => {
-  it("tem o formato que o site espera (se a rotina gravar algo inválido, a CI avisa)", () => {
-    const lido = esquemaSemanal.safeParse(dados);
-    expect(lido.error?.issues).toBeUndefined();
-    expect(lido.success).toBe(true);
+describe("arquivos de dados", () => {
+  it("têm o formato que o site espera (se a rotina ou a revisão gravarem algo inválido, a CI avisa)", () => {
+    expect(esquemaDeVagasDaSemana.safeParse(dados).error?.issues).toBeUndefined();
+    expect(esquemaDeRoadmaps.safeParse(roadmaps).error?.issues).toBeUndefined();
   });
 });
 
-describe("esquemaSemanal", () => {
-  const base = { geradoEm: null, fonte: "x", vagas: [], demanda: {}, trilhas: {}, projetos: {} };
+describe("esquemas", () => {
+  const vagas = { geradoEm: null, fonte: "x", vagas: [], demanda: {}, contagem: {} };
+  const semRoadmaps = { geradoEm: null, trilhas: {}, projetos: {} };
   const vaga = { id: 1, titulo: "Analista de Dados", empresa: "E", local: "Remoto", nivel: "Pleno", stack: ["SQL"], url: "https://e.gupy.io/job/1", publicadaEm: null };
 
-  it("aceita o vazio e uma vaga válida", () => {
-    expect(esquemaSemanal.safeParse(base).success).toBe(true);
-    expect(esquemaSemanal.safeParse({ ...base, vagas: [vaga] }).success).toBe(true);
+  it("aceitam o vazio e uma vaga válida", () => {
+    expect(esquemaDeVagasDaSemana.safeParse(vagas).success).toBe(true);
+    expect(esquemaDeVagasDaSemana.safeParse({ ...vagas, vagas: [vaga] }).success).toBe(true);
+    expect(esquemaDeRoadmaps.safeParse(semRoadmaps).success).toBe(true);
   });
 
-  it("recusa vaga com link fora da Gupy ou sem https, e área desconhecida", () => {
-    expect(esquemaSemanal.safeParse({ ...base, vagas: [{ ...vaga, url: "https://evil.test/job/1" }] }).success).toBe(false);
-    expect(esquemaSemanal.safeParse({ ...base, vagas: [{ ...vaga, url: "http://e.gupy.io/job/1" }] }).success).toBe(false);
-    expect(esquemaSemanal.safeParse({ ...base, demanda: { culinaria: {} } }).success).toBe(false);
-    expect(esquemaSemanal.safeParse({ ...base, trilhas: { ia: { mestre: {} } } }).success).toBe(false);
+  it("recusam vaga com link fora da Gupy ou sem https, área e nível desconhecidos", () => {
+    const comUrl = (url: string) => esquemaDeVagasDaSemana.safeParse({ ...vagas, vagas: [{ ...vaga, url }] }).success;
+    expect(comUrl("https://evil.test/job/1")).toBe(false);
+    expect(comUrl("http://e.gupy.io/job/1")).toBe(false);
+    expect(esquemaDeVagasDaSemana.safeParse({ ...vagas, demanda: { culinaria: {} } }).success).toBe(false);
+    expect(esquemaDeRoadmaps.safeParse({ ...semRoadmaps, trilhas: { ia: { mestre: {} } } }).success).toBe(false);
   });
 });
 

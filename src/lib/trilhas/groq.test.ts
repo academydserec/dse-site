@@ -139,3 +139,21 @@ describe("conselho do mentor e ideia de projeto", () => {
     expect(lerProjeto("não é json")).toBeNull();
   });
 });
+
+describe("contexto das etapas", () => {
+  it("aceita os campos novos, limpa e limita", () => {
+    const rica = { ...etapa(1), porque: " importa\u0000 ", topicos: Array(12).fill("t"), passos: ["p"], pronto: ["ok", ""], ondeEstudar: ["Docs"] };
+    const lida = lerTrilha(JSON.stringify({ ...trilha, etapas: [rica, etapa(2), etapa(3)] }))!.etapas[0];
+    expect(lida.porque).toBe("importa");
+    expect(lida.topicos).toHaveLength(8);
+    expect(lida.pronto).toEqual(["ok"]);
+    expect(lida.ondeEstudar).toEqual(["Docs"]);
+  });
+
+  it("trilha sem contexto continua válida, e campo com formato errado é ignorado", () => {
+    expect(lerTrilha(JSON.stringify(trilha))!.etapas[0].topicos).toBeUndefined();
+    const torta = { ...etapa(1), porque: 5, topicos: "texto", passos: [1] };
+    const lida = lerTrilha(JSON.stringify({ ...trilha, etapas: [torta, etapa(2), etapa(3)] }))!.etapas[0];
+    expect([lida.porque, lida.topicos, lida.passos]).toEqual([undefined, undefined, undefined]);
+  });
+});

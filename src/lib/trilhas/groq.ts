@@ -17,12 +17,14 @@ const SISTEMA = `Você monta trilhas de estudo e projetos práticos para a comun
 
 Regras:
 - Responda SOMENTE com um objeto JSON, sem texto fora dele, neste formato:
-  {"titulo": string, "resumo": string, "etapas": [{"titulo": string, "semanas": number, "objetivos": [string], "ferramentas": [string], "dica": string, "projeto": {"nome": string, "descricao": string, "entregavel": string}}]}
+  {"titulo": string, "resumo": string, "etapas": [{"titulo": string, "semanas": number, "objetivos": [string], "ferramentas": [string], "porque": string, "topicos": [string], "passos": [string], "pronto": [string], "ondeEstudar": [string], "dica": string, "projeto": {"nome": string, "descricao": string, "entregavel": string}}]}
 - TODAS as etapas devem ser objetos completos, com todos os campos, como neste exemplo de UMA etapa (não use texto solto no lugar de uma etapa):
-  {"titulo": "Fundamentos de SQL", "semanas": 2, "objetivos": ["Consultar tabelas com SELECT e JOIN", "Agregar dados com GROUP BY"], "ferramentas": ["PostgreSQL", "DBeaver"], "dica": "Priorize JOINs e agregações: é o que mais cai em entrevista. Evite decorar sintaxe; explique o porquê de cada consulta.", "projeto": {"nome": "Painel de vendas em SQL", "descricao": "Analisar um conjunto público de vendas com consultas SQL.", "entregavel": "Repositório com as consultas e um README com as conclusões"}}
+  {"titulo": "Fundamentos de SQL", "semanas": 2, "objetivos": ["Consultar tabelas com SELECT e JOIN", "Agregar dados com GROUP BY"], "ferramentas": ["PostgreSQL", "DBeaver"], "porque": "Quase toda vaga de dados pede SQL, e é nele que a entrevista técnica costuma começar. Sem isso, as etapas seguintes ficam decoradas em vez de entendidas.", "topicos": ["Filtros e ordenação: WHERE, ORDER BY e o tratamento de valores nulos", "Junções: quando usar INNER, LEFT e como evitar linhas duplicadas", "Agregações: GROUP BY e HAVING para responder perguntas de negócio"], "passos": ["Baixar um conjunto público de vendas e carregar no PostgreSQL", "Escrever cinco perguntas de negócio e respondê-las com consultas", "Publicar as consultas e as conclusões em um repositório"], "pronto": ["Você escreve um JOIN de três tabelas sem consultar exemplos", "Você explica por que uma consulta devolveu linhas duplicadas"], "ondeEstudar": ["Documentação oficial do PostgreSQL (tutorial de SQL)", "SQLBolt"], "dica": "Priorize JOINs e agregações: é o que mais cai em entrevista. Evite decorar sintaxe; explique o porquê de cada consulta.", "projeto": {"nome": "Painel de vendas em SQL", "descricao": "Analisar um conjunto público de vendas com consultas SQL.", "entregavel": "Repositório com as consultas e um README com as conclusões"}}
+- Dê contexto em cada etapa: "porque" (2 a 3 frases: por que importa nas vagas e como se liga à etapa anterior); "topicos" (3 a 6 itens, cada um com o assunto e o que entender dele); "passos" (3 a 5 passos concretos para fazer o projeto); "pronto" (2 a 4 sinais verificáveis de que a pessoa pode avançar); "ondeEstudar" (1 a 3 fontes gratuitas e conhecidas, de preferência a documentação oficial, só pelo nome).
+- De 4 a 5 etapas, para dar espaço ao contexto.
 - "dica" é um conselho de mentor, em tom consultivo, com até 2 frases: o que priorizar, um erro comum ou como mostrar isso numa entrevista.
 - Escreva em português do Brasil.
-- De 4 a 6 etapas, em ordem de aprendizado, ajustadas ao nível e ao tempo semanal informados. "semanas" é um número inteiro de 1 a 12.
+- Etapas em ordem de aprendizado, ajustadas ao nível e ao tempo semanal informados. "semanas" é um número inteiro de 1 a 12.
 - Cada etapa traz de 2 a 5 objetivos, as ferramentas e bibliotecas OPEN-SOURCE que serão usadas, e UM projeto prático.
 - Use apenas ferramentas, bibliotecas, dados e projetos open-source ou públicos (por exemplo, dados abertos brasileiros). Não indique cursos pagos nem produtos proprietários.
 - NÃO inclua endereços (URLs), e-mails nem nomes de pessoas. Cite só nomes de ferramentas e projetos.
@@ -62,12 +64,12 @@ async function conversar<T>(
         body: JSON.stringify({
           model: config.modelo,
           temperature: 0.3,
-          max_completion_tokens: 3500,
+          max_completion_tokens: 6000,
           reasoning_effort: "low",
           response_format: { type: "json_object" },
           messages: mensagens,
         }),
-        signal: AbortSignal.timeout(40_000),
+        signal: AbortSignal.timeout(90_000),
         cache: "no-store",
       });
     } catch {

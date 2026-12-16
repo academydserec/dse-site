@@ -1,0 +1,2618 @@
+{
+  "geradoEm": "2026-12-16T01:13:28.234Z",
+  "trilhas": {
+    "engenharia_de_dados": {
+      "junior": {
+        "titulo": "Trilha de Engenharia de Dados – Nível Básico",
+        "resumo": "Caminho estruturado de 5 etapas para quem tem 6 h/semana e quer conquistar uma vaga júnior. Cada etapa combina teoria, prática e um mini‑projeto usando ferramentas open‑source e dados públicos brasileiros.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos de SQL",
+            "semanas": 2,
+            "objetivos": [
+              "Entender modelagem relacional",
+              "Escrever SELECTs simples e avançados",
+              "Aplicar JOINs e agregações"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver"
+            ],
+            "porque": "SQL é a base de quase todas as vagas de dados; sem domínio de consultas você não consegue validar pipelines nem criar relatórios. Esta etapa prepara o terreno para a ingestão de dados nas próximas fases.",
+            "topicos": [
+              "Modelagem de tabelas: chaves primárias e estrangeiras",
+              "Filtros e ordenação: WHERE, ORDER BY e tratamento de nulos",
+              "Junções: INNER, LEFT, RIGHT e como evitar duplicidade",
+              "Agregações: GROUP BY, HAVING e funções de janela"
+            ],
+            "passos": [
+              "Instalar PostgreSQL localmente e conectar via DBeaver",
+              "Carregar o dataset público de comércio exterior brasileiro (CSV)",
+              "Responder 5 perguntas de negócio usando SELECTs com JOINs e GROUP BY",
+              "Documentar as consultas em um repositório Git",
+              "Criar um README resumindo insights e desafios"
+            ],
+            "pronto": [
+              "Você escreve consultas com três tabelas diferentes sem consultar exemplos",
+              "Você explica por que um JOIN gerou linhas duplicadas",
+              "Você exporta resultados para CSV e interpreta métricas de negócio"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Curso gratuito de SQL da DataCamp (modo gratuito)"
+            ],
+            "dica": "Foque em entender o porquê das cláusulas, não só na sintaxe; isso impressiona nas entrevistas técnicas.",
+            "projeto": {
+              "nome": "Análise de Exportações Brasileiras",
+              "descricao": "Usando o dataset de exportações, responder perguntas de negócio via SQL.",
+              "entregavel": "Repositório Git com scripts SQL, resultados em CSV e README explicativo"
+            }
+          },
+          {
+            "titulo": "Python para Engenharia de Dados",
+            "semanas": 2,
+            "objetivos": [
+              "Manipular arquivos CSV/JSON",
+              "Usar pandas para limpeza e transformação",
+              "Automatizar tarefas com scripts"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "Jupyter Notebook"
+            ],
+            "porque": "Python é a linguagem mais requisitada para construir pipelines de dados; aqui você aprende a preparar dados antes de carregá‑los. A etapa segue a de SQL, pois muitas vezes a extração começa em arquivos brutos antes de inserir no banco.",
+            "topicos": [
+              "Estruturas de dados básicas: listas, dicionários e DataFrames",
+              "Leitura e escrita de CSV, JSON e Parquet",
+              "Operações de limpeza: tratamento de valores ausentes, tipos e duplicatas",
+              "Transformações: groupby, pivot, merge e apply"
+            ],
+            "passos": [
+              "Criar um ambiente virtual e instalar pandas",
+              "Carregar o mesmo dataset de exportações usado na etapa SQL",
+              "Realizar limpeza: remover linhas incompletas e padronizar códigos de produto",
+              "Gerar um DataFrame resumido por estado e exportar para Parquet",
+              "Salvar o script em um notebook e versionar no Git"
+            ],
+            "pronto": [
+              "Você lê e grava arquivos em pelo menos três formatos diferentes",
+              "Você aplica funções de agregação e reshape sem erros",
+              "Seu código está versionado e inclui README com instruções de execução"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Tutorial de Python para Data Science da Real Python (seção gratuita)",
+              "Guia de boas práticas de código Python da comunidade"
+            ],
+            "dica": "Escreva funções reutilizáveis; isso facilita a migração para orquestradores como Airflow mais adiante.",
+            "projeto": {
+              "nome": "Pipeline de Limpeza de Exportações",
+              "descricao": "Script Python que lê, limpa e salva o dataset em Parquet pronto para ingestão.",
+              "entregavel": "Notebook ou script .py versionado, com instruções de execução"
+            }
+          },
+          {
+            "titulo": "Orquestração com Apache Airflow",
+            "semanas": 1,
+            "objetivos": [
+              "Instalar e configurar Airflow localmente",
+              "Criar DAGs simples para ETL",
+              "Entender operadores e dependências"
+            ],
+            "ferramentas": [
+              "Apache Airflow",
+              "Docker",
+              "Python"
+            ],
+            "porque": "Airflow automatiza pipelines de dados, requisito frequente em vagas júnior. Esta etapa conecta o SQL e o Python, mostrando como encadear tarefas de extração, transformação e carga.",
+            "topicos": [
+              "Arquitetura de DAGs: tasks, operadores e dependências",
+              "Operadores padrão: BashOperator, PythonOperator, PostgresOperator",
+              "Conexões e variáveis no Airflow",
+              "Monitoramento e logs de execução"
+            ],
+            "passos": [
+              "Rodar Airflow via Docker Compose",
+              "Criar uma DAG que executa o script Python da etapa anterior e carrega o Parquet no PostgreSQL",
+              "Testar a DAG em modo backfill e validar a carga",
+              "Adicionar logging e tratamento de falhas simples",
+              "Versionar a DAG no mesmo repositório do projeto"
+            ],
+            "pronto": [
+              "A DAG roda do início ao fim sem erros",
+              "Você consegue visualizar logs e status das tasks no UI",
+              "A carga no banco de dados foi verificada com uma query SQL"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Apache Airflow",
+              "Tutorial de Airflow da Astronomer (seção gratuita)"
+            ],
+            "dica": "Comece com DAGs curtas; complexidade excessiva atrasa a depuração e demonstra pouca maturidade em entrevistas.",
+            "projeto": {
+              "nome": "ETL de Exportações com Airflow",
+              "descricao": "DAG que extrai, limpa e carrega o dataset de exportações no PostgreSQL.",
+              "entregavel": "Código da DAG e README com instruções de deploy"
+            }
+          },
+          {
+            "titulo": "Fundamentos de Cloud – AWS e Azure (Serviços de Dados)",
+            "semanas": 1,
+            "objetivos": [
+              "Entender S3 e Blob Storage",
+              "Criar buckets e fazer upload via CLI",
+              "Configurar um data warehouse simples (AWS Redshift ou Azure Synapse Serverless)"
+            ],
+            "ferramentas": [
+              "AWS CLI",
+              "Azure CLI",
+              "Amazon S3",
+              "Azure Blob Storage"
+            ],
+            "porque": "Vagas júnior pedem familiaridade com cloud; saber mover dados entre storage e bancos demonstra capacidade de operar em ambientes reais. Esta etapa complementa o Airflow, que costuma rodar na nuvem.",
+            "topicos": [
+              "Armazenamento de objetos: buckets, políticas de acesso e versionamento",
+              "CLI: comandos básicos para listar, copiar e sincronizar arquivos",
+              "Data warehouse serverless: conceitos de consulta direta sobre arquivos Parquet",
+              "Integração básica entre Airflow e S3/Blob via operadores"
+            ],
+            "passos": [
+              "Criar um bucket S3 e um container Blob (usando contas gratuitas)",
+              "Upload do arquivo Parquet gerado na etapa Python para ambos os storages",
+              "Executar uma query SQL serverless (Athena ou Azure Synapse) sobre o Parquet",
+              "Documentar custos e boas práticas de segurança"
+            ],
+            "pronto": [
+              "Você consegue subir e baixar arquivos usando a CLI de ambas as clouds",
+              "Você roda uma query serverless que retorna resultados corretos",
+              "Você descreve políticas de acesso mínimas necessárias"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial da AWS S3",
+              "Documentação oficial do Azure Blob Storage",
+              "Guia de introdução ao Amazon Athena"
+            ],
+            "dica": "Use sempre o princípio do menor privilégio nas políticas; isso mostra maturidade e evita surpresas em produção.",
+            "projeto": {
+              "nome": "Data Lake de Exportações na Cloud",
+              "descricao": "Armazenar o Parquet no S3 e Blob e consultar com Athena e Synapse.",
+              "entregavel": "Scripts CLI, query de exemplo e relatório de custos"
+            }
+          },
+          {
+            "titulo": "Visualização e Reporting com Power BI e Azure Data Explorer",
+            "semanas": 1,
+            "objetivos": [
+              "Conectar Power BI a fontes de dados cloud",
+              "Criar dashboards interativos",
+              "Publicar relatório e gerar insights executivos"
+            ],
+            "ferramentas": [
+              "Power BI Desktop",
+              "Azure Data Explorer"
+            ],
+            "porque": "A camada de visualização é o ponto de contato com negócios; saber montar dashboards demonstra o ciclo completo de dados. Esta etapa finaliza o ciclo iniciado com SQL e termina a trilha pronta para entrevistas.",
+            "topicos": [
+              "Conexão a bancos e arquivos Parquet via DirectQuery",
+              "Modelagem de dados no Power BI: relacionamentos e medidas DAX simples",
+              "Construção de visualizações: filtros, slicers e drill‑through",
+              "Publicação e compartilhamento seguro"
+            ],
+            "passos": [
+              "Importar o dataset de exportações direto do S3 usando DirectQuery",
+              "Criar medidas DAX para total exportado por estado e por produto",
+              "Montar um dashboard com gráficos de tendência e mapa de calor",
+              "Exportar o relatório como PDF e publicar no workspace gratuito"
+            ],
+            "pronto": [
+              "O dashboard atualiza ao mudar parâmetros no S3",
+              "Você explica a lógica das medidas DAX criadas",
+              "O relatório foi compartilhado e pode ser visualizado por outro usuário"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Power BI Desktop",
+              "Tutorial de Power BI com fontes de dados Azure"
+            ],
+            "dica": "Priorize métricas de negócio claras e explique como cada visual ajuda na tomada de decisão; isso impressiona recrutadores.",
+            "projeto": {
+              "nome": "Dashboard de Exportações Brasileiras",
+              "descricao": "Dashboard Power BI que consome o Parquet no S3 e mostra indicadores chave.",
+              "entregavel": "Arquivo .pbix e documentação de conexão"
+            }
+          }
+        ]
+      },
+      "pleno": {
+        "titulo": "Trilha de Engenharia de Dados – Nível Intermediário",
+        "resumo": "Preparação focada nas tecnologias mais demandadas para vagas de Engenheiro de Dados Pleno, com 6 h semanais de estudo e um projeto integrando SQL, Python, Airflow, AWS, Azure e Power BI.",
+        "etapas": [
+          {
+            "titulo": "SQL avançado e modelagem dimensional",
+            "semanas": 2,
+            "objetivos": [
+              "Dominar consultas avançadas (CTE, window functions, pivots)",
+              "Projetar esquemas estrela e snowflake",
+              "Otimizar consultas em grandes volumes"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver"
+            ],
+            "porque": "SQL continua sendo a base para ingestão e análise de dados; dominar consultas avançadas permite criar pipelines eficientes antes de mover para orquestração.",
+            "topicos": [
+              "CTE e recursão: como estruturar consultas legíveis",
+              "Funções de janela: ranking, cumulative sums e análises temporais",
+              "Pivot e unpivot: transformar linhas em colunas e vice‑versa",
+              "Índices e planos de execução: identificar gargalos",
+              "Modelagem dimensional: fatos, dimensões e granularidade"
+            ],
+            "passos": [
+              "Instalar PostgreSQL localmente e carregar o dataset público de comércio eletrônico brasileiro",
+              "Criar 5 consultas avançadas que respondam perguntas de negócio usando CTE, window e pivot",
+              "Modelar o esquema dimensional para o dataset e gerar o script DDL",
+              "Medir tempo de execução e aplicar índices para melhorar performance",
+              "Documentar tudo em um repositório Git com README explicativo"
+            ],
+            "pronto": [
+              "Você escreve consultas com CTE e funções de janela sem consultar exemplos",
+              "Você justifica a escolha de índices e demonstra melhoria de performance",
+              "Você descreve o modelo dimensional e relaciona tabelas de fato e dimensão"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Curso gratuito de modelagem dimensional da comunidade"
+            ],
+            "dica": "Priorize funções de janela e modelagem dimensional; são recorrentes em entrevistas técnicas de dados.",
+            "projeto": {
+              "nome": "Data Warehouse de E‑Commerce",
+              "descricao": "Construa um DW dimensional sobre dados de vendas e execute análises avançadas via SQL.",
+              "entregavel": "Repositório Git com scripts DDL, consultas SQL otimizadas e relatório de performance"
+            }
+          },
+          {
+            "titulo": "Python para ETL e qualidade de dados",
+            "semanas": 2,
+            "objetivos": [
+              "Manipular grandes arquivos CSV/Parquet com pandas",
+              "Implementar validações de qualidade (uniques, nulls, ranges)",
+              "Criar pipelines ETL reutilizáveis"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "Great Expectations"
+            ],
+            "porque": "Python é a linguagem padrão para transformar dados antes de carregá‑los; qualidade de dados é critério decisivo nas vagas de engenharia de dados.",
+            "topicos": [
+              "Leitura e escrita eficiente de CSV/Parquet",
+              "Operações de merge, groupby e pivot com pandas",
+              "Validações declarativas com Great Expectations",
+              "Tratamento de dados ausentes e outliers",
+              "Modularização de scripts em funções reutilizáveis"
+            ],
+            "passos": [
+              "Criar um ambiente virtual e instalar pandas e Great Expectations",
+              "Carregar o mesmo dataset usado na etapa SQL e gerar um Parquet otimizado",
+              "Definir um conjunto de expectativas (unicidade, não‑null, intervalos) e validar o dataset",
+              "Escrever um script ETL que lê CSV, aplica transformações e salva em Parquet",
+              "Versionar o código e gerar um relatório de qualidade em Markdown"
+            ],
+            "pronto": [
+              "Você executa um pipeline que lê, transforma e salva dados sem erros",
+              "Você gera um relatório de validação com Great Expectations",
+              "Você documenta as transformações e expectativas no README"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Great Expectations docs",
+              "Tutorial gratuito de ETL com Python da comunidade"
+            ],
+            "dica": "Mantenha as transformações em funções puras; isso facilita testes e a integração com Airflow.",
+            "projeto": {
+              "nome": "Pipeline ETL de Vendas",
+              "descricao": "Transforme arquivos brutos de vendas em Parquet limpo, com validações automáticas.",
+              "entregavel": "Código Python versionado, artefatos Parquet e relatório de qualidade"
+            }
+          },
+          {
+            "titulo": "Orquestração com Apache Airflow",
+            "semanas": 2,
+            "objetivos": [
+              "Instalar e configurar Airflow localmente",
+              "Criar DAGs que executam os pipelines SQL e Python",
+              "Implementar retries, alertas e logging"
+            ],
+            "ferramentas": [
+              "Apache Airflow",
+              "Docker",
+              "Python"
+            ],
+            "porque": "Airflow é a ferramenta padrão para orquestrar pipelines de dados; saber montar DAGs demonstra capacidade de produção e manutenção de fluxos complexos.",
+            "topicos": [
+              "Arquitetura de componentes do Airflow (scheduler, executor, webserver)",
+              "Definição de DAGs e operadores BashOperator, PythonOperator, PostgresOperator",
+              "Gerenciamento de conexões e variáveis sensíveis",
+              "Retries, dependências e triggers de tempo"
+            ],
+            "passos": [
+              "Subir um ambiente Airflow via Docker Compose",
+              "Criar uma DAG que executa a consulta SQL da etapa 1 e salva resultados em tabela staging",
+              "Adicionar tarefa PythonOperator que roda o script ETL da etapa 2",
+              "Configurar retries e alertas por e‑mail (simulado)",
+              "Visualizar o fluxo no UI e registrar logs de execução"
+            ],
+            "pronto": [
+              "Você tem uma DAG funcional que roda end‑to‑end sem falhas",
+              "Você configura retries e visualiza logs no UI",
+              "Você exporta o DAG para um repositório Git"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Apache Airflow",
+              "Blog da comunidade Apache Airflow (exemplos de DAGs)"
+            ],
+            "dica": "Comece com DAGs simples e teste cada tarefa isoladamente; erros de dependência são os mais comuns em entrevistas.",
+            "projeto": {
+              "nome": "Orquestração de Pipeline de Vendas",
+              "descricao": "DAG que integra consultas SQL e script Python de qualidade, rodando diariamente.",
+              "entregavel": "Código da DAG versionado e screenshots do UI mostrando execução bem‑sucedida"
+            }
+          },
+          {
+            "titulo": "Infraestrutura na nuvem – AWS e Azure Data Services",
+            "semanas": 2,
+            "objetivos": [
+              "Provisionar um bucket S3 e um data lake no Azure Data Lake Storage",
+              "Configurar IAM/roles para acesso seguro",
+              "Deployar o Airflow em um serviço gerenciado (MWAA ou Azure Managed Airflow)"
+            ],
+            "ferramentas": [
+              "AWS CLI",
+              "Azure CLI",
+              "Terraform (open‑source)"
+            ],
+            "porque": "Vagas Pleno exigem experiência prática em nuvem; saber provisionar recursos e integrar pipelines demonstra readiness para ambientes de produção.",
+            "topicos": [
+              "S3 vs ADLS: diferenças de armazenamento e políticas de retenção",
+              "IAM, policies e roles: princípio do menor privilégio",
+              "Terraform: infraestrutura como código para recursos AWS e Azure",
+              "Integração de Airflow com S3/ADLS via conexões"
+            ],
+            "passos": [
+              "Criar um bucket S3 e um container ADLS via CLI",
+              "Definir policies IAM que permitem ao Airflow ler/escrever nesses storages",
+              "Escrever um módulo Terraform que cria os recursos acima",
+              "Aplicar o Terraform e validar acesso com comandos CLI",
+              "Atualizar a DAG da etapa anterior para usar S3/ADLS como origem/destino"
+            ],
+            "pronto": [
+              "Você provisionou bucket S3 e container ADLS com Terraform",
+              "Você configurou roles que permitem ao Airflow acessar os storages",
+              "Sua DAG lê dados do S3 e grava resultados no ADLS sem erros"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial da AWS S3",
+              "Documentação oficial do Azure Data Lake Storage",
+              "Guia de Terraform para AWS e Azure"
+            ],
+            "dica": "Use variáveis de ambiente para credenciais e teste o acesso antes de rodar a DAG; segurança é sempre avaliada nas entrevistas.",
+            "projeto": {
+              "nome": "Data Lake Integrado",
+              "descricao": "Deploy de bucket S3 e ADLS, com Airflow lendo e gravando dados entre eles.",
+              "entregavel": "Código Terraform versionado e DAG atualizada apontando para os storages"
+            }
+          },
+          {
+            "titulo": "Visualização e entrega de insights com Power BI e Azure Synapse",
+            "semanas": 2,
+            "objetivos": [
+              "Conectar Power BI a fontes AWS e Azure",
+              "Criar dashboards de vendas com métricas chave (KPIs)",
+              "Publicar o relatório e configurar atualização automática"
+            ],
+            "ferramentas": [
+              "Power BI Desktop",
+              "Azure Synapse Analytics (SQL pool)",
+              "AWS Athena (opcional)"
+            ],
+            "porque": "A camada de visualização fecha o ciclo de dados; saber entregar dashboards interativos é requisito frequente para engenheiros de dados que colaboram com analistas.",
+            "topicos": [
+              "Conexão direta a S3 via Athena e a ADLS via Synapse",
+              "Modelagem de dados no Power BI: relationships, measures DAX",
+              "Agendamento de refresh e publicação no serviço Power BI"
+            ],
+            "passos": [
+              "Carregar os dados processados (Parquet) em um SQL pool do Synapse",
+              "Criar um modelo de dados no Power BI Desktop conectando ao Synapse",
+              "Desenvolver 3 dashboards: vendas por região, performance temporal e qualidade de dados",
+              "Configurar refresh diário usando gateway gratuito ou integração direta com Synapse",
+              "Exportar o .pbix e documentar o fluxo de dados completo"
+            ],
+            "pronto": [
+              "Você publica um dashboard que se atualiza automaticamente",
+              "Você demonstra uso de medidas DAX para KPIs críticos",
+              "Você descreve o fluxo completo desde S3/ADLS até o visual"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Power BI Desktop",
+              "Guia de integração Power BI + Azure Synapse"
+            ],
+            "dica": "Foque em KPIs claros e explique como cada visual reflete a qualidade dos dados; isso impressiona recrutadores técnicos.",
+            "projeto": {
+              "nome": "Dashboard Executivo de Vendas",
+              "descricao": "Dashboard Power BI que consome dados do data lake e apresenta métricas de negócio.",
+              "entregavel": "Arquivo .pbix e documento explicativo do pipeline de dados"
+            }
+          }
+        ]
+      },
+      "senior": {
+        "titulo": "Trilha Avançada para Engenheiro de Dados Sênior",
+        "resumo": "Preparação focada nas ferramentas mais demandadas (AWS, Python, SQL, Airflow, Databricks, dbt) com projetos práticos que simulam desafios reais de pipelines de dados em nuvem.",
+        "etapas": [
+          {
+            "titulo": "Arquitetura de Dados na AWS e SQL avançado",
+            "semanas": 3,
+            "objetivos": [
+              "Projetar data lake usando S3 e Glue Catalog",
+              "Implementar consultas avançadas com CTE, window functions e otimização de planos"
+            ],
+            "ferramentas": [
+              "AWS S3",
+              "AWS Glue",
+              "PostgreSQL",
+              "AWS Athena"
+            ],
+            "porque": "A maioria das vagas sênior exige domínio da stack AWS e capacidade de escrever SQL de alta performance; esta etapa consolida a base para orquestração posterior.",
+            "topicos": [
+              "Data lake vs data warehouse: diferenças e casos de uso",
+              "Glue Catalog: definição de tabelas externas e particionamento",
+              "CTE recursivas e funções de janela: análise temporal e ranking",
+              "Explain plan e índices: como diagnosticar gargalos"
+            ],
+            "passos": [
+              "Criar bucket S3 e organizar pastas por camada (raw, curated)",
+              "Registrar arquivos CSV no Glue Catalog e consultar via Athena",
+              "Escrever 5 consultas complexas usando CTE e window functions",
+              "Analisar planos de execução e aplicar índices/particionamento",
+              "Documentar arquitetura em diagramas e README"
+            ],
+            "pronto": [
+              "Você modela um data lake no S3 e registra tabelas no Glue sem erros",
+              "Consegue explicar o plano de execução de uma query complexa",
+              "Aplica otimizações que reduzem o tempo de execução em >30%"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial da AWS (S3, Glue, Athena)",
+              "PostgreSQL Documentation (Advanced SQL)"
+            ],
+            "dica": "Priorize a modelagem de partições e o uso de CTEs; eles são recorrentes em entrevistas técnicas avançadas.",
+            "projeto": {
+              "nome": "Data Lake de Vendas Públicas",
+              "descricao": "Ingestão de dados de vendas abertas (ex.: dados de comércio eletrônico brasileiro) em S3, catalogação no Glue e consultas analíticas avançadas via Athena.",
+              "entregavel": "Repositório Git com scripts de criação, consultas SQL otimizadas e relatório de performance"
+            }
+          },
+          {
+            "titulo": "Orquestração de Pipelines com Apache Airflow",
+            "semanas": 3,
+            "objetivos": [
+              "Construir DAGs robustas com dependências dinâmicas",
+              "Implementar retries, alertas e logging centralizado"
+            ],
+            "ferramentas": [
+              "Apache Airflow",
+              "Python",
+              "Docker"
+            ],
+            "porque": "Airflow é padrão de orquestração em ambientes corporativos; saber criar pipelines resilientes é critério decisivo para senioridade.",
+            "topicos": [
+              "Operadores padrão vs customizados",
+              "XComs e passagem de parâmetros entre tasks",
+              "Políticas de retry, timeout e SLA",
+              "Monitoramento com UI e logs"
+            ],
+            "passos": [
+              "Instalar Airflow via Docker Compose",
+              "Desenvolver DAG que extrai dados de S3, transforma com Python e carrega em Redshift/BigQuery",
+              "Configurar retries e alertas por e‑mail (simulado)",
+              "Criar visualização de dependências e gerar logs estruturados",
+              "Versionar DAGs no Git e documentar fluxo"
+            ],
+            "pronto": [
+              "Sua DAG roda end‑to‑end sem falhas e gera logs claros",
+              "Você demonstra como usar XComs para passar dataframes entre tasks",
+              "Configura retries e alertas que disparam corretamente"
+            ],
+            "ondeEstudar": [
+              "Apache Airflow Documentation",
+              "Airflow Tutorial (open source)"
+            ],
+            "dica": "Mantenha as tasks idempotentes; isso evita retrabalho ao reprocessar falhas e impressiona entrevistadores.",
+            "projeto": {
+              "nome": "Pipeline ETL de Dados Climáticos",
+              "descricao": "Pipeline que baixa arquivos CSV de dados climáticos públicos, limpa com Pandas e grava em um data warehouse na nuvem.",
+              "entregavel": "Código da DAG, arquivos de configuração Docker e README com instruções de execução"
+            }
+          },
+          {
+            "titulo": "Transformações Escaláveis com dbt e Databricks",
+            "semanas": 3,
+            "objetivos": [
+              "Escrever modelos dbt modularizados",
+              "Executar jobs no Databricks usando Spark SQL"
+            ],
+            "ferramentas": [
+              "dbt",
+              "Databricks Community Edition",
+              "Spark SQL",
+              "Git"
+            ],
+            "porque": "dbt e Databricks são as ferramentas de transformação mais requisitadas; dominar ambas demonstra capacidade de criar camadas de dados confiáveis e escaláveis.",
+            "topicos": [
+              "Modelo de camada (staging, marts) e documentação automática",
+              "Macros e testes de qualidade de dados em dbt",
+              "Cluster Spark: configuração e otimização de jobs",
+              "Integração dbt‑Databricks via connector"
+            ],
+            "passos": [
+              "Configurar workspace Databricks e criar cluster pequeno",
+              "Inicializar projeto dbt apontando para o cluster Spark",
+              "Desenvolver modelo staging que limpa dados brutos",
+              "Criar modelo mart com agregações de negócio e testes de unicidade",
+              "Agendar job dbt no Databricks e validar resultados"
+            ],
+            "pronto": [
+              "Você executa dbt run no Databricks sem erros de compilação",
+              "Os testes de qualidade dbt falham/passam conforme esperado",
+              "Documentação automática (docs) está gerada e publicada"
+            ],
+            "ondeEstudar": [
+              "dbt Documentation",
+              "Databricks Documentation"
+            ],
+            "dica": "Use testes de singularidade e nulidade em dbt; eles são diferenciais ao discutir qualidade de dados em entrevistas.",
+            "projeto": {
+              "nome": "Camada Analítica de Dados de Mobilidade Urbana",
+              "descricao": "Transforma dados abertos de mobilidade (ex.: API de trânsito) em tabelas de métricas de fluxo e tempo médio por região usando dbt + Spark.",
+              "entregavel": "Projeto dbt completo, scripts de criação de cluster e relatório de métricas"
+            }
+          },
+          {
+            "titulo": "MLOps Básico para Engenharia de Dados",
+            "semanas": 3,
+            "objetivos": [
+              "Deploy de modelo de previsão em endpoint serverless",
+              "Automatizar re‑treinamento diário via Airflow"
+            ],
+            "ferramentas": [
+              "Python",
+              "AWS SageMaker (modo gratuito)",
+              "Docker",
+              "Airflow"
+            ],
+            "porque": "Engenheiros sênior precisam integrar pipelines de dados com modelos de ML; demonstrar MLOps mostra visão de produto completo.",
+            "topicos": [
+              "Serialização de modelo com Pickle/Joblib",
+              "Containerização de inferência com Flask e Docker",
+              "Endpoint serverless (SageMaker endpoint ou Lambda)",
+              "Pipeline de re‑treinamento e versionamento"
+            ],
+            "passos": [
+              "Treinar modelo de regressão simples com scikit‑learn usando dados de vendas",
+              "Serializar modelo e criar API Flask",
+              "Dockerizar a API e testar localmente",
+              "Deploy da imagem em SageMaker endpoint gratuito",
+              "Criar DAG Airflow que refaz treinamento e atualiza endpoint diariamente"
+            ],
+            "pronto": [
+              "API retorna previsões corretas dentro do intervalo esperado",
+              "Endpoint está ativo e pode ser chamado via curl",
+              "Pipeline Airflow re‑treina e substitui modelo sem downtime"
+            ],
+            "ondeEstudar": [
+              "scikit‑learn Documentation",
+              "AWS SageMaker Documentation"
+            ],
+            "dica": "Monitore latência da inferência; métricas de performance são perguntas frequentes em entrevistas senior.",
+            "projeto": {
+              "nome": "Previsão de Demanda Diária",
+              "descricao": "Modelo que prevê a demanda de um produto usando dados históricos, exposto via endpoint serverless e re‑treinado diariamente.",
+              "entregavel": "Código fonte, Dockerfile, DAG Airflow e instruções de deploy"
+            }
+          }
+        ]
+      }
+    },
+    "analise_de_dados": {
+      "junior": {
+        "titulo": "Trilha de Análise de Dados – Nível Júnior",
+        "resumo": "Caminho estruturado para quem está começando e quer se tornar Analista de Dados Júnior, focando nas ferramentas mais demandadas (Power BI, Python, SQL, Excel e Spark) com 6 h semanais de estudo.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos de SQL e Modelagem de Dados",
+            "semanas": 2,
+            "objetivos": [
+              "Entender conceitos de bancos relacionais",
+              "Escrever consultas SELECT com filtros e agregações",
+              "Modelar tabelas para análise de negócio"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver"
+            ],
+            "porque": "SQL é a base para extrair dados de quase todas as fontes corporativas; sem ele, as análises em Power BI ou Python ficam limitadas. Esta etapa prepara o terreno para a manipulação de dados nas próximas fases.",
+            "topicos": [
+              "Sintaxe básica: SELECT, FROM, WHERE",
+              "Junções: INNER, LEFT, RIGHT e como evitar duplicidade",
+              "Agregações: GROUP BY, HAVING, funções de janela",
+              "Modelagem: chaves primárias, estrangeiras e normalização"
+            ],
+            "passos": [
+              "Instalar PostgreSQL e DBeaver",
+              "Carregar o dataset público de vendas de comércio eletrônico",
+              "Responder 5 perguntas de negócio usando consultas SQL",
+              "Documentar as consultas e resultados em um repositório Git"
+            ],
+            "pronto": [
+              "Você cria consultas com JOINs de múltiplas tabelas sem consultar exemplos",
+              "Você explica o motivo de linhas duplicadas em um JOIN",
+              "Você modela um esquema relacional simples a partir de um caso de uso"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Curso gratuito de SQL da Khan Academy"
+            ],
+            "dica": "Priorize entender o porquê das junções e agregações; são as que mais surgem nas entrevistas técnicas.",
+            "projeto": {
+              "nome": "Análise de Vendas em SQL",
+              "descricao": "Explorar um dataset aberto de vendas e gerar insights de faturamento, clientes e produtos usando SQL puro.",
+              "entregavel": "Repositório Git com scripts SQL, README com perguntas respondidas e visualizações básicas (tabelas)"
+            }
+          },
+          {
+            "titulo": "Excel Avançado para Análise de Dados",
+            "semanas": 1,
+            "objetivos": [
+              "Dominar funções avançadas (ÍNDICE, CORRESP, PROCV)",
+              "Criar tabelas dinâmicas e gráficos interativos",
+              "Automatizar tarefas com VBA simples"
+            ],
+            "ferramentas": [
+              "Microsoft Excel (versão gratuita ou Office 365)"
+            ],
+            "porque": "Excel ainda é a ferramenta mais usada nas empresas para análises rápidas; saber usá-lo de forma avançada complementa SQL e prepara para a integração com Power BI. Esta etapa reforça a manipulação de dados antes de migrar para visualizações mais robustas.",
+            "topicos": [
+              "Funções de busca e referência avançada",
+              "Tabelas dinâmicas: filtros, segmentações e cálculos personalizados",
+              "Gráficos dinâmicos e formatação condicional",
+              "Introdução ao VBA: macros simples para automação"
+            ],
+            "passos": [
+              "Reproduzir um caso de estudo de análise de KPI usando funções avançadas",
+              "Construir uma tabela dinâmica que mostre vendas por região e período",
+              "Criar um gráfico interativo que destaque tendências",
+              "Gravar uma macro VBA que automatize a atualização dos dados"
+            ],
+            "pronto": [
+              "Você cria tabelas dinâmicas com múltiplos campos de filtro",
+              "Você usa funções de busca para consolidar tabelas distintas",
+              "Você escreve uma macro VBA que executa uma sequência de passos sem erros"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial da Microsoft Excel",
+              "Canal gratuito Excel Easy",
+              "Blog de dicas de Excel da Contexto"
+            ],
+            "dica": "Use tabelas dinâmicas para validar rapidamente suas consultas SQL antes de levar os dados ao Power BI.",
+            "projeto": {
+              "nome": "Dashboard de KPI em Excel",
+              "descricao": "Construir um painel de indicadores de desempenho (vendas, margem, churn) usando funções avançadas, tabelas dinâmicas e gráficos interativos.",
+              "entregavel": "Arquivo Excel com todas as abas, macros e um README explicando cada métrica"
+            }
+          },
+          {
+            "titulo": "Introdução ao Power BI",
+            "semanas": 2,
+            "objetivos": [
+              "Conectar Power BI a fontes SQL e Excel",
+              "Criar modelos de dados e relações",
+              "Desenvolver relatórios interativos com DAX básico"
+            ],
+            "ferramentas": [
+              "Power BI Desktop"
+            ],
+            "porque": "Power BI é a ferramenta de visualização mais requisitada nas vagas júnior; saber conectar, modelar e criar relatórios demonstra capacidade de transformar dados em insights acionáveis. Esta etapa usa os resultados das etapas de SQL e Excel como fontes.",
+            "topicos": [
+              "Conexão a bancos PostgreSQL e arquivos Excel",
+              "Modelagem: relacionamentos, cardinalidade e hierarquias",
+              "DAX básico: medidas, colunas calculadas e filtros de contexto",
+              "Visualizações: gráficos, cartões, slicers e temas"
+            ],
+            "passos": [
+              "Importar os datasets criados nas etapas anteriores",
+              "Definir relações corretas entre tabelas de vendas, clientes e produtos",
+              "Criar medidas DAX para faturamento total, crescimento mensal e ticket médio",
+              "Montar um relatório com pelo menos 5 visualizações interativas"
+            ],
+            "pronto": [
+              "Você publica um relatório no serviço Power BI e compartilha um link funcional",
+              "Você explica a lógica de uma medida DAX complexa",
+              "Você demonstra como a modelagem evitou duplicidade de dados"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Power BI",
+              "Canal gratuito de Power BI da Guy in a Cube",
+              "Tutorial de Power BI da Microsoft Learn"
+            ],
+            "dica": "Comece com medidas simples e valide os resultados comparando com as consultas SQL já feitas; isso evita erros de cálculo.",
+            "projeto": {
+              "nome": "Relatório de Vendas Corporativas",
+              "descricao": "Dashboard completo que mostra desempenho por região, produto e período, usando fontes SQL e Excel integradas.",
+              "entregavel": "Arquivo .pbix e um README com instruções de publicação"
+            }
+          },
+          {
+            "titulo": "Python para Análise de Dados",
+            "semanas": 2,
+            "objetivos": [
+              "Manipular dados com pandas",
+              "Visualizar com matplotlib/seaborn",
+              "Automatizar ETL simples"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "numpy",
+              "matplotlib",
+              "seaborn",
+              "Jupyter Notebook"
+            ],
+            "porque": "Python complementa SQL e Power BI ao permitir transformações avançadas, análises estatísticas e automação de pipelines. Dominar pandas é essencial para lidar com datasets maiores que o Excel suporta. Esta etapa prepara para o uso de Spark na próxima fase.",
+            "topicos": [
+              "Leitura e escrita de arquivos CSV/Excel com pandas",
+              "Operações de limpeza: tratamento de nulos, tipos e duplicatas",
+              "Agregações e groupby avançado",
+              "Visualizações exploratórias com seaborn",
+              "Estrutura básica de scripts ETL"
+            ],
+            "passos": [
+              "Carregar o dataset de vendas em um DataFrame pandas",
+              "Realizar limpeza e criar colunas derivadas (ex.: margem)",
+              "Gerar gráficos de distribuição e correlação",
+              "Salvar o resultado limpo em um novo CSV",
+              "Documentar o notebook com markdown explicativo"
+            ],
+            "pronto": [
+              "Você produz um DataFrame limpo pronto para análise",
+              "Você cria ao menos três visualizações exploratórias coerentes",
+              "Você escreve um script que automatiza a limpeza e exporta o resultado"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Tutorial de Python para Data Science da DataCamp (versão gratuita)",
+              "Guia de seaborn da comunidade"
+            ],
+            "dica": "Sempre compare resultados de pandas com as mesmas consultas SQL; isso demonstra consistência e reforça seu entendimento.",
+            "projeto": {
+              "nome": "Pipeline de ETL em Python",
+              "descricao": "Script que extrai, limpa e enriquece o dataset de vendas, gerando arquivos prontos para consumo no Power BI.",
+              "entregavel": "Notebook Jupyter com código, visualizações e arquivo CSV final"
+            }
+          },
+          {
+            "titulo": "Introdução ao Spark com PySpark",
+            "semanas": 1,
+            "objetivos": [
+              "Entender arquitetura de processamento distribuído",
+              "Executar consultas DataFrame em PySpark",
+              "Aplicar transformações básicas em grandes volumes"
+            ],
+            "ferramentas": [
+              "Apache Spark",
+              "PySpark",
+              "Jupyter Notebook"
+            ],
+            "porque": "Spark é cada vez mais requisitado para processamento de grandes volumes; saber usar PySpark mostra que você pode escalar análises além do pandas. Esta etapa consolida tudo que foi feito em Python, preparando para projetos de dados em escala.",
+            "topicos": [
+              "Arquitetura Spark: driver, executores e cluster local",
+              "DataFrames vs RDDs",
+              "Leitura de arquivos Parquet/CSV com Spark",
+              "Operações de filtro, join e agregação em PySpark",
+              "Persistência de resultados"
+            ],
+            "passos": [
+              "Documentar insights e diferenças de performance"
+            ],
+            "pronto": [
+              "Você cria um DataFrame Spark a partir de um CSV",
+              "Você executa agregações equivalentes às feitas em pandas",
+              "Você interpreta diferenças de performance e explica quando usar Spark"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Apache Spark"
+            ],
+            "dica": "Comece com o modo local; mostre na entrevista que entende a diferença entre processamento em memória (pandas) e distribuído (Spark).",
+            "projeto": {
+              "nome": "Análise Escalonada de Vendas com Spark",
+              "descricao": "Reprocessar o dataset de vendas usando PySpark, gerar agregados por região e salvar em Parquet para consumo futuro.",
+              "entregavel": "Notebook Jupyter com código PySpark, arquivos Parquet e relatório de comparação de performance"
+            }
+          }
+        ]
+      },
+      "pleno": {
+        "titulo": "Trilha de Preparação para Vaga Pleno em Análise de Dados",
+        "resumo": "Roteiro de 5 etapas, totalizando ~6 semanas, focado em consolidar Python, SQL, visualização (Power BI/Tableau), Excel avançado e introdução a AWS para dados. Cada etapa inclui objetivos claros, ferramentas open‑source, fontes de estudo gratuitas e um projeto prático que gera portfólio.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos avançados de SQL e modelagem de dados",
+            "semanas": 2,
+            "objetivos": [
+              "Construir consultas complexas com CTEs e window functions",
+              "Normalizar e desnormalizar esquemas para análise",
+              "Otimizar consultas usando índices e EXPLAIN"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver"
+            ],
+            "porque": "SQL continua sendo a porta de entrada nas entrevistas; dominar consultas avançadas e modelagem garante respostas rápidas a perguntas de negócio e prepara para a etapa de ETL.",
+            "topicos": [
+              "CTEs: dividir consultas em blocos reutilizáveis",
+              "Window functions: ranking, moving averages e cumulative sums",
+              "Índices: tipos, criação e análise de planos de execução",
+              "Normalização vs desnormalização: quando aplicar cada abordagem"
+            ],
+            "passos": [
+              "Instalar PostgreSQL localmente e criar um banco de exemplo (dados de comércio eletrônico aberto)",
+              "Escrever 5 consultas usando CTEs e window functions para responder a métricas de negócio",
+              "Criar índices nas colunas mais consultadas e comparar tempos com EXPLAIN",
+              "Documentar o modelo de dados (diagrama ER) e justificar escolhas de normalização"
+            ],
+            "pronto": [
+              "Você escreve consultas com CTEs e window functions sem consultar exemplos",
+              "Você explica o impacto de um índice em uma query lenta",
+              "Você produz um diagrama ER coerente e justifica a modelagem"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Mode Analytics SQL Tutorial"
+            ],
+            "dica": "Priorize entender o *porquê* dos índices e das window functions; em entrevista, explique o ganho de performance, não só a sintaxe.",
+            "projeto": {
+              "nome": "Dashboard de vendas de e‑commerce",
+              "descricao": "Usando dados públicos de transações, crie consultas avançadas para métricas de churn, ticket médio e cohort analysis, exportando resultados para CSV.",
+              "entregavel": "Repositório Git com scripts SQL, diagramas ER e um README detalhando insights"
+            }
+          },
+          {
+            "titulo": "Python para análise avançada e automação de dados",
+            "semanas": 2,
+            "objetivos": [
+              "Manipular grandes datasets com pandas de forma eficiente",
+              "Construir pipelines ETL reutilizáveis",
+              "Aplicar visualizações exploratórias com matplotlib/seaborn"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "numpy",
+              "matplotlib",
+              "seaborn"
+            ],
+            "porque": "Python é a linguagem padrão nas vagas Pleno; saber otimizar pandas e criar pipelines demonstra capacidade de lidar com volumes maiores e de automatizar rotinas de dados.",
+            "topicos": [
+              "Leitura e escrita eficiente: chunks, parquet e compressão",
+              "Operações vetorizadas vs loops: performance em pandas",
+              "Pipeline de ETL com funções puras e logging",
+              "Visualizações exploratórias: correlações, distribuições e outliers"
+            ],
+            "passos": [
+              "Baixar o dataset de vendas usado na etapa SQL e carregá‑lo em pandas",
+              "Implementar funções de limpeza (tratamento de nulos, tipos) usando chunks",
+              "Criar um pipeline que extrai, transforma e salva em parquet",
+              "Gerar 3 visualizações exploratórias que revelem padrões de compra"
+            ],
+            "pronto": [
+              "Você processa >1 milhão de linhas usando chunks sem estourar memória",
+              "Você documenta um pipeline ETL completo em Python",
+              "Você produz visualizações que identificam outliers e tendências"
+            ],
+            "ondeEstudar": [
+              "Pandas Documentation",
+              "NumPy Documentation",
+              "Matplotlib Gallery"
+            ],
+            "dica": "Use sempre tipos de dados adequados (categorical, datetime) para reduzir memória; isso costuma ser cobrado em testes práticos.",
+            "projeto": {
+              "nome": "ETL de vendas para análise",
+              "descricao": "Pipeline Python que consome o CSV bruto, limpa, transforma e salva em parquet, gerando visualizações de KPIs.",
+              "entregavel": "Código Python em repositório, arquivos parquet e imagens de visualizações"
+            }
+          },
+          {
+            "titulo": "Visualização avançada com Power BI e Tableau",
+            "semanas": 1,
+            "objetivos": [
+              "Construir dashboards interativos com filtros e drill‑through",
+              "Aplicar boas práticas de design de visualização",
+              "Publicar relatórios de forma segura para stakeholders"
+            ],
+            "ferramentas": [
+              "Power BI Desktop",
+              "Tableau Public"
+            ],
+            "porque": "Power BI e Tableau são as ferramentas de visualização mais requisitadas; dominar ambas amplia seu leque e demonstra versatilidade para diferentes ambientes corporativos.",
+            "topicos": [
+              "Modelagem de dados no Power BI: relationships e DAX básico",
+              "Tableau: data blending e parâmetros dinâmicos",
+              "Design: escolha de cores, tipografia e storytelling",
+              "Performance: uso de extracts e otimização de consultas"
+            ],
+            "passos": [
+              "Conectar o dataset parquet ao Power BI e criar um modelo relacional",
+              "Desenvolver um dashboard com KPIs de vendas, filtros por data e segmento",
+              "Reproduzir o mesmo dashboard no Tableau, usando parâmetros para comparar períodos",
+              "Exportar ambos os relatórios e gerar um PDF de apresentação"
+            ],
+            "pronto": [
+              "Você cria um dashboard funcional em Power BI com DAX simples",
+              "Você replica o mesmo insight no Tableau usando parâmetros",
+              "Você justifica escolhas de visualização baseadas em princípios de design"
+            ],
+            "ondeEstudar": [
+              "Microsoft Power BI Guided Learning",
+              "Tableau Free Training Videos"
+            ],
+            "dica": "Comece pelo storytelling: cada visual deve responder a uma pergunta de negócio, não apenas exibir dados.",
+            "projeto": {
+              "nome": "Relatório de performance de vendas",
+              "descricao": "Dashboard interativo que mostra receita, ticket médio, churn e cohort por região, disponível em Power BI e Tableau.",
+              "entregavel": "Arquivos .pbix e .twbx, plus um PDF resumindo insights"
+            }
+          },
+          {
+            "titulo": "Excel avançado para análise rápida e automação",
+            "semanas": 1,
+            "objetivos": [
+              "Dominar Power Query para ETL no Excel",
+              "Criar dashboards com tabelas dinâmicas e slicers",
+              "Automatizar tarefas repetitivas com VBA/macros"
+            ],
+            "ferramentas": [
+              "Microsoft Excel"
+            ],
+            "porque": "Muitas empresas ainda dependem de Excel para análises ad‑hoc; saber combinar Power Query e VBA demonstra agilidade e capacidade de entregar valor imediato.",
+            "topicos": [
+              "Power Query: fontes, transformações e funções M básicas",
+              "Tabelas dinâmicas avançadas: cálculos personalizados e campos calculados",
+              "Dashboards: uso de slicers, timelines e formatação condicional",
+              "VBA: gravação de macro, loops e criação de funções UDF"
+            ],
+            "passos": [
+              "Importar o dataset parquet para Excel via Power Query e aplicar limpeza similar ao pipeline Python",
+              "Construir tabelas dinâmicas que mostrem KPIs por região e período",
+              "Adicionar slicers e formatação condicional para destacar variações >10%",
+              "Gravar uma macro que atualiza todas as fontes e recalcula os dashboards"
+            ],
+            "pronto": [
+              "Você atualiza o modelo de dados com um clique usando Power Query",
+              "Você cria uma tabela dinâmica com campos calculados avançados",
+              "Você entrega uma macro que automatiza a atualização semanal"
+            ],
+            "ondeEstudar": [
+              "Microsoft Support Excel Power Query",
+              "Excel Campus Free Tutorials"
+            ],
+            "dica": "Mantenha a lógica de negócios fora das fórmulas; use Power Query para transformar e deixe o Excel apenas para visualização.",
+            "projeto": {
+              "nome": "Painel de controle de vendas no Excel",
+              "descricao": "Arquivo Excel que integra Power Query, tabelas dinâmicas e macro para atualização automática dos indicadores de vendas.",
+              "entregavel": "Arquivo .xlsx com documentação interna"
+            }
+          },
+          {
+            "titulo": "Introdução prática a AWS para dados",
+            "semanas": 1,
+            "objetivos": [
+              "Armazenar datasets no S3 e configurar políticas de acesso",
+              "Executar consultas SQL serverless com Athena",
+              "Orquestrar um pipeline simples usando AWS Lambda e Step Functions"
+            ],
+            "ferramentas": [
+              "AWS CLI",
+              "Amazon S3",
+              "Amazon Athena",
+              "AWS Lambda"
+            ],
+            "porque": "Conhecimento básico de cloud é cada vez mais exigido; saber mover dados para S3 e consultá‑los com Athena demonstra preparo para ambientes de data lake e pipelines serverless.",
+            "topicos": [
+              "S3: buckets, versionamento e políticas de leitura pública/privada",
+              "Athena: criação de tabelas externas, particionamento e custo de consultas",
+              "Lambda: funções Python simples para disparar jobs",
+              "Step Functions: orquestração de fluxo ETL"
+            ],
+            "passos": [
+              "Criar um bucket S3 e fazer upload do dataset parquet",
+              "Definir uma tabela externa no Athena apontando para o bucket",
+              "Escrever uma query Athena que calcule receita por mês",
+              "Implementar uma Lambda que roda a query diariamente e salva o resultado em outro bucket"
+            ],
+            "pronto": [
+              "Você cria e configura um bucket S3 com políticas corretas",
+              "Você executa uma query Athena e entende o custo estimado",
+              "Você automatiza a execução diária via Lambda"
+            ],
+            "ondeEstudar": [
+              "AWS Documentation S3",
+              "AWS Documentation Athena",
+              "AWS Free Tier Tutorials"
+            ],
+            "dica": "Monitore sempre o custo das queries Athena (bytes escaneados); particione os dados por data para reduzir gastos.",
+            "projeto": {
+              "nome": "Pipeline serverless de métricas de vendas",
+              "descricao": "Processo automatizado que armazena dados no S3, consulta com Athena e entrega um relatório diário em CSV.",
+              "entregavel": "Código da Lambda, definição da tabela Athena e exemplo de CSV gerado"
+            }
+          }
+        ]
+      },
+      "senior": {
+        "titulo": "Trilha Avançada para Vaga Sênior em Análise de Dados",
+        "resumo": "Percorra os principais pilares exigidos por vagas sênior – SQL avançado, Python para análise, visualização com Power BI e Tableau, e integração com Azure. Cada etapa combina estudo teórico, prática com dados abertos brasileiros e um projeto que demonstra domínio completo para o portfólio.",
+        "etapas": [
+          {
+            "titulo": "SQL Avançado e Modelagem de Dados",
+            "semanas": 3,
+            "objetivos": [
+              "Escrever queries complexas com CTEs, window functions e pivots",
+              "Modelar esquemas estrela e snowflake para data warehouse",
+              "Otimizar consultas e analisar planos de execução"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "pgAdmin",
+              "DBVisualizer"
+            ],
+            "porque": "SQL continua sendo a base das análises corporativas; dominar consultas avançadas e modelagem permite criar pipelines escaláveis antes de mover os dados para Azure.",
+            "topicos": [
+              "CTEs recursivas: como montar hierarquias e cálculos acumulados",
+              "Window functions: ROW_NUMBER, LAG, LEAD e agregações móveis",
+              "Pivot/Unpivot: transformar linhas em colunas para relatórios dinâmicos",
+              "Modelagem dimensional: fatos, dimensões, chaves surrogate",
+              "Explain e índices: interpretar custos e melhorar performance"
+            ],
+            "passos": [
+              "Instalar PostgreSQL e carregar o conjunto de Dados Abertos de Saúde do SUS",
+              "Criar um modelo dimensional (fato de atendimentos, dimensões de tempo, local e procedimento)",
+              "Escrever 5 queries avançadas que respondam perguntas de negócio (ex.: taxa de ocupação por região)",
+              "Otimizar duas queries usando índices e analisar o plano com EXPLAIN",
+              "Documentar o modelo e as queries em um repositório Git"
+            ],
+            "pronto": [
+              "Você cria um modelo estrela completo e explica cada tabela",
+              "Você escreve CTEs e window functions sem consultar exemplos",
+              "Você demonstra redução de tempo de execução após otimização"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLServerTutorial (seção avançada)",
+              "Kaggle – notebooks de SQL avançado"
+            ],
+            "dica": "Foque em explicar o porquê de cada escolha de modelo e índice – entrevistas sênior cobram raciocínio, não só sintaxe.",
+            "projeto": {
+              "nome": "Data Warehouse de Saúde Pública",
+              "descricao": "Modelagem e consultas avançadas sobre dados de atendimentos do SUS, simulando um data warehouse corporativo.",
+              "entregavel": "Repositório Git com scripts de criação, queries otimizadas e README detalhado"
+            }
+          },
+          {
+            "titulo": "Python para Análise e Engenharia de Dados",
+            "semanas": 3,
+            "objetivos": [
+              "Manipular grandes volumes com pandas e Dask",
+              "Construir pipelines ETL reutilizáveis",
+              "Aplicar técnicas de profiling e validação de dados"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "Dask",
+              "Great Expectations"
+            ],
+            "porque": "Python complementa SQL ao permitir limpeza, transformação e automação de fluxos de dados; habilidades avançadas são cruciais para projetos de larga escala em Azure.",
+            "topicos": [
+              "Pandas avançado: multi‑index, merge avançado e performance tuning",
+              "Dask: paralelismo em datasets que não cabem na memória",
+              "Great Expectations: criar expectativas de qualidade e gerar relatórios",
+              "Funções vetorizadas vs loops: otimização de tempo de execução",
+              "Arquitetura de pipelines: modularização, logging e parametrização"
+            ],
+            "passos": [
+              "Clonar o dataset de Transporte Público de São Paulo (CSV grande)",
+              "Usar Dask para ler, limpar e agregar dados em menos de 2 minutos",
+              "Implementar um pipeline ETL com funções reutilizáveis e logs",
+              "Adicionar validações de qualidade com Great Expectations (ex.: campos não nulos, ranges)",
+              "Exportar o resultado para Parquet e versionar o código"
+            ],
+            "pronto": [
+              "Você executa o pipeline completo em modo local e gera relatório de qualidade",
+              "Você compara desempenho pandas × Dask e justifica a escolha"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Documentação oficial do Dask",
+              "Great Expectations – guia rápido"
+            ],
+            "dica": "Mantenha o código modular; em entrevistas mostre como cada módulo pode ser testado isoladamente.",
+            "projeto": {
+              "nome": "Pipeline de Dados de Mobilidade Urbana",
+              "descricao": "ETL completo que limpa, valida e agrega dados de mobilidade, pronto para consumo em BI.",
+              "entregavel": "Repositório Git com código, arquivos de configuração e relatório de qualidade"
+            }
+          },
+          {
+            "titulo": "Visualização Executiva com Power BI e Tableau",
+            "semanas": 2,
+            "objetivos": [
+              "Criar dashboards interativos que contam histórias de negócio",
+              "Implementar parâmetros e filtros avançados",
+              "Publicar relatórios em ambientes cloud (Power BI Service, Tableau Public)"
+            ],
+            "ferramentas": [
+              "Power BI Desktop",
+              "Tableau Desktop"
+            ],
+            "porque": "A capacidade de transformar insights em visualizações persuasivas diferencia um analista sênior; dominar as duas principais ferramentas amplia oportunidades no mercado brasileiro.",
+            "topicos": [
+              "Modelagem de dados no Power BI: relações, medidas DAX avançadas",
+              "Tableau Calculated Fields e Level of Detail (LOD)",
+              "Design de storytelling: layout, cores e hierarquia visual",
+              "Parâmetros e filtros dinâmicos: slicers, actions e URL parameters",
+              "Publicação e governança: workspaces, permissões e atualização automática"
+            ],
+            "passos": [
+              "Conectar o data warehouse criado na Etapa 1 ao Power BI e ao Tableau",
+              "Desenvolver duas visualizações chave (ex.: mapa de calor de atendimentos e análise temporal de ocupação)",
+              "Implementar filtros cruzados e medidas DAX/LOD para drill‑down",
+              "Publicar os dashboards em Power BI Service e Tableau Public com atualização programada",
+              "Coletar feedback de colegas e ajustar o design"
+            ],
+            "pronto": [
+              "Você navega entre níveis de detalhe sem perder contexto",
+              "Você explica a lógica de cada medida DAX ou LOD"
+            ],
+            "ondeEstudar": [
+              "Microsoft Learn – Power BI",
+              "Tableau e‑Learning – recursos gratuitos"
+            ],
+            "dica": "Priorize clareza e foco no usuário final; métricas complexas devem ser explicáveis em uma frase.",
+            "projeto": {
+              "nome": "Dashboard Executivo de Saúde Pública",
+              "descricao": "Dashboard unificado em Power BI e Tableau que apresenta indicadores de desempenho do SUS.",
+              "entregavel": "Arquivos .pbix e .twb, links de publicação e documentação de métricas"
+            }
+          },
+          {
+            "titulo": "Integração e Deploy na Azure",
+            "semanas": 2,
+            "objetivos": [
+              "Provisionar recursos de dados na Azure (SQL Database, Data Factory)",
+              "Orquestrar pipelines ETL com Azure Data Factory",
+              "Configurar CI/CD básico para notebooks Python"
+            ],
+            "ferramentas": [
+              "Azure SQL Database",
+              "Azure Data Factory",
+              "GitHub Actions"
+            ],
+            "porque": "Vagas sênior exigem experiência em cloud; Azure é a plataforma dominante no mercado brasileiro de grandes empresas, e saber mover pipelines para produção demonstra maturidade.",
+            "topicos": [
+              "Azure SQL: criação, firewall, conexões seguras",
+              "Data Factory: linked services, pipelines, triggers e monitoramento",
+              "Deploy de código Python via GitHub Actions para Azure Functions ou Web Jobs",
+              "Segurança: managed identities e secret management"
+            ],
+            "passos": [
+              "Criar um Azure SQL Database e migrar o modelo da Etapa 1",
+              "Construir um pipeline Data Factory que extrai o CSV da Etapa 2, roda o script Python e carrega no Azure SQL",
+              "Configurar um workflow GitHub Actions que testa e publica o script como Azure Function",
+              "Validar a execução automática diária e monitorar logs"
+            ],
+            "pronto": [
+              "O pipeline roda end‑to‑end sem intervenção manual",
+              "Você demonstra logs de execução e tratamento de falhas"
+            ],
+            "ondeEstudar": [
+              "Microsoft Learn – Azure Data Fundamentals",
+              "Azure Docs – Data Factory tutorial"
+            ],
+            "dica": "Automatize testes de qualidade no pipeline; falhas detectadas cedo são ponto forte em entrevistas técnicas.",
+            "projeto": {
+              "nome": "Deploy de Pipeline de Mobilidade na Azure",
+              "descricao": "Pipeline completo que move, transforma e disponibiliza dados de mobilidade na Azure, com CI/CD automatizado.",
+              "entregavel": "Repositório com código, arquivos ARM ou Bicep e documentação de deploy"
+            }
+          }
+        ]
+      }
+    },
+    "ciencia_de_dados": {
+      "junior": {
+        "titulo": "Trilha de Estudos para Vaga Júnior em Data Science",
+        "resumo": "Aprenda os fundamentos de Python, SQL, visualização com Power BI/Tableau, introdução a Machine Learning e noções básicas de AWS, culminando em um projeto integrado que demonstra seu portfólio para recrutadores.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos de Python para Dados",
+            "semanas": 2,
+            "objetivos": [
+              "Manipular dados com pandas",
+              "Criar funções e scripts reutilizáveis",
+              "Entender tipos de dados e estruturas de controle"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "numpy",
+              "Jupyter Notebook"
+            ],
+            "porque": "Python é a linguagem padrão nas vagas de dados; dominar as bibliotecas básicas permite limpar e explorar datasets antes de avançar. Essa base será usada nas etapas de SQL e ML.",
+            "topicos": [
+              "Tipos nativos e conversões: int, float, str, datetime",
+              "Estruturas de dados: listas, dicionários, DataFrames",
+              "Operações de leitura/escrita: CSV, Excel, JSON",
+              "Manipulação de dados: filtragem, agregação, merge",
+              "Visualização rápida: matplotlib e seaborn"
+            ],
+            "passos": [
+              "Instalar o ambiente Anaconda e abrir um notebook",
+              "Carregar um dataset aberto brasileiro (ex.: dados de COVID‑19) com pandas",
+              "Realizar 5 transformações (filtrar, agrupar, pivot, criar coluna calculada)",
+              "Gerar 2 gráficos exploratórios e comentar insights",
+              "Salvar o notebook no GitHub"
+            ],
+            "pronto": [
+              "Você cria DataFrames e aplica filtros/agrupamentos sem consultar a documentação",
+              "Você escreve funções que recebem e retornam DataFrames",
+              "Você explica a diferença entre copy e view em pandas"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Python.org – tutorial básico",
+              "Kaggle – micro‑cursos gratuitos"
+            ],
+            "dica": "Foque em escrever código legível e comentar cada passo; isso impressiona nas entrevistas técnicas.",
+            "projeto": {
+              "nome": "Análise Exploratório‑Descritiva de Dados de Saúde Pública",
+              "descricao": "Limpeza, transformação e visualização de um dataset aberto de saúde usando pandas e seaborn.",
+              "entregavel": "Notebook no GitHub com código, gráficos e comentários de negócio"
+            }
+          },
+          {
+            "titulo": "SQL Básico e Intermediário",
+            "semanas": 2,
+            "objetivos": [
+              "Consultar tabelas com SELECT e filtros",
+              "Aplicar JOINs e agregações",
+              "Modelar consultas para perguntas de negócio"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver",
+              "SQLAlchemy (via Python)"
+            ],
+            "porque": "Quase toda vaga de dados exige SQL; saber extrair informação de bancos relacionais complementa a manipulação feita em Python e alimenta dashboards no Power BI/Tableau.",
+            "topicos": [
+              "Sintaxe SELECT: colunas, alias, DISTINCT",
+              "Filtros avançados: WHERE, BETWEEN, LIKE, IS NULL",
+              "JOINs: INNER, LEFT, RIGHT, CROSS e boas práticas",
+              "Agrupamento: GROUP BY, HAVING, funções de janela",
+              "Subqueries e CTEs para consultas legíveis"
+            ],
+            "passos": [
+              "Instalar PostgreSQL local e criar um banco de teste",
+              "Importar o mesmo dataset usado na etapa de Python para uma tabela",
+              "Escrever 5 consultas que respondam perguntas de negócio (ex.: taxa de incidência por estado)",
+              "Reproduzir duas dessas consultas usando SQLAlchemy no notebook Python",
+              "Documentar as queries e resultados no repositório"
+            ],
+            "pronto": [
+              "Você escreve JOINs de três tabelas sem buscar exemplos",
+              "Você usa GROUP BY/HAVING para gerar métricas agregadas corretas",
+              "Você explica a diferença entre subquery e CTE"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Mode Analytics – SQL tutorial"
+            ],
+            "dica": "Priorize entender o plano de execução (EXPLAIN) para otimizar consultas; isso demonstra profundidade nas entrevistas.",
+            "projeto": {
+              "nome": "Dashboard de Indicadores de Saúde com SQL",
+              "descricao": "Criação de um conjunto de queries que alimentam métricas chave para um dashboard futuro.",
+              "entregavel": "Arquivo .sql com todas as queries e README explicativo"
+            }
+          },
+          {
+            "titulo": "Visualização de Dados com Power BI e Tableau",
+            "semanas": 1,
+            "objetivos": [
+              "Conectar fontes de dados (CSV, SQL)",
+              "Construir dashboards interativos",
+              "Aplicar boas práticas de storytelling visual"
+            ],
+            "ferramentas": [
+              "Power BI Desktop",
+              "Tableau Public"
+            ],
+            "porque": "Visualizar insights é essencial para comunicar resultados; Power BI e Tableau são as ferramentas mais requisitadas nas vagas júnior e complementam a análise feita em Python/SQL.",
+            "topicos": [
+              "Conexão a bancos: DirectQuery vs Import",
+              "Modelagem de dados: relacionamentos, hierarquias",
+              "Tipos de visualização: gráficos de barra, linha, mapa, KPI",
+              "Filtros e parâmetros interativos",
+              "Design de dashboard: layout, cores, acessibilidade"
+            ],
+            "passos": [
+              "Importar o dataset limpo no Power BI e criar um modelo relacional simples",
+              "Construir 3 visualizações (tendência temporal, distribuição geográfica, KPI)",
+              "Exportar o mesmo modelo para Tableau e reproduzir as visualizações",
+              "Publicar os dashboards em contas gratuitas (Power BI Service, Tableau Public)",
+              "Adicionar descrição de insights no próprio dashboard"
+            ],
+            "pronto": [
+              "Você publica um dashboard funcional em ambas as plataformas",
+              "Você explica a escolha de cada visualização para o público alvo",
+              "Você cria filtros sincronizados entre duas visualizações"
+            ],
+            "ondeEstudar": [
+              "Microsoft Learn – Power BI fundamentals",
+              "Tableau eLearning – free videos",
+              "Comunidade Power BI – blogs e fóruns"
+            ],
+            "dica": "Mantenha o número de visualizações por página ≤ 4; excesso confunde e demonstra falta de foco.",
+            "projeto": {
+              "nome": "Dashboard de Saúde Pública Interativo",
+              "descricao": "Dashboard unindo métricas de casos, mortalidade e vacinação por estado, com filtros por período e faixa etária.",
+              "entregavel": "Arquivos .pbix e .twbx publicados e link compartilhado"
+            }
+          },
+          {
+            "titulo": "Introdução ao Machine Learning com Scikit‑Learn",
+            "semanas": 2,
+            "objetivos": [
+              "Entender o fluxo de ML: preparação, modelagem, avaliação",
+              "Treinar modelos supervisionados simples",
+              "Interpretar métricas de performance"
+            ],
+            "ferramentas": [
+              "scikit-learn",
+              "pandas",
+              "matplotlib"
+            ],
+            "porque": "Mesmo para vagas júnior, espera‑se que o candidato conheça o ciclo básico de ML; isso complementa a análise de dados e abre portas para projetos mais avançados.",
+            "topicos": [
+              "Pré‑processamento: tratamento de missing, scaling, encoding",
+              "Divisão de dados: train/test split, validação cruzada",
+              "Modelos de classificação: Logistic Regression, Decision Tree",
+              "Métricas: acurácia, precision, recall, ROC‑AUC",
+              "Interpretabilidade: feature importance, coeficientes"
+            ],
+            "passos": [
+              "Usar o dataset de saúde para prever risco de hospitalização (variável binária)",
+              "Aplicar pipeline de pré‑processamento com ColumnTransformer",
+              "Treinar Logistic Regression e Decision Tree, comparar métricas",
+              "Plotar curva ROC e importância das features",
+              "Salvar o modelo em pickle e documentar o processo no notebook"
+            ],
+            "pronto": [
+              "Você cria um pipeline completo de pré‑processamento e modelagem",
+              "Você interpreta a matriz de confusão e ROC‑AUC",
+              "Você salva e carrega o modelo sem erros"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do scikit-learn",
+              "Kaggle – micro‑cursos gratuitos de ML",
+              "Analytics Vidhya – tutoriais de classificação"
+            ],
+            "dica": "Comece sempre com um modelo linear simples; ele serve de baseline e facilita a explicação ao entrevistador.",
+            "projeto": {
+              "nome": "Modelo de Predição de Hospitalização",
+              "descricao": "Classificador que estima a probabilidade de um paciente ser hospitalizado com base em dados demográficos e clínicos.",
+              "entregavel": "Notebook com código, métricas, visualizações e arquivo .pkl do modelo"
+            }
+          },
+          {
+            "titulo": "Noções Básicas de AWS para Data Engineers",
+            "semanas": 1,
+            "objetivos": [
+              "Entender serviços de armazenamento e computação na nuvem",
+              "Configurar bucket S3 e executar notebooks no SageMaker Studio Lab",
+              "Aplicar conceitos de segurança básica"
+            ],
+            "ferramentas": [
+              "AWS CLI",
+              "Amazon S3",
+              "SageMaker Studio Lab (gratuito)"
+            ],
+            "porque": "Muitas vagas júnior pedem familiaridade com AWS; saber mover dados para a nuvem e rodar notebooks demonstra prontidão para ambientes de produção.",
+            "topicos": [
+              "Arquitetura AWS: regiões, contas, IAM básico",
+              "S3: criação de bucket, upload/download, políticas de acesso",
+              "IAM: usuários, grupos, políticas de leitura/escrita",
+              "SageMaker Studio Lab: ambiente Jupyter na nuvem",
+              "Custos e boas práticas de uso gratuito"
+            ],
+            "passos": [
+              "Criar uma conta AWS gratuita e configurar IAM user com permissões S3 limitadas",
+              "Criar um bucket S3 e fazer upload do dataset usado nas etapas anteriores",
+              "Abrir SageMaker Studio Lab, conectar ao bucket e ler o dataset diretamente",
+              "Executar o notebook de ML (etapa anterior) no ambiente cloud",
+              "Documentar o fluxo de dados e as políticas usadas"
+            ],
+            "pronto": [
+              "Você cria e protege um bucket S3 sem erros",
+              "Você lê e grava arquivos no S3 a partir de um notebook remoto",
+              "Você explica a diferença entre IAM user e role"
+            ],
+            "ondeEstudar": [
+              "AWS Documentation – S3 User Guide",
+              "AWS Training – free digital training",
+              "Medium – artigos sobre AWS para iniciantes"
+            ],
+            "dica": "Mantenha o bucket privado e use políticas de leitura apenas para seu usuário; isso evita surpresas de segurança nas entrevistas.",
+            "projeto": {
+              "nome": "Pipeline de Dados na Nuvem",
+              "descricao": "Upload do dataset, execução do modelo de ML no SageMaker Studio Lab e armazenamento dos resultados no S3.",
+              "entregavel": "Script de upload/download, notebook executado no cloud e README com passos"
+            }
+          }
+        ]
+      },
+      "pleno": {
+        "titulo": "Trilha de Preparação para Vaga Pleno em Data Science",
+        "resumo": "Roteiro de 5 etapas para consolidar Python, SQL, Power BI, AWS, Machine Learning e MLOps em 6 h/semana, culminando em um projeto full‑stack de análise e deploy de modelo.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos avançados de SQL e modelagem de dados",
+            "semanas": 2,
+            "objetivos": [
+              "Dominar consultas complexas com CTEs e window functions",
+              "Projetar esquemas star e snowflake para data warehouses"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver"
+            ],
+            "porque": "SQL ainda é a porta de entrada nas entrevistas e sustenta pipelines de dados em AWS; sem modelagem correta, o MLOps perde eficiência.",
+            "topicos": [
+              "CTEs: como quebrar consultas em blocos reutilizáveis",
+              "Window functions: ranking, lag/lead e cálculos acumulados",
+              "Particionamento e índices para performance",
+              "Modelagem dimensional: fatos, dimensões e granularidade",
+              "Data validation: constraints e tipos de dados"
+            ],
+            "passos": [
+              "Instalar PostgreSQL local e criar um banco de exemplo com dados de vendas públicas brasileiras",
+              "Escrever 5 consultas usando CTEs e window functions para responder perguntas de negócio",
+              "Modelar o mesmo dataset em esquema star e gerar scripts DDL",
+              "Carregar os dados no esquema star e validar performance com EXPLAIN",
+              "Documentar consultas e modelo em um repositório Git"
+            ],
+            "pronto": [
+              "Você escreve consultas com CTEs e window functions sem consultar exemplos",
+              "Você explica a escolha entre esquema star e snowflake para um caso de uso",
+              "Você otimiza uma consulta usando índices e demonstra a diferença de tempo"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Curso gratuito de modelagem de dados da DataCamp"
+            ],
+            "dica": "Priorize CTEs e window functions; são frequentes em entrevistas e evitam sub‑queries aninhadas.",
+            "projeto": {
+              "nome": "Data Warehouse de Vendas Públicas",
+              "descricao": "Construir um DW star schema em PostgreSQL a partir de dados abertos de comércio brasileiro e responder 5 perguntas de negócio com SQL avançado.",
+              "entregavel": "Repositório Git com scripts DDL, consultas SQL e README com análises de performance"
+            }
+          },
+          {
+            "titulo": "Python avançado para análise e engenharia de features",
+            "semanas": 2,
+            "objetivos": [
+              "Manipular grandes volumes de dados com pandas e Dask",
+              "Criar pipelines de feature engineering reutilizáveis"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "Dask",
+              "scikit-learn"
+            ],
+            "porque": "Python é a linguagem base; saber lidar com datasets maiores que a memória e gerar features robustas acelera a fase de modelagem e MLOps.",
+            "topicos": [
+              "Operações vetorizadas e chaining em pandas",
+              "Dask DataFrame: paralelismo e escalabilidade",
+              "Pipeline de scikit-learn: transformadores customizados",
+              "Feature stores simples com parquet e catálogos de metadados",
+              "Profiling de dados com pandas-profiling"
+            ],
+            "passos": [
+              "Instalar o ambiente conda com pandas, Dask e scikit-learn",
+              "Carregar o dataset do DW criado na etapa anterior usando Dask",
+              "Desenvolver 3 transformações de feature (ex.: encoding, scaling, time‑based features) como classes scikit-learn",
+              "Encadear as transformações em um Pipeline e gerar um dataset pronto para modelagem",
+              "Salvar o dataset final em parquet e versionar no Git"
+            ],
+            "pronto": [
+              "Você processa 1 M+ linhas com Dask sem erro de memória",
+              "Você implementa um transformador customizado que passa nos testes unitários",
+              "Você gera um pipeline completo que produz um CSV/parquet pronto para modelagem"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Guia de Dask DataFrame",
+              "Tutorial de pipelines scikit-learn"
+            ],
+            "dica": "Teste cada transformador isoladamente; erros de feature engineering costumam aparecer só na fase de modelagem.",
+            "projeto": {
+              "nome": "Pipeline de Feature Engineering para Vendas",
+              "descricao": "Criar um pipeline reutilizável que transforma os dados do DW em features modeláveis, usando Dask para escalar.",
+              "entregavel": "Código Python com pipeline, testes unitários e dataset final em parquet"
+            }
+          },
+          {
+            "titulo": "Machine Learning supervisionado e avaliação robusta",
+            "semanas": 1,
+            "objetivos": [
+              "Treinar e comparar modelos de regressão e classificação",
+              "Aplicar validação cruzada e métricas de negócio"
+            ],
+            "ferramentas": [
+              "scikit-learn",
+              "imbalanced-learn",
+              "yellowbrick"
+            ],
+            "porque": "Entender o ciclo completo de modelagem demonstra capacidade de entregar valor; a avaliação correta evita surpresas em produção.",
+            "topicos": [
+              "Divisão treino/validação com stratified split",
+              "Modelos lineares vs árvore vs ensemble",
+              "Técnicas de balanceamento de classes",
+              "Validação cruzada e grid search",
+              "Métricas: RMSE, AUC, F1‑score e custo de negócio"
+            ],
+            "passos": [
+              "Escolher o melhor modelo e salvar artefato com joblib"
+            ],
+            "pronto": [
+              "Você treina e avalia três modelos diferentes e reporta métricas completas",
+              "Você justifica a escolha do modelo final com base em métricas de negócio",
+              "Você salva o modelo em formato serializado pronto para deploy"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do scikit-learn",
+              "Guia de imbalanced-learn"
+            ],
+            "dica": "Foque nas métricas que a empresa valoriza (ex.: recall para churn) ao invés de apenas acurácia.",
+            "projeto": {
+              "nome": "Modelo preditivo de churn de clientes",
+              "descricao": "Desenvolver, comparar e selecionar o melhor modelo para prever churn usando o dataset de vendas e clientes.",
+              "entregavel": "Notebook com experimentos, relatório de métricas e modelo serializado"
+            }
+          },
+          {
+            "titulo": "Visualização e storytelling com Power BI",
+            "semanas": 1,
+            "objetivos": [
+              "Construir dashboards interativos que comuniquem insights de negócio",
+              "Integrar consultas SQL e modelos de ML via Power Query"
+            ],
+            "ferramentas": [
+              "Power BI Desktop"
+            ],
+            "porque": "A capacidade de transformar análises em histórias visuais é decisiva nas entrevistas e no dia a dia de negócios; conecta tudo que foi feito nas etapas anteriores.",
+            "topicos": [
+              "Publicação no Power BI Service (versão gratuita) e compartilhamento"
+            ],
+            "passos": [
+              "Exportar o arquivo .pbix e incluir no repositório"
+            ],
+            "pronto": [
+              "Você publica um dashboard que permite filtrar por período e região",
+              "Você demonstra como a previsão de churn foi incorporada ao visual"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Power BI",
+              "Comunidade Power BI Brasil"
+            ],
+            "dica": "Use bookmarks para criar narrativas guiadas; isso impressiona entrevistadores que buscam clareza na comunicação.",
+            "projeto": {
+              "nome": "Dashboard de churn e performance de vendas",
+              "descricao": "Dashboard completo que mostra métricas de vendas, churn histórico e previsões do modelo ML.",
+              "entregavel": "Arquivo .pbix com documentação de conexões e screenshots"
+            }
+          },
+          {
+            "titulo": "MLOps na AWS: deploy e monitoramento de modelo",
+            "semanas": 2,
+            "objetivos": [
+              "Containerizar modelo com Docker",
+              "Implantar modelo em SageMaker endpoint gratuito\",\"Configurar pipeline CI/CD com GitHub Actions",
+              "Monitorar performance em produção"
+            ],
+            "ferramentas": [
+              "Docker",
+              "AWS CLI",
+              "Amazon SageMaker",
+              "GitHub Actions"
+            ],
+            "porque": "MLOps é diferencial para vagas Pleno; saber levar o modelo do notebook ao endpoint escalável demonstra maturidade e alinhamento com práticas de engenharia de dados.",
+            "topicos": [
+              "CloudWatch métricas e alarmes para drift e latência"
+            ],
+            "passos": [
+              "Configurar GitHub Actions para rebuild da imagem a cada push e atualizar o endpoint"
+            ],
+            "pronto": [
+              "Você tem um endpoint SageMaker ativo que responde a requisições HTTP"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial da AWS SageMaker",
+              "Guia de GitHub Actions"
+            ],
+            "dica": "Teste a latência local antes de subir; endpoints lentos são um ponto crítico nas entrevistas técnicas.",
+            "projeto": {
+              "nome": "Endpoint de predição de churn",
+              "descricao": "Deploy do modelo de churn em SageMaker com pipeline CI/CD automatizado.",
+              "entregavel": "Repositório com Dockerfile, workflow GitHub Actions e instruções de teste"
+            }
+          }
+        ]
+      },
+      "senior": {
+        "titulo": "Trilha Avançada para Vaga Sênior em Data Science",
+        "resumo": "Roteiro de 5 etapas focado em Python avançado, SQL performance, visualização com Power BI e Tableau, Machine Learning avançado e implantação na AWS, com projetos práticos usando dados abertos brasileiros.",
+        "etapas": [
+          {
+            "titulo": "Python avançado e boas práticas de engenharia de dados",
+            "semanas": 2,
+            "objetivos": [
+              "Dominar tipagem estática com MyPy",
+              "Implementar pipelines reutilizáveis com Poetry e pre‑commit",
+              "Otimizar código com profiling e vectorização"
+            ],
+            "ferramentas": [
+              "Python",
+              "Poetry",
+              "MyPy",
+              "pre‑commit",
+              "cProfile",
+              "Numba"
+            ],
+            "porque": "Python é a espinha dorsal das vagas sênior; demonstrar código limpo e escalável diferencia o candidato. Essa base sustenta as etapas de ML e implantação.",
+            "topicos": [
+              "Tipagem estática: como anotar funções e validar com MyPy",
+              "Gerenciamento de dependências: ambientes isolados com Poetry",
+              "Automação de lint e format: pre‑commit e Black",
+              "Profiling: identificar gargalos com cProfile e line_profiler",
+              "Vectorização e JIT: acelerar loops com NumPy e Numba"
+            ],
+            "passos": [
+              "Criar um repositório Git com estrutura de projeto usando Poetry",
+              "Escrever um módulo de ETL que lê CSVs de dados abertos e gera parquet, aplicando tipagem e lint",
+              "Medir tempo de execução e otimizar usando Numba e vectorização",
+              "Adicionar testes unitários e configurar pre‑commit",
+              "Publicar o código no GitHub com README detalhado"
+            ],
+            "pronto": [
+              "O repositório tem CI local com pre‑commit passando",
+              "Os scripts de ETL rodam 30% mais rápido após otimização",
+              "O código está totalmente tipado e sem erros de MyPy"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Python",
+              "Guia oficial do Poetry",
+              "MyPy documentation"
+            ],
+            "dica": "Priorize tipagem e testes antes de otimizar; código correto vale mais que código rápido.",
+            "projeto": {
+              "nome": "Pipeline de ETL de Dados de Saúde Pública",
+              "descricao": "Extrair, transformar e carregar dados do DATASUS em parquet otimizado, com tipagem e testes.",
+              "entregavel": "Repositório Git com código, testes e relatório de performance"
+            }
+          },
+          {
+            "titulo": "SQL avançado e performance em bancos analíticos",
+            "semanas": 1,
+            "objetivos": [
+              "Escrever queries complexas com CTEs e window functions",
+              "Diagnosticar e otimizar planos de execução",
+              "Utilizar índices e particionamento para grandes volumes"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "pgAdmin",
+              "EXPLAIN ANALYZE"
+            ],
+            "porque": "Entrevistas sênior exigem profundidade em SQL, especialmente em performance; isso complementa o ETL da etapa anterior.",
+            "topicos": [
+              "CTEs recursivas: estruturar consultas legíveis",
+              "Window functions: ranking, moving averages e cumulativos",
+              "EXPLAIN ANALYZE: interpretar custos e gargalos",
+              "Índices B‑Tree e BRIN: quando usar cada um",
+              "Particionamento por data: melhorar scans em tabelas de fatos"
+            ],
+            "passos": [
+              "Carregar um dataset de transações financeiras públicas em PostgreSQL",
+              "Criar consultas que calculam métricas mensais usando window functions",
+              "Analisar o plano com EXPLAIN ANALYZE e criar índices adequados",
+              "Implementar particionamento por mês e comparar tempos",
+              "Documentar as melhorias em um notebook"
+            ],
+            "pronto": [
+              "As consultas complexas retornam resultados corretos em menos de 2 s",
+              "Os índices reduzem o custo total em >40%",
+              "O particionamento elimina scans completos em tabelas >10 M rows"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt"
+            ],
+            "dica": "Sempre valide a lógica antes de otimizar; mostre o plano antes e depois nas entrevistas.",
+            "projeto": {
+              "nome": "Dashboard de Análise de Transações Financeiras",
+              "descricao": "Conjunto de queries otimizadas para métricas de receita, churn e segmentação.",
+              "entregavel": "Script SQL com comentários e relatório de performance"
+            }
+          },
+          {
+            "titulo": "Visualização avançada com Power BI e Tableau",
+            "semanas": 1,
+            "objetivos": [
+              "Construir dashboards interativos com parâmetros dinâmicos",
+              "Aplicar boas práticas de storytelling de dados",
+              "Integrar fontes múltiplas (SQL e arquivos CSV)"
+            ],
+            "ferramentas": [
+              "Power BI Desktop",
+              "Tableau Public"
+            ],
+            "porque": "Vagas sênior pedem visualizações que influenciam decisões; dominar ambas as ferramentas amplia o leque de oportunidades e complementa a análise SQL.",
+            "topicos": [
+              "Modelagem de dados no Power BI: star schema e relacionamentos",
+              "Parâmetros e filtros avançados no Tableau: actions e set controls",
+              "Design de dashboards: hierarquia visual e cores acessíveis",
+              "Performance: otimização de consultas DirectQuery vs Import",
+              "Publicação e compartilhamento seguro"
+            ],
+            "passos": [
+              "Conectar o banco PostgreSQL ao Power BI e criar modelo star",
+              "Desenvolver um dashboard de KPIs financeiros com filtros por período",
+              "Reproduzir o mesmo dashboard no Tableau usando extracts e parâmetros",
+              "Comparar tempos de carregamento e ajustar consultas",
+              "Exportar ambos os dashboards para PDF e publicar no Tableau Public"
+            ],
+            "pronto": [
+              "Os dashboards carregam <5 s com 1 M rows",
+              "Os filtros interagem sem recarregar a página",
+              "A narrativa visual está documentada em um slide deck"
+            ],
+            "ondeEstudar": [
+              "Microsoft Learn Power BI",
+              "Tableau Help Center"
+            ],
+            "dica": "Foque na clareza da história antes de adicionar interatividade; mostre o fluxo de decisão ao entrevistador.",
+            "projeto": {
+              "nome": "Painel de KPIs Financeiros",
+              "descricao": "Dashboard combinado Power BI e Tableau que mostra receita, margem e churn por região e tempo.",
+              "entregavel": "Arquivos .pbix e .twbx com documentação de design"
+            }
+          },
+          {
+            "titulo": "Machine Learning avançado e explicabilidade",
+            "semanas": 2,
+            "objetivos": [
+              "Treinar modelos de classificação e regressão com scikit‑learn e XGBoost",
+              "Aplicar técnicas de validação cruzada e hyperparameter tuning",
+              "Implementar explicabilidade com SHAP e LIME"
+            ],
+            "ferramentas": [
+              "Python",
+              "scikit‑learn",
+              "XGBoost",
+              "SHAP",
+              "LIME"
+            ],
+            "porque": "Modelos robustos e interpretáveis são críticos para decisões de negócio; a capacidade de explicar o modelo diferencia um profissional sênior.",
+            "topicos": [
+              "Pipeline de ML: preprocessamento, feature engineering e pipelines do scikit‑learn",
+              "Modelos ensemble: Gradient Boosting vs Random Forest",
+              "Validação avançada: K‑fold, stratified e time‑series split",
+              "Hyperparameter tuning: GridSearchCV e Optuna (open‑source)",
+              "Explicabilidade: valores SHAP, visualizações de importância"
+            ],
+            "passos": [
+              "Selecionar um dataset aberto de crédito (ex.: dados do Banco Central)",
+              "Construir pipeline que trata missing, codifica categorias e escala features",
+              "Treinar XGBoost e otimizar hiperparâmetros com GridSearchCV",
+              "Gerar explicações SHAP para as 10 features mais importantes",
+              "Escrever um relatório que interpreta os resultados e recomendações"
+            ],
+            "pronto": [
+              "O modelo atinge AUC >0.85 no conjunto de validação",
+              "O relatório inclui gráficos SHAP claros e interpretações de negócio",
+              "O código está modularizado em pipeline reutilizável"
+            ],
+            "ondeEstudar": [
+              "scikit‑learn documentation",
+              "XGBoost documentation"
+            ],
+            "dica": "Priorize a interpretabilidade antes de buscar a métrica mais alta; explique cada feature como se fosse para um executivo.",
+            "projeto": {
+              "nome": "Modelo de Score de Crédito",
+              "descricao": "Classificador que prediz inadimplência usando dados abertos, com explicações SHAP.",
+              "entregavel": "Notebook Jupyter com código, métricas e visualizações SHAP"
+            }
+          },
+          {
+            "titulo": "Implantação na AWS e monitoramento de modelos",
+            "semanas": 2,
+            "objetivos": [
+              "Containerizar aplicação de ML com Docker",
+              "Deploy em AWS SageMaker ou ECS (serviço gratuito)",
+              "Configurar monitoramento de performance e drift"
+            ],
+            "ferramentas": [
+              "Docker",
+              "AWS CLI",
+              "SageMaker Studio Lab",
+              "CloudWatch (free tier)"
+            ],
+            "porque": "A capacidade de levar modelos ao production é exigida em vagas sênior; usar serviços cloud demonstra prontidão para ambientes corporativos.",
+            "topicos": [
+              "Dockerfile: boas práticas e multi‑stage builds",
+              "SageMaker Studio Lab: treinamento e endpoint gratuito",
+              "Infra as Code mínima com AWS CLI e CloudFormation (free)",
+              "Monitoramento: métricas de latência, erro e drift de dados",
+              "Rollback e versionamento de modelos"
+            ],
+            "passos": [
+              "Dockerizar o pipeline de scoring desenvolvido na etapa de ML",
+              "Criar um endpoint de inferência no SageMaker Studio Lab",
+              "Configurar CloudWatch para coletar latência e taxa de erro",
+              "Simular drift alterando dados de entrada e observar alertas",
+              "Documentar o fluxo de CI/CD simplificado em README"
+            ],
+            "pronto": [
+              "O container roda localmente e no SageMaker sem erros",
+              "O endpoint responde <200 ms e logs aparecem no CloudWatch",
+              "Um alerta de drift dispara ao mudar a distribuição de entrada"
+            ],
+            "ondeEstudar": [
+              "AWS Documentation SageMaker",
+              "Docker Docs"
+            ],
+            "dica": "Teste tudo localmente antes de subir à cloud; mostre logs e métricas na entrevista para provar operacionalização.",
+            "projeto": {
+              "nome": "API de Scoring em produção",
+              "descricao": "Serviço REST que recebe dados de crédito e devolve score, hospedado no SageMaker com monitoramento.",
+              "entregavel": "Repositório com Dockerfile, scripts de deploy e relatório de monitoramento"
+            }
+          }
+        ]
+      }
+    },
+    "ia": {
+      "junior": {
+        "titulo": "Trilha de IA para vaga Júnior",
+        "resumo": "Caminho estruturado de 4 etapas para quem está começando e tem 6 h semanais, focado em Python, SQL, cloud (GCP/AWS/Azure) e fundamentos de IA aplicados a dados reais do Brasil.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos de Python e Manipulação de Dados",
+            "semanas": 2,
+            "objetivos": [
+              "Instalar e configurar ambiente Python",
+              "Entender tipos de dados, estruturas e funções",
+              "Manipular DataFrames com pandas",
+              "Realizar limpeza e transformação de dados"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "Jupyter Notebook"
+            ],
+            "porque": "Python é a linguagem base para IA e a maioria das vagas júnior exige domínio de manipulação de dados. Sem uma base sólida, as etapas de modelagem ficam superficiais.",
+            "topicos": [
+              "Sintaxe básica: variáveis, loops, funções e boas práticas de código",
+              "Tipos de dados: strings, listas, dicionários e sets",
+              "pandas: leitura de CSV/JSON, filtragem, agregação e tratamento de valores ausentes"
+            ],
+            "passos": [
+              "Instalar Python e criar um ambiente virtual",
+              "Carregar um dataset aberto de saúde ou educação brasileiro com pandas",
+              "Executar 5 operações de limpeza (remover duplicatas, tratar nulos, normalizar colunas)",
+              "Salvar o DataFrame limpo em parquet e versionar no Git"
+            ],
+            "pronto": [
+              "Você escreve funções reutilizáveis para limpeza de dados",
+              "Você converte um CSV bruto em parquet sem erros",
+              "Você explica a escolha de pandas vs. outras libs"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Python",
+              "Pandas Documentation",
+              "Curso gratuito de Python para Data Science (YouTube)"
+            ],
+            "dica": "Priorize escrever código legível e comentar cada transformação; isso será avaliado em entrevistas técnicas.",
+            "projeto": {
+              "nome": "Pipeline de limpeza de Dados de Educação",
+              "descricao": "Limpeza e transformação do dataset de escolas públicas do Brasil, gerando um arquivo parquet pronto para análise.",
+              "entregavel": "Repositório Git com notebooks, scripts de limpeza e README explicando cada passo"
+            }
+          },
+          {
+            "titulo": "SQL para Análise de Dados",
+            "semanas": 2,
+            "objetivos": [
+              "Instalar e conectar a um banco relacional",
+              "Escrever consultas SELECT avançadas",
+              "Aplicar joins, subqueries e agregações",
+              "Otimizar consultas com índices básicos"
+            ],
+            "ferramentas": [
+              "PostgreSQL",
+              "DBeaver",
+              "SQLAlchemy"
+            ],
+            "porque": "Quase toda vaga de dados pede SQL; ele serve de ponte entre a extração de dados e a modelagem de IA. Dominar consultas evita depender de ferramentas de arrastar e soltar.",
+            "topicos": [
+              "SELECT, WHERE, ORDER BY e funções de janela",
+              "JOINs: INNER, LEFT, RIGHT e anti-joins",
+              "GROUP BY, HAVING e funções de agregação",
+              "CTE e subqueries para lógica complexa",
+              "Índices simples e plano de execução"
+            ],
+            "passos": [
+              "Instalar PostgreSQL localmente e criar um banco de teste",
+              "Carregar o dataset limpo da etapa anterior em tabelas normalizadas",
+              "Responder 5 perguntas de negócio usando joins e agregações",
+              "Criar uma view materializada para relatório mensal",
+              "Documentar as consultas e performance no README"
+            ],
+            "pronto": [
+              "Você cria tabelas relacionais a partir de arquivos CSV",
+              "Você escreve consultas com pelo menos dois joins e uma agregação",
+              "Você interpreta o plano de execução de uma query"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do PostgreSQL",
+              "SQLBolt",
+              "Tutorial de SQL da Khan Academy"
+            ],
+            "dica": "Foque em explicar o porquê de cada join usado; entrevistadores gostam de ver raciocínio lógico, não só sintaxe.",
+            "projeto": {
+              "nome": "Dashboard de Indicadores Educacionais em SQL",
+              "descricao": "Conjunto de queries que geram métricas mensais de desempenho escolar a partir dos dados limpos.",
+              "entregavel": "Repositório com scripts SQL, views e um README com as métricas calculadas"
+            }
+          },
+          {
+            "titulo": "Fundamentos de Machine Learning com Scikit‑Learn",
+            "semanas": 2,
+            "objetivos": [
+              "Entender o fluxo de ML: preparação, treino, avaliação",
+              "Aplicar algoritmos supervisionados simples",
+              "Avaliar modelos com métricas adequadas",
+              "Exportar modelo para uso futuro"
+            ],
+            "ferramentas": [
+              "scikit-learn",
+              "numpy",
+              "matplotlib",
+              "seaborn"
+            ],
+            "porque": "A maioria das vagas júnior pede experiência prática em modelagem preditiva. Scikit‑Learn oferece implementações rápidas para demonstrar competência sem infraestrutura pesada.",
+            "topicos": [
+              "Pré‑processamento: scaling, encoding e split de dados",
+              "Regressão Linear e Classificação Logística",
+              "Métricas: RMSE, MAE, Accuracy, ROC‑AUC",
+              "Validação cruzada e grid search simples",
+              "Persistência de modelo com joblib"
+            ],
+            "passos": [
+              "Carregar o dataset de escolas já preparado no passo 1",
+              "Selecionar uma variável alvo (ex.: taxa de aprovação)",
+              "Treinar um modelo de regressão linear e outro de árvore de decisão",
+              "Comparar performances e escolher o melhor",
+              "Salvar o modelo em arquivo .pkl e criar um script de inferência"
+            ],
+            "pronto": [
+              "Você treina e avalia dois modelos diferentes",
+              "Você interpreta curvas de aprendizado e métricas de erro",
+              "Você salva e recarrega o modelo sem perda de performance"
+            ],
+            "ondeEstudar": [
+              "Scikit‑Learn User Guide",
+              "Documentação oficial do NumPy",
+              "Tutorial de visualização com Seaborn (YouTube)"
+            ],
+            "dica": "Comece com modelos simples e explique claramente as limitações; isso demonstra maturidade ao entrevistador.",
+            "projeto": {
+              "nome": "Preditor de Taxa de Aprovação Escolar",
+              "descricao": "Modelo que estima a taxa de aprovação de escolas públicas usando variáveis socioeconômicas.",
+              "entregavel": "Repositório com notebooks, script de treinamento, modelo .pkl e README com análise de resultados"
+            }
+          },
+          {
+            "titulo": "Introdução a Cloud (GCP & AWS) e Deploy de Modelo",
+            "semanas": 2,
+            "objetivos": [
+              "Criar conta gratuita e configurar CLI",
+              "Entender serviços de storage e compute para IA",
+              "Deploy de modelo como endpoint REST",
+              "Monitorar logs e custos básicos"
+            ],
+            "ferramentas": [
+              "Google Cloud SDK",
+              "AWS CLI",
+              "Docker",
+              "FastAPI"
+            ],
+            "porque": "Vagas júnior frequentemente pedem familiaridade com cloud; saber colocar um modelo em produção demonstra que o candidato entende o ciclo completo de IA, do dado ao serviço.",
+            "topicos": [
+              "Buckets de storage: Cloud Storage vs. S3",
+              "Compute: Cloud Run vs. AWS Lambda (serverless)",
+              "Containerização básica com Docker",
+              "FastAPI: criar API simples que carrega modelo .pkl",
+              "Variáveis de ambiente e boas práticas de segurança"
+            ],
+            "passos": [
+              "Criar bucket e fazer upload do dataset e do modelo .pkl",
+              "Escrever uma API FastAPI que recebe dados e devolve a predição",
+              "Containerizar a API com Docker e testar localmente",
+              "Deploy da imagem no Cloud Run (GCP) ou Lambda via Docker (AWS)",
+              "Testar o endpoint com curl e registrar latência"
+            ],
+            "pronto": [
+              "Você publica um container Docker em serviço serverless",
+              "Você consome o endpoint e recebe predições corretas",
+              "Você explica onde estão armazenados os dados e o modelo"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Google Cloud Run",
+              "Documentação oficial da AWS Lambda",
+              "FastAPI Tutorial"
+            ],
+            "dica": "Use a camada gratuita e monitore o uso; mostre no currículo que você já fez deploy de modelo real, mesmo que simples.",
+            "projeto": {
+              "nome": "API de Predição de Aprovação Escolar",
+              "descricao": "Serviço REST que recebe características de uma escola e devolve a taxa de aprovação prevista, hospedado em cloud pública.",
+              "entregavel": "Código fonte, Dockerfile, instruções de deploy e link (ou instruções) para testar o endpoint"
+            }
+          }
+        ]
+      },
+      "pleno": {
+        "titulo": "Trilha de IA para Vaga Pleno",
+        "resumo": "Preparação focada em Python, cloud (GCP, AWS, Azure), SQL e streaming com Kafka, combinando fundamentos avançados e projetos práticos para demonstrar competência em IA na nuvem.",
+        "etapas": [
+          {
+            "titulo": "Fundamentos Avançados de Python para IA",
+            "semanas": 2,
+            "objetivos": [
+              "Dominar bibliotecas pandas, numpy e scikit-learn avançadas",
+              "Implementar pipelines de pré‑processamento e feature engineering",
+              "Escrever código testável e versionado"
+            ],
+            "ferramentas": [
+              "Python",
+              "pandas",
+              "numpy",
+              "scikit-learn",
+              "pytest"
+            ],
+            "porque": "Python é a espinha dorsal das vagas de IA; dominar suas bibliotecas avançadas permite criar modelos robustos antes de migrar para a nuvem. Essa base sustenta todas as etapas subsequentes.",
+            "topicos": [
+              "Manipulação de dados com pandas: joins, pivots e tipos de dados",
+              "Operações vetorizadas e broadcasting com numpy",
+              "Pipeline de sklearn: Transformers customizados e GridSearchCV",
+              "Testes unitários para funções de pré‑processamento"
+            ],
+            "passos": [
+              "Clonar um dataset aberto de crédito e criar um pipeline completo de limpeza",
+              "Escrever testes unitários para cada etapa do pipeline",
+              "Versionar o código no Git e gerar um README detalhado"
+            ],
+            "pronto": [
+              "Você consegue transformar dados brutos em um DataFrame pronto para modelagem sem erros",
+              "Você tem cobertura de testes >80% nas funções de pipeline"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do pandas",
+              "Documentação oficial do scikit-learn",
+              "Tutorial oficial do pytest"
+            ],
+            "dica": "Priorize pipelines reutilizáveis e teste tudo; entrevistas valorizam código limpo e verificável.",
+            "projeto": {
+              "nome": "Pipeline de Crédito com Testes",
+              "descricao": "Limpeza, feature engineering e validação de um dataset de crédito usando pandas e scikit-learn, com testes automatizados.",
+              "entregavel": "Repositório Git com código, testes e documentação"
+            }
+          },
+          {
+            "titulo": "Modelagem e Deploy de ML em Cloud (GCP)",
+            "semanas": 2,
+            "objetivos": [
+              "Treinar modelos de classificação e regressão em Vertex AI",
+              "Automatizar pipelines com Cloud Build e Cloud Functions",
+              "Monitorar modelos em produção"
+            ],
+            "ferramentas": [
+              "Python",
+              "Vertex AI",
+              "BigQuery",
+              "Cloud Build",
+              "Cloud Functions"
+            ],
+            "porque": "A maioria das vagas plenas exige experiência em cloud; GCP é amplamente usado para escalar modelos de IA. Essa etapa conecta o código Python ao ambiente de produção.",
+            "topicos": [
+              "Vertex AI Workbench: notebooks gerenciados",
+              "BigQuery ML vs. treinamento externo: quando usar cada um",
+              "CI/CD para ML com Cloud Build",
+              "Deploy de modelo como endpoint REST com Cloud Functions"
+            ],
+            "passos": [
+              "Criar um dataset no BigQuery a partir do pipeline anterior",
+              "Treinar um modelo de classificação usando Vertex AI Training",
+              "Configurar um pipeline CI/CD que re‑treina o modelo ao atualizar o código",
+              "Expor o modelo via Cloud Function e testar a API"
+            ],
+            "pronto": [
+              "Você tem um endpoint ativo que recebe dados e devolve predições",
+              "O pipeline CI/CD roda automaticamente ao push no Git"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Vertex AI",
+              "Guia de BigQuery ML da Google Cloud",
+              "Tutoriais de Cloud Build"
+            ],
+            "dica": "Mostre o fluxo completo de dados → treinamento → deploy; isso diferencia candidatos que só sabem modelar.",
+            "projeto": {
+              "nome": "API de Predição de Crédito em GCP",
+              "descricao": "Treina e serve um modelo de risco de crédito usando Vertex AI e expõe predições via Cloud Function.",
+              "entregavel": "Repositório com código, arquivos de configuração do Cloud Build e documentação de uso"
+            }
+          },
+          {
+            "titulo": "SQL Avançado e Data Warehousing no BigQuery",
+            "semanas": 1,
+            "objetivos": [
+              "Escrever consultas analíticas complexas",
+              "Modelar esquemas em estrela e snowflake",
+              "Otimizar custos e performance no BigQuery"
+            ],
+            "ferramentas": [
+              "BigQuery",
+              "SQL"
+            ],
+            "porque": "SQL continua sendo a porta de entrada para dados; no contexto de cloud, BigQuery é a ferramenta padrão para análise em escala. Essa etapa complementa o modelo treinado na nuvem.",
+            "topicos": [
+              "CTEs e subqueries avançadas",
+              "Funções analíticas: WINDOW, QUALIFY",
+              "Modelagem dimensional: fatos, dimensões e partições",
+              "Uso de clustering e partitioning para performance"
+            ],
+            "passos": [
+              "Criar um esquema dimensional a partir do dataset de crédito",
+              "Escrever 5 consultas analíticas (ex.: churn por região, cohort analysis)",
+              "Medir e otimizar o custo das consultas usando clustering"
+            ],
+            "pronto": [
+              "Você consegue explicar o plano de execução de uma query complexa",
+              "Sua modelagem reduz o custo de consultas em >30%"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do BigQuery SQL",
+              "SQLBolt (seção avançada)"
+            ],
+            "dica": "Foque em consultas que respondam perguntas de negócio, não só em sintaxe; mostre entendimento de custo.",
+            "projeto": {
+              "nome": "Data Warehouse de Crédito",
+              "descricao": "Modela e popula um data warehouse no BigQuery e entrega consultas analíticas de risco.",
+              "entregavel": "Scripts SQL de criação, carga e consultas, com relatório de custos"
+            }
+          },
+          {
+            "titulo": "Streaming de Dados com Kafka e Integração Cloud",
+            "semanas": 1,
+            "objetivos": [
+              "Configurar clusters Kafka gerenciados",
+              "Consumir e produzir mensagens com Python",
+              "Integrar streams ao pipeline de ML"
+            ],
+            "ferramentas": [
+              "Kafka",
+              "Confluent Cloud (free tier)",
+              "Python kafka‑python",
+              "Cloud Pub/Sub (para comparação)"
+            ],
+            "porque": "Vagas plenas pedem experiência em streaming para ingestão em tempo real; Kafka é o padrão de mercado e se integra facilmente a pipelines de ML na nuvem.",
+            "topicos": [
+              "Arquitetura de tópicos e partições",
+              "Produtor e consumidor Python com kafka‑python",
+              "Garantia de entrega: at‑least‑once vs exactly‑once",
+              "Bridge Kafka → Cloud Functions para disparar inferências"
+            ],
+            "passos": [
+              "Criar um tópico Kafka e publicar eventos simulados de transações",
+              "Desenvolver um consumidor que salva os eventos em BigQuery",
+              "Acionar o modelo de crédito treinado a cada novo evento via Cloud Function"
+            ],
+            "pronto": [
+              "Você demonstra ingestão em tempo real e disparo de predição automática",
+              "Os dados chegam ao data warehouse sem perdas"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Apache Kafka",
+              "Guia rápido do kafka‑python"
+            ],
+            "dica": "Teste a latência e a idempotência; entrevistas gostam de ver que você entende consistência em streams.",
+            "projeto": {
+              "nome": "Pipeline de Fraude em Tempo Real",
+              "descricao": "Simula transações, processa via Kafka e gera predições de fraude em tempo real usando o modelo GCP.",
+              "entregavel": "Código fonte, scripts de setup Kafka e logs de predições"
+            }
+          },
+          {
+            "titulo": "Orquestração e Monitoramento em Multi‑Cloud (AWS & Azure)",
+            "semanas": 1,
+            "objetivos": [
+              "Criar DAGs no Apache Airflow (managed)",
+              "Monitorar pipelines com CloudWatch e Azure Monitor",
+              "Implementar fallback entre clouds"
+            ],
+            "ferramentas": [
+              "Apache Airflow",
+              "AWS CloudWatch",
+              "Azure Monitor",
+              "Terraform (open‑source)"
+            ],
+            "porque": "Profissionais plenos precisam operar em ambientes híbridos; saber orquestrar jobs e monitorar em diferentes clouds demonstra versatilidade e prepara para desafios reais.",
+            "topicos": [
+              "Airflow DAGs: operadores, sensores e XComs",
+              "Logging e métricas centralizadas com CloudWatch e Azure Monitor",
+              "Infra‑as‑code com Terraform para provisionar recursos em AWS e Azure",
+              "Estratégias de failover entre clouds"
+            ],
+            "passos": [
+              "Escrever uma DAG que extrai dados de Kafka, roda o modelo e grava resultados no BigQuery",
+              "Configurar alertas de falha no CloudWatch e Azure Monitor",
+              "Provisionar a DAG usando Terraform em ambas as clouds"
+            ],
+            "pronto": [
+              "Sua DAG roda automaticamente e gera alertas em caso de erro",
+              "Você pode reproduzir a mesma orquestração em AWS e Azure com Terraform"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Apache Airflow",
+              "Guia de Terraform para AWS e Azure"
+            ],
+            "dica": "Mostre a DAG no GitHub com README detalhado; isso evidencia capacidade de entrega end‑to‑end.",
+            "projeto": {
+              "nome": "Orquestração Multi‑Cloud de Detecção de Fraude",
+              "descricao": "Pipeline completo que integra Kafka, modelo GCP e armazenamento, orquestrado por Airflow e monitorado em AWS e Azure.",
+              "entregavel": "Repositório com DAG, scripts Terraform e documentação de monitoramento"
+            }
+          }
+        ]
+      },
+      "senior": {
+        "titulo": "Especialista em IA para Vagas Sênior",
+        "resumo": "Trilha avançada focada em aprofundar conhecimentos de IA, engenharia de dados e cloud, alinhada às demandas de vagas sênior que exigem Python, GCP, AWS, Azure, SQL e Kafka.",
+        "etapas": [
+          {
+            "titulo": "Arquitetura de Dados em Cloud e Streaming",
+            "semanas": 3,
+            "objetivos": [
+              "Projetar pipelines de ingestão em tempo real",
+              "Configurar ambientes híbridos GCP/AWS/Azure",
+              "Integrar Kafka com storage de dados"
+            ],
+            "ferramentas": [
+              "Kafka",
+              "Google Cloud Pub/Sub",
+              "AWS Kinesis",
+              "Azure Event Hubs",
+              "Terraform"
+            ],
+            "porque": "Vagas sênior pedem domínio de dados em nuvem e streaming; sem uma base sólida de ingestão, modelos de IA não chegam aos dados corretos.",
+            "topicos": [
+              "Kafka: tópicos, partições e retenção",
+              "Pub/Sub vs Kinesis vs Event Hubs: casos de uso e custos",
+              "Infra‑as‑Code com Terraform: provisionamento multi‑cloud",
+              "Schema Registry e Avro: garantir compatibilidade de mensagens",
+              "Monitoramento de pipelines com Prometheus e Grafana"
+            ],
+            "passos": [
+              "Criar um cluster Kafka local usando Docker",
+              "Provisionar um bucket no GCP e um bucket S3 na AWS via Terraform",
+              "Desenvolver um produtor que envia dados simulados para Kafka e replica para Pub/Sub e Kinesis",
+              "Configurar consumidores que gravam no bucket GCP e no S3",
+              "Documentar o fluxo e gerar métricas de latência"
+            ],
+            "pronto": [
+              "Você consegue provisionar recursos em duas clouds simultaneamente via Terraform",
+              "Você implementa produtores e consumidores Kafka que entregam dados em buckets diferentes",
+              "Você interpreta métricas de latência e identifica gargalos"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Kafka",
+              "Guia de Terraform para GCP e AWS",
+              "Tutoriais de Pub/Sub e Kinesis na documentação das clouds"
+            ],
+            "dica": "Comece pelo Terraform; infraestrutura bem declarada evita surpresas ao escalar pipelines.",
+            "projeto": {
+              "nome": "Pipeline de Ingestão Multi‑Cloud",
+              "descricao": "Construa um fluxo que captura eventos simulados, passa por Kafka e entrega simultaneamente em GCP e AWS, com monitoramento de performance.",
+              "entregavel": "Repositório Git com código, scripts Terraform e relatório de métricas"
+            }
+          },
+          {
+            "titulo": "Modelagem Avançada de Machine Learning e MLOps",
+            "semanas": 4,
+            "objetivos": [
+              "Treinar modelos de deep learning em escala",
+              "Implementar pipelines de CI/CD para ML",
+              "Gerenciar experimentos e versionamento de modelos"
+            ],
+            "ferramentas": [
+              "Python",
+              "TensorFlow",
+              "PyTorch",
+              "MLflow",
+              "Kubeflow"
+            ],
+            "porque": "Modelos avançados exigem não só performance, mas também reproducibilidade e deploy automatizado, requisitos críticos para cargos sênior.",
+            "topicos": [
+              "TensorFlow 2.x: eager execution e tf.data pipelines",
+              "PyTorch Lightning: estrutura de treinamento modular",
+              "MLflow Tracking: registro de parâmetros e métricas",
+              "Kubeflow Pipelines: orquestração de etapas de treinamento e validação",
+              "Docker e Kubernetes: containerização e escalabilidade"
+            ],
+            "passos": [
+              "Selecionar um dataset aberto de imagens (ex.: CIFAR‑10)",
+              "Criar pipelines de pré‑processamento com tf.data ou torchdata",
+              "Treinar um modelo CNN usando TensorFlow e registrar experimentos no MLflow",
+              "Containerizar o modelo e criar um pipeline Kubeflow que inclui validação e deploy",
+              "Automatizar o fluxo com GitHub Actions ou GitLab CI"
+            ],
+            "pronto": [
+              "Você treina um modelo CNN com >80% de acurácia e registra o experimento no MLflow",
+              "Você cria um Docker image funcional e o deploya via Kubeflow",
+              "Você tem um pipeline CI/CD que re‑treina o modelo ao atualizar o código"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do TensorFlow",
+              "Guia de MLflow Tracking",
+              "Kubeflow Pipelines tutorial"
+            ],
+            "dica": "Priorize o versionamento de dados e modelos antes de otimizar hiper‑parâmetros; isso demonstra maturidade em MLOps.",
+            "projeto": {
+              "nome": "MLOps End‑to‑End para Classificação de Imagens",
+              "descricao": "Desenvolva, registre e deploye um modelo de classificação de imagens usando TensorFlow, MLflow e Kubeflow.",
+              "entregavel": "Repositório com código, Dockerfile, pipeline Kubeflow e dashboard MLflow"
+            }
+          },
+          {
+            "titulo": "Consultas e Engenharia de Dados avançada com SQL e Data Warehouses",
+            "semanas": 2,
+            "objetivos": [
+              "Otimizar consultas complexas em BigQuery e Redshift",
+              "Modelar esquemas em estrela e snowflake",
+              "Implementar ELT com dbt"
+            ],
+            "ferramentas": [
+              "SQL",
+              "Google BigQuery",
+              "Amazon Redshift",
+              "dbt"
+            ],
+            "porque": "A maioria das vagas sênior requer otimização de consultas e modelagem de data warehouse; dominar isso garante performance e custo controlado.",
+            "topicos": [
+              "BigQuery: particionamento, clustering e custo de consulta",
+              "Redshift: distribuição de tabelas e sort keys",
+              "SQL avançado: CTEs, window functions e query plans",
+              "dbt: modelos, testes e documentação automática",
+              "Data modeling: fatos, dimensões e slowly changing dimensions"
+            ],
+            "passos": [
+              "Carregar um dataset público de transações financeiras em BigQuery e Redshift",
+              "Criar modelos dbt que transformam dados em esquema estrela",
+              "Escrever queries que utilizam CTEs e window functions para KPIs críticos",
+              "Analisar planos de execução e aplicar otimizações de particionamento/clustering",
+              "Documentar o modelo dbt e gerar documentação automática"
+            ],
+            "pronto": [
+              "Você gera um modelo dbt com testes que passam 100%",
+              "Você reduz o custo de consulta em >30% usando particionamento/clustering",
+              "Você explica o plano de execução de uma query complexa"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do BigQuery",
+              "Guia de dbt Core"
+            ],
+            "dica": "Sempre valide o custo da query antes de rodar em produção; isso demonstra consciência de escala ao entrevistador.",
+            "projeto": {
+              "nome": "Data Warehouse Otimizado para Análise Financeira",
+              "descricao": "Construa um DW em BigQuery e Redshift usando dbt, otimize consultas e entregue dashboards de KPIs.",
+              "entregavel": "Repositório dbt, scripts de carga e relatório de otimizações"
+            }
+          },
+          {
+            "titulo": "Serviços de IA na Cloud (GCP, AWS, Azure)",
+            "semanas": 3,
+            "objetivos": [
+              "Deployar modelos em Vertex AI, SageMaker e Azure ML",
+              "Configurar endpoints seguros com IAM",
+              "Monitorar inferência e custos"
+            ],
+            "ferramentas": [
+              "Python",
+              "Vertex AI",
+              "Amazon SageMaker",
+              "Azure Machine Learning",
+              "Docker"
+            ],
+            "porque": "Vagas sênior pedem experiência prática em múltiplas clouds; saber escolher e operar o serviço certo é diferencial competitivo.",
+            "topicos": [
+              "Vertex AI: training jobs, model registry e endpoint deployment",
+              "SageMaker: Estimator, Model Monitor e Auto‑Scaling",
+              "Azure ML: pipelines, compute clusters e inferência em AKS",
+              "IAM e políticas de acesso cruzado entre clouds",
+              "Observabilidade: logs, métricas e alertas de inferência"
+            ],
+            "passos": [
+              "Treinar um modelo simples de regressão com scikit‑learn",
+              "Empacotar o modelo em Docker e subir para Container Registry de cada cloud",
+              "Criar endpoints de inferência em Vertex AI, SageMaker e Azure ML",
+              "Configurar políticas IAM que restrinjam acesso ao endpoint",
+              "Coletar métricas de latência e custo e comparar entre clouds"
+            ],
+            "pronto": [
+              "Você tem três endpoints funcionais, um em cada cloud",
+              "Você demonstra controle de acesso via IAM e logs de auditoria",
+              "Você apresenta um comparativo de custos e latência"
+            ],
+            "ondeEstudar": [
+              "Documentação oficial do Vertex AI",
+              "Guia de SageMaker Studio"
+            ],
+            "dica": "Escolha a cloud que oferece o melhor custo‑benefício para o workload; mostre essa análise em entrevistas técnicas.",
+            "projeto": {
+              "nome": "Deploy Multi‑Cloud de Modelo de Previsão",
+              "descricao": "Treine, containerize e publique o mesmo modelo em Vertex AI, SageMaker e Azure ML, com monitoramento integrado.",
+              "entregavel": "Repositório com Dockerfile, scripts de deploy e relatório comparativo"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "projetos": {
+    "engenharia_de_dados": {
+      "nome": "Pipeline de Dados para Análise de Desempenho de Transporte Público Urbano",
+      "problema": "As prefeituras precisam monitorar em tempo real a eficiência e a pontualidade dos ônibus urbanos; a falta de um pipeline automatizado impede decisões rápidas e impressiona recrutadores por demonstrar habilidades de ingestão, orquestração e visualização de dados em escala.",
+      "dados": "Portal de Dados Abertos da Secretaria de Mobilidade (dados de GPS e itinerários de ônibus)",
+      "ferramentas": [
+        "Python",
+        "SQL",
+        "Apache Airflow",
+        "AWS S3",
+        "AWS Redshift",
+        "Power BI"
+      ],
+      "passos": [
+        "Extrair os arquivos CSV/JSON de GPS e itinerários via API pública e armazenar no S3",
+        "Criar tabelas dimensionais e factuais no Redshift usando scripts SQL e Python para limpeza e normalização",
+        "Orquestrar as tarefas de ingestão, transformação e carga com DAGs no Airflow",
+        "Construir métricas de pontualidade, ocupação e tempo de viagem usando consultas SQL avançadas",
+        "Desenvolver dashboards interativos no Power BI conectados ao Redshift para gestores",
+        "Documentar o pipeline, incluir testes unitários e monitoramento de falhas"
+      ],
+      "entregaveis": [
+        "Repositório Git com código Python, SQL e DAGs do Airflow",
+        "Arquitetura de dados diagramada (ER e fluxo)",
+        "Dataset processado no Redshift (esquema pronto)",
+        "Dashboard Power BI publicado (arquivo .pbix)",
+        "Relatório técnico com descrição do pipeline, métricas e lições aprendidas"
+      ]
+    },
+    "analise_de_dados": {
+      "nome": "Dashboard de Desempenho de Saúde Municipal",
+      "problema": "Identificar disparidades e tendências de indicadores de saúde (mortalidade infantil, vacinação, internações) entre municípios brasileiros, permitindo que gestores priorizem intervenções e impressionem recrutadores ao demonstrar capacidade de análise de dados públicos de saúde e visualização estratégica",
+      "dados": "DATASUS - Sistema de Informações de Mortalidade (SIM) e Sistema de Informações de Nascidos Vivos (SINASC)",
+      "ferramentas": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Jupyter Notebook"
+      ],
+      "passos": [
+        "Obter e integrar os conjuntos de dados do DATASUS via download ou API",
+        "Limpar, tratar e normalizar as variáveis (tratamento de valores ausentes, padronização de códigos de municípios)",
+        "Construir um data warehouse em PostgreSQL para consultas analíticas",
+        "Desenvolver análises exploratórias e modelos de tendência em Python (pandas, matplotlib, seaborn)",
+        "Criar dashboards interativos no Power BI com filtros por estado, período e indicador",
+        "Documentar o fluxo ETL, insights e recomendações em um relatório executivo"
+      ],
+      "entregaveis": [
+        "Script ETL completo (SQL + Python)",
+        "Data warehouse PostgreSQL com tabelas consolidadas",
+        "Dashboard Power BI publicado (arquivo .pbix)",
+        "Relatório de insights e recomendações (PDF)",
+        "Notebook Jupyter com análise exploratória e visualizações"
+      ]
+    },
+    "ciencia_de_dados": {
+      "nome": "Previsão de Demanda de Transporte Público em Grandes Cidades",
+      "problema": "Estimular a eficiência operacional das empresas de transporte coletivo ao prever a demanda diária por linhas e horários, reduzindo superlotação e custos operacionais; demonstra habilidade em modelagem preditiva, integração de dados geográficos e visualização executiva, o que impressiona recrutadores que buscam impacto real e domínio de ferramentas requisitadas.",
+      "dados": "Portal de Dados Abertos da Secretaria de Mobilidade Urbana (dados de embarque e itinerários de ônibus)",
+      "ferramentas": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "scikit‑learn",
+        "geopandas"
+      ],
+      "passos": [
+        "Extrair e consolidar os dados de embarque, itinerários e calendário a partir do portal de dados abertos usando consultas SQL;",
+        "Realizar tratamento de dados (limpeza, tratamento de valores ausentes, criação de variáveis temporais e geográficas) com pandas e geopandas;",
+        "Construir modelos de séries temporais (ARIMA, Prophet) e de aprendizado de máquina (RandomForest, XGBoost) para prever a demanda por linha e horário;",
+        "Avaliar os modelos com métricas de erro (MAE, RMSE) e selecionar o melhor;",
+        "Desenvolver dashboards interativos no Power BI que mostrem a demanda prevista, comparações históricas e recomendações de alocação de veículos;",
+        "Documentar todo o fluxo em notebooks Jupyter e preparar um repositório Git com código, dados de exemplo e instruções de execução."
+      ],
+      "entregaveis": [
+        "Dataset limpo e enriquecido em formato parquet/csv",
+        "Notebook Jupyter com ETL, análise exploratória e modelagem",
+        "Modelo treinado serializado (pickle ou joblib)",
+        "Dashboard Power BI publicado (arquivo .pbix)",
+        "Readme detalhado com descrição do problema, metodologia e instruções de reprodução"
+      ]
+    },
+    "ia": {
+      "nome": "Detecção de Fraudes em Transações de Cartões de Crédito",
+      "problema": "Identificar transações fraudulentas em tempo real para reduzir perdas financeiras e melhorar a confiança dos consumidores; um modelo robusto de IA impressiona recrutadores por combinar engenharia de dados, modelagem preditiva e implantação escalável",
+      "dados": "Base de Dados de Transações de Cartões de Crédito – Dados Abertos da Receita Federal",
+      "ferramentas": [
+        "Python",
+        "SQL",
+        "Apache Spark",
+        "scikit-learn",
+        "Docker",
+        "Kubernetes"
+      ],
+      "passos": [
+        "Extrair e limpar os dados usando Spark SQL",
+        "Explorar e engineerar features relevantes (valor, horário, localização, histórico do cliente)",
+        "Treinar e validar modelos de classificação (Random Forest, XGBoost, LightGBM)",
+        "Selecionar o melhor modelo e otimizar hiperparâmetros com Optuna",
+        "Containerizar o modelo com Docker e orquestrar a API de predição no Kubernetes",
+        "Criar um dashboard interativo para monitoramento de alertas e métricas de performance"
+      ],
+      "entregaveis": [
+        "Notebook com EDA e pipeline de pré‑processamento",
+        "Código-fonte do modelo e script de treinamento em repositório Git",
+        "Imagem Docker e manifesto Helm para implantação",
+        "API REST para scoring de novas transações",
+        "Dashboard PowerBI/Streamlit com visualização de resultados"
+      ]
+    }
+  }
+}

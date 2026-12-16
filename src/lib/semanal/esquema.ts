@@ -18,18 +18,29 @@ const vaga = z.object({
 });
 
 /**
- * O que a rotina semanal produz e o site lê: as vagas da Gupy já validadas, as ferramentas mais pedidas
- * por área e uma trilha de estudo (gerada por IA) por área, igual para todas as pessoas.
+ * A rotina semanal produz dois arquivos:
+ * - vagas (publicadas automaticamente): as vagas da Gupy já validadas, as ferramentas mais pedidas e em quantas
+ *   vagas cada uma aparece;
+ * - roadmaps (só entram depois de revisados pela equipe): as trilhas por área e nível e as ideias de projeto.
  */
-export const esquemaSemanal = z.object({
+export const esquemaDeVagasDaSemana = z.object({
   geradoEm: z.string().nullable(),
   fonte: z.string(),
   vagas: z.array(vaga),
   demanda: z.partialRecord(z.enum(areas), z.partialRecord(z.enum(niveis), z.array(z.string()))),
+  contagem: z.record(z.string(), z.number().int().nonnegative()),
+});
+
+export const esquemaDeRoadmaps = z.object({
+  geradoEm: z.string().nullable(),
   trilhas: z.partialRecord(z.enum(areas), z.partialRecord(z.enum(niveis), esquemaDeTrilha)),
   projetos: z.partialRecord(z.enum(areas), esquemaDeProjeto),
 });
 
-export type Semanal = z.output<typeof esquemaSemanal>;
+export type VagasDaSemana = z.output<typeof esquemaDeVagasDaSemana>;
+export type Roadmaps = z.output<typeof esquemaDeRoadmaps>;
+/** O que o site lê: as vagas da semana e os roadmaps publicados. */
+export type Semanal = VagasDaSemana & Pick<Roadmaps, "trilhas" | "projetos">;
 
-export const SEMANAL_VAZIO: Semanal = { geradoEm: null, fonte: "Portal Gupy", vagas: [], demanda: {}, trilhas: {}, projetos: {} };
+export const VAGAS_VAZIAS: VagasDaSemana = { geradoEm: null, fonte: "Portal Gupy", vagas: [], demanda: {}, contagem: {} };
+export const ROADMAPS_VAZIOS: Roadmaps = { geradoEm: null, trilhas: {}, projetos: {} };

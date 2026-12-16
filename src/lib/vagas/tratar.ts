@@ -91,9 +91,30 @@ export const STACKS_CONHECIDAS = FERRAMENTAS.map(([nome]) => nome);
 
 /** Até 4 ferramentas conhecidas citadas no título ou na descrição, na ordem de FERRAMENTAS. */
 export function stackDaVaga(texto: string) {
-  return FERRAMENTAS.filter(([, regra]) => regra.test(texto))
-    .map(([nome]) => nome)
-    .slice(0, 4);
+  return ferramentasNoTexto(texto).slice(0, 4);
+}
+
+/** Todas as ferramentas conhecidas citadas no texto (usada para contar em quantas vagas cada uma aparece). */
+export function ferramentasNoTexto(texto: string) {
+  return FERRAMENTAS.filter(([, regra]) => regra.test(texto)).map(([nome]) => nome);
+}
+
+/** Bibliotecas e bancos que os roadmaps citam e que contam como uma das ferramentas que as vagas pedem. */
+const APELIDOS: [string, RegExp][] = [
+  ["SQL", /postgres|mysql|sqlite|mariadb|duckdb|sql server/i],
+  ["Python", /pandas|numpy|pyarrow|scikit|polars|jupyter/i],
+  ["Machine Learning", /scikit|tensorflow|pytorch|xgboost|lightgbm/i],
+  ["MLOps", /mlflow|bentoml|kubeflow/i],
+];
+
+/** Traduz nomes soltos (ex.: "PostgreSQL", "pandas") para as ferramentas conhecidas (SQL, Python). */
+export function ferramentasConhecidas(nomes: string[]) {
+  const achadas = new Set<string>();
+  for (const nome of nomes) {
+    for (const f of ferramentasNoTexto(nome)) achadas.add(f);
+    for (const [f, regra] of APELIDOS) if (regra.test(nome)) achadas.add(f);
+  }
+  return STACKS_CONHECIDAS.filter((s) => achadas.has(s));
 }
 
 function localDaVaga(tipo: string, cidade: string, estado: string) {

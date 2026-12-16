@@ -8,17 +8,22 @@ o site nunca consulta a Gupy nem a IA durante a visita de uma pessoa.
 ```
 segunda, 08h (Recife) ─ .github/workflows/atualizar-semanal.yml
    └─ scripts/atualizar-semanal.mts
-        1. busca vagas na Gupy (7 buscas, com pausa entre elas)
-        2. valida (src/lib/vagas/tratar.ts) e calcula as ferramentas mais pedidas por área
-        3. gera com IA (Groq) um roadmap por área e nível (júnior, pleno, sênior) e uma ideia de projeto por área
-        4. grava src/data/semanal.json
-   └─ commit na main ("Atualização semanal...") e disparo do deploy
+        1. busca vagas na Gupy (7 buscas, com pausa entre elas) e valida
+        2. calcula as ferramentas mais pedidas por área e nível e em quantas vagas cada uma aparece
+        3. gera com IA (Groq) um roadmap por área e nível e uma ideia de projeto por área
+   ├─ src/data/semanal.json  (vagas)    → commit direto na main e deploy
+   └─ src/data/roadmaps.json (roadmaps) → PR "Revisar os roadmaps da semana", que só publica quando a equipe mescla
 ```
 
-O site lê `src/data/semanal.json` (`src/lib/semanal/ler.ts`) e mostra as vagas (com filtro por nível), os
-roadmaps (por área e nível, com conselho de mentor em cada etapa) e a ideia de projeto da área. Iguais para
-todas as pessoas; não há banco nem chamada externa nas visitas. São 16 chamadas à IA por semana, com pausa
-entre elas por causa do limite por minuto (a rotina leva alguns minutos).
+O site lê os dois arquivos (`src/lib/semanal/ler.ts`); não há chamada à Gupy nem à IA durante as visitas. A
+rotina leva uns 20 minutos, por causa do limite por minuto da IA.
+
+### Revisar os roadmaps
+Abra o PR **Revisar os roadmaps da semana**, leia (ou edite) `src/data/roadmaps.json` e mescle. Sem mesclar, o
+site continua com a versão atual. Para o Actions conseguir abrir o PR sozinho, habilite em *Settings > Actions >
+General* a opção **Allow GitHub Actions to create and approve pull requests**; sem ela, a rotina envia a branch
+`revisao/roadmaps` e mostra o link para abrir o PR à mão. Um PR aberto pelo próprio Actions não dispara a CI: o
+formato dos arquivos é conferido na própria rotina, antes de enviar.
 
 ### Proteções
 - **Vagas:** só entram vagas com o formato esperado, da área de dados (fora proteção de dados, digitação, data
@@ -66,9 +71,11 @@ Google. O login só pede nome e e-mail (escopos `openid email profile`), nunca a
   resumo (SHA-256) do token.
 - **Match** (`src/lib/conta/match.ts`): 70% pelas ferramentas da vaga que a pessoa tem e 30% pelo nível (sobrar nível
   pesa menos do que faltar). Mostra o que a pessoa tem e o que falta aprender.
-- **Seguir um roadmap:** a pessoa segue um dos roadmaps gerais da semana (cópia guardada em `trilha_salva`, então
-  não muda quando a semana vira) e marca as etapas concluídas. A vaga salva indica o roadmap mais próximo. O match do
-  roadmap compara as ferramentas que as vagas do nível pedem com as do perfil. Máximo de 20 trilhas e 50 vagas.
+- **Seguir um roadmap:** a pessoa segue um dos roadmaps da semana (cópia guardada em `trilha_salva`), marca
+  **tópicos** e **etapas**, registra o **link do repositório** de cada projeto (só GitHub e GitLab; aparecem em "Meu
+  portfólio", visível só para ela) e, ao concluir uma etapa, pode **acrescentar as ferramentas ao perfil**. Quando
+  há versão nova, **Atualizar minha trilha** leva o progresso para as etapas equivalentes
+  (`src/lib/conta/progresso.ts`). Cada ferramenta mostra quantas vagas abertas a pedem. Máximo de 20 trilhas e 50 vagas.
 - **Custo de IA:** nenhuma visita ou ação de usuário chama a IA; só a rotina semanal (16 chamadas).
 - **Exclusão:** "Excluir meu perfil e meus dados" apaga perfil, sessões, vagas e trilhas; o registro do aceite
   permanece, marcado como revogado.

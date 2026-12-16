@@ -16,6 +16,7 @@ concurrency:
 permissions:
   contents: write # grava o arquivo de dados na main
   actions: write # dispara o deploy (um push feito com o token do Actions não dispara outros workflows)
+  pull-requests: write # abre o PR dos roadmaps para a equipe revisar
 
 jobs:
   atualizar:
@@ -34,18 +35,42 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: npx tsx scripts/atualizar-semanal.mts
-      - name: Publicar na main e disparar o deploy
+      - name: Conferir o formato dos dados gerados
+        run: npx vitest run src/lib/semanal
+      - name: Publicar as vagas na main e disparar o deploy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- src/data/semanal.json; then
-            echo "Nada mudou."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Os roadmaps não vão direto para a main: guarda para o passo de revisão
+          cp src/data/roadmaps.json "$RUNNER_TEMP/roadmaps.json"
+          git checkout -- src/data/roadmaps.json
+          if git diff --quiet -- src/data/semanal.json; then
+            echo "Vagas sem mudança."
+            exit 0
+          fi
           git add src/data/semanal.json
-          git commit -m "Atualização semanal: vagas da Gupy e trilhas de estudo"
+          git commit -m "Atualização semanal: vagas da Gupy"
           git pull --rebase origin main
           git push origin HEAD:main
           gh workflow run deploy.yml --ref main
+      - name: Abrir o PR dos roadmaps para revisão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "$RUNNER_TEMP/roadmaps.json" src/data/roadmaps.json
+          if git diff --quiet -- src/data/roadmaps.json; then
+            echo "Roadmaps sem mudança."
+            exit 0
+          fi
+          git switch -C revisao/roadmaps
+          git add src/data/roadmaps.json
+          git commit -m "Roadmaps da semana (para revisão)"
+          git push --force origin revisao/roadmaps
+          if [ -n "$(gh pr list --head revisao/roadmaps --state open --json number --jq '.[0].number')" ]; then
+            echo "O PR de revisão já existe e foi atualizado."
+          elif ! gh pr create --base main --head revisao/roadmaps --title "Revisar os roadmaps da semana" \
+              --body "Roadmaps e ideias de projeto gerados por IA. Revise o arquivo src/data/roadmaps.json (dá para editar o texto neste PR) e mescle para publicar. Sem mesclar, o site continua com a versão atual."; then
+            echo "::warning::Não foi possível abrir o PR automaticamente. Abra em: https://github.com/${GITHUB_REPOSITORY}/compare/main...revisao/roadmaps (ou habilite Settings > Actions > General > Allow GitHub Actions to create and approve pull requests)."
+          fi
