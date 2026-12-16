@@ -1,9 +1,20 @@
 "use client";
 
-import { startTransition, useActionState, useTransition } from "react";
-import { criarTrilhaDaVaga, removerVaga, type EstadoDaTrilha } from "@/app/(site)/conta/acoes";
+import Link from "next/link";
+import { useState, useTransition } from "react";
+import { removerVaga, salvarRoadmap } from "@/app/(site)/conta/acoes";
 import { calcularMatch, classeDoMatch, type PerfilProfissional } from "@/lib/conta/match";
-import { HORAS } from "@/lib/trilhas/opcoes";
+import { AREAS, NIVEIS_DE_TRILHA } from "@/lib/trilhas/opcoes";
+import { areaDaVaga } from "@/lib/trilhas/vaga";
+
+/** O roadmap geral mais próximo da vaga: área pelo título e nível pela vaga (ou pelo perfil). */
+function roadmapDaVaga(titulo: string, nivelDaVaga: string, nivelDaPessoa: string | null) {
+  const nivel = nivelDaVaga === "Não informado" ? nivelDaPessoa : nivelDaVaga;
+  return {
+    area: areaDaVaga(titulo),
+    nivel: (nivel === "Sênior" ? "senior" : nivel === "Pleno" ? "pleno" : "junior") as keyof typeof NIVEIS_DE_TRILHA,
+  };
+}
 
 export type VagaSalvaVisao = {
   vagaId: number;
@@ -25,10 +36,12 @@ export function EtiquetaDeMatch({ percentual }: { percentual: number | null }) {
   );
 }
 
-/** Vaga salva com o match, o que falta aprender e a criação de uma trilha para ela. */
+/** Vaga salva com o match, o que falta aprender e o roadmap geral indicado para ela. */
 export function VagaSalva({ vaga, perfil }: { vaga: VagaSalvaVisao; perfil: PerfilProfissional }) {
   const match = calcularMatch(perfil, vaga);
-  const [estado, acao, criando] = useActionState<EstadoDaTrilha, FormData>(criarTrilhaDaVaga, { situacao: "inicial" });
+  const roadmap = roadmapDaVaga(vaga.titulo, vaga.nivel, perfil.nivel);
+  const [aviso, setAviso] = useState("");
+  const [seguindo, iniciarSeguir] = useTransition();
   const [removendo, iniciarRemocao] = useTransition();
 
   return (
@@ -61,44 +74,27 @@ export function VagaSalva({ vaga, perfil }: { vaga: VagaSalvaVisao; perfil: Perf
         <p className="text-sm text-texto-secundario">Preencha o seu nível e as suas ferramentas para ver o match.</p>
       )}
 
-      <form
-      // Sem o atributo `action`, o React não limpa os campos depois de enviar
-      onSubmit={(e) => {
-        e.preventDefault();
-        const dados = new FormData(e.currentTarget);
-        startTransition(() => acao(dados));
-      }}
-      className="flex flex-wrap items-end gap-3">
-        <input type="hidden" name="vagaId" value={vaga.vagaId} />
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-semibold" htmlFor={`horas-${vaga.vagaId}`}>
-            Tempo por semana
-          </label>
-          <select
-            id={`horas-${vaga.vagaId}`}
-            name="horas"
-            defaultValue="6"
-            className="rounded-lg border border-azul-claro bg-white px-3 py-2"
-          >
-            {Object.entries(HORAS).map(([v, r]) => (
-              <option key={v} value={v}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-azul-suave p-4">
+        <p className="text-sm">
+          <strong>Roadmap indicado:</strong> {AREAS[roadmap.area]} · {NIVEIS_DE_TRILHA[roadmap.nivel].rotulo}
+        </p>
         <button
-          type="submit"
-          disabled={criando}
-          className="cursor-pointer rounded-full bg-azul px-5 py-2.5 font-semibold text-white disabled:cursor-wait disabled:opacity-60"
+          type="button"
+          disabled={seguindo}
+          className="cursor-pointer rounded-full bg-azul px-5 py-2.5 font-semibold text-white disabled:opacity-60"
+          onClick={() =>
+            iniciarSeguir(async () => {
+              const r = await salvarRoadmap(roadmap.area, roadmap.nivel);
+              setAviso("erro" in r ? r.erro : "Você está seguindo esta trilha.");
+            })
+          }
         >
-          {criando ? "Montando a trilha..." : "Criar trilha para esta vaga"}
+          Seguir esta trilha
         </button>
-      </form>
-      <p className="text-sm" role="status">
-        {estado.situacao === "pronta" && <span className="text-emerald-800">Trilha criada! Veja em &quot;Minhas trilhas&quot;, logo abaixo.</span>}
-        {estado.situacao === "erro" && <span className="text-red-700">{estado.mensagem}</span>}
-      </p>
+        <p role="status" className="text-sm">
+          {aviso} {aviso === "Você está seguindo esta trilha." && <Link href="/conta#trilhas">Ver abaixo</Link>}
+        </p>
+      </div>
 
       <div className="flex flex-wrap items-center gap-5">
         <a className="rounded-full border border-azul px-5 py-2.5 font-semibold no-underline" href={vaga.url} target="_blank" rel="noopener noreferrer">

@@ -26,7 +26,6 @@ async function Perfil() {
   const ordenadas = [...vagas].sort(
     (a, b) => (calcularMatch(perfil, b).percentual ?? -1) - (calcularMatch(perfil, a).percentual ?? -1),
   );
-  const tituloDaVaga = Object.fromEntries(vagas.map((v) => [v.vagaId, v.titulo]));
 
   return (
     <>
@@ -41,11 +40,11 @@ async function Perfil() {
             Na <a href="/academy#vagas">lista de vagas</a>, clique em <strong>Salvar</strong> nas que interessam.
           </li>
           <li>
-            Volte aqui: cada vaga salva mostra o <strong>match</strong> e o que falta aprender, e você pode criar uma
-            trilha para ela.
+            Volte aqui: cada vaga salva mostra o <strong>match</strong>, o que falta aprender e o roadmap indicado.
           </li>
           <li>
-            Nos <a href="/academy#trilhas">roadmaps</a>, use <strong>Salvar este roadmap</strong> para guardar aqui.
+            Clique em <strong>Seguir esta trilha</strong> (aqui ou nos <a href="/academy#trilhas">roadmaps</a>) e vá
+            marcando as etapas que concluir.
           </li>
         </ol>
         <FormularioDePerfil nivel={pessoa.nivel} stacks={pessoa.stacks} />
@@ -71,9 +70,9 @@ async function Perfil() {
 
       <section className="flex flex-col gap-4" aria-labelledby="trilhas">
         <h2 id="trilhas" className="text-[1.75rem] font-bold">
-          Minhas trilhas
+          Trilhas que estou seguindo
         </h2>
-        <TrilhasSalvas trilhas={trilhas} tituloDaVaga={tituloDaVaga} />
+        <TrilhasSalvas trilhas={trilhas} />
       </section>
 
       <section className="flex flex-col gap-3 rounded-3xl bg-azul-suave p-6" aria-labelledby="dados">
@@ -81,8 +80,8 @@ async function Perfil() {
           Seus dados
         </h2>
         <p className="text-sm text-texto-secundario">
-          Guardamos o seu nome e e-mail do Google, o seu nível e ferramentas, as vagas que você salvou e as trilhas que
-          criou. Você pode excluir tudo a qualquer momento.
+          Guardamos o seu nome e e-mail do Google, o seu nível e ferramentas, as vagas que você salvou e o seu
+          progresso nas trilhas. Você pode excluir tudo a qualquer momento.
         </p>
         <div className="flex flex-wrap gap-4">
           <form action={sair}>
@@ -108,7 +107,7 @@ export default function Conta() {
       <Topo>
         <h1 className="text-[clamp(2rem,5vw,3rem)] font-bold leading-[1.1]">Meu perfil</h1>
         <p className="max-w-165 text-lg text-azul-gelo">
-          Suas vagas salvas, o match com o seu perfil e as suas trilhas de estudo.
+          Suas vagas salvas, o match com o seu perfil e o seu progresso nas trilhas.
         </p>
       </Topo>
       <main className="mx-auto flex max-w-200 flex-col gap-10 px-4 pt-4 pb-16 sm:px-6">

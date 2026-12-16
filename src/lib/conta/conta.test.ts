@@ -6,7 +6,7 @@ import { criarBancoDeTeste } from "../../test/banco";
 import type { Trilha } from "../trilhas/trilha";
 import type { Vaga } from "../vagas/tratar";
 import { abrirSessao, encerrarSessao, resumoDoToken, usuarioDaSessao } from "./sessao";
-import { alternarVagaSalva, excluirTrilha, idsDasVagasSalvas, listarTrilhas, listarVagasSalvas, MAXIMO_DE_TRILHAS, MAXIMO_DE_VAGAS, removerVagaSalva, salvarTrilha } from "./salvos";
+import { alternarVagaSalva, excluirTrilha, etapasConcluidas, idsDasVagasSalvas, listarTrilhas, marcarEtapa, listarVagasSalvas, MAXIMO_DE_TRILHAS, MAXIMO_DE_VAGAS, removerVagaSalva, salvarTrilha } from "./salvos";
 import { AVISO_DO_PERFIL, entrarComGoogle, excluirPerfil } from "./usuarios";
 
 let db: NodePgDatabase<typeof schema>;
@@ -160,5 +160,46 @@ describe("perfil profissional", () => {
     await salvarPerfilProfissional(db, r.usuarioId, { nivel: "Pleno", stacks: ["SQL", "Python"] });
     const token = await abrirSessao(db, r.usuarioId);
     expect(await usuarioDaSessao(db, token)).toMatchObject({ nivel: "Pleno", stacks: ["SQL", "Python"] });
+  });
+});
+
+describe("progresso na trilha", () => {
+  async function seguindo(sub = "g-1", email = "maria@exemplo.com") {
+    const r = await entrarComGoogle(db, { sub, email, nome: "N" }, true);
+    if (!r.ok) throw new Error("falhou");
+    const salva = await salvarTrilha(db, r.usuarioId, { vagaId: null, area: "ia", trilha });
+    if (!("id" in salva)) throw new Error("falhou");
+    return { pessoa: r.usuarioId, id: salva.id };
+  }
+
+  it("marca e desmarca etapas, sem repetir", async () => {
+    const { pessoa, id } = await seguindo();
+    expect(await marcarEtapa(db, pessoa, id, 2, true)).toEqual([2]);
+    expect(await marcarEtapa(db, pessoa, id, 0, true)).toEqual([0, 2]);
+    expect(await marcarEtapa(db, pessoa, id, 0, true)).toEqual([0, 2]);
+    expect(await marcarEtapa(db, pessoa, id, 2, false)).toEqual([0]);
+    const [linha] = await listarTrilhas(db, pessoa);
+    expect(etapasConcluidas(linha.conteudo)).toEqual([0]);
+    expect((linha.conteudo as Trilha).etapas).toHaveLength(3);
+  });
+
+  it("marcações ao mesmo tempo não se apagam", async () => {
+    const { pessoa, id } = await seguindo();
+    await Promise.all([0, 1, 2].map((i) => marcarEtapa(db, pessoa, id, i, true)));
+    const [linha] = await listarTrilhas(db, pessoa);
+    expect(etapasConcluidas(linha.conteudo)).toEqual([0, 1, 2]);
+  });
+
+  it("recusa etapa que não existe e trilha de outra pessoa", async () => {
+    const a = await seguindo("g-1", "a@exemplo.com");
+    const b = await seguindo("g-2", "b@exemplo.com");
+    expect(await marcarEtapa(db, a.pessoa, a.id, 3, true)).toBeNull();
+    expect(await marcarEtapa(db, a.pessoa, a.id, -1, true)).toBeNull();
+    expect(await marcarEtapa(db, b.pessoa, a.id, 0, true)).toBeNull();
+  });
+
+  it("ignora índices inválidos guardados", () => {
+    expect(etapasConcluidas({ etapas: [1, 2], concluidas: [1, 9, -1, "0", 1] })).toEqual([1]);
+    expect(etapasConcluidas(null)).toEqual([]);
   });
 });

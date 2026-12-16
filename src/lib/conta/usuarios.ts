@@ -9,9 +9,9 @@ const { usuario, consentimento } = schema;
 
 /** Texto provisório, aguardando revisão jurídica. A versão fica gravada junto com o aceite. */
 export const AVISO_DO_PERFIL = {
-  versao: "perfil-academy-rascunho-1",
+  versao: "perfil-academy-rascunho-2",
   texto:
-    "Autorizo a DSE a armazenar o meu nome e o meu e-mail da conta Google, as vagas que eu salvar e as trilhas que eu criar, para manter o meu perfil na Academy. Posso excluir o perfil a qualquer momento.",
+    "Autorizo a DSE a armazenar o meu nome e o meu e-mail da conta Google, as vagas que eu salvar e o meu progresso nas trilhas, para manter o meu perfil na Academy. Posso excluir o perfil a qualquer momento.",
 } as const;
 
 export type ResultadoDeEntrada =

@@ -5,6 +5,8 @@ import { useState, useTransition } from "react";
 import { salvarRoadmap } from "@/app/(site)/conta/acoes";
 import { IdeiaDoProjeto } from "@/components/academy/ideia-de-projeto";
 import { Roadmap } from "@/components/academy/roadmap";
+import { EtiquetaDeMatch } from "@/components/conta/vaga-salva";
+import { calcularMatch, type PerfilProfissional } from "@/lib/conta/match";
 import type { Semanal } from "@/lib/semanal/esquema";
 import { AREAS, NIVEIS_DE_TRILHA } from "@/lib/trilhas/opcoes";
 
@@ -19,11 +21,18 @@ export function TrilhasDaSemana({
   trilhas,
   demanda,
   projetos,
-  logado = false,
-}: Pick<Semanal, "trilhas" | "demanda" | "projetos"> & { logado?: boolean }) {
+  perfil,
+}: Pick<Semanal, "trilhas" | "demanda" | "projetos"> & {
+  /** Perfil de quem entrou; ausente para quem não entrou. */
+  perfil?: PerfilProfissional;
+}) {
+  const logado = perfil !== undefined;
   const areas = (Object.keys(AREAS) as Area[]).filter((a) => trilhas[a] || projetos[a]);
   const [area, setArea] = useState<Area | undefined>(areas[0]);
-  const [nivel, setNivel] = useState<Nivel>("junior");
+  // Começa no nível do perfil, se houver
+  const [nivel, setNivel] = useState<Nivel>(
+    perfil?.nivel === "Sênior" ? "senior" : perfil?.nivel === "Pleno" ? "pleno" : "junior",
+  );
   // Resposta do "Salvar" por área e nível
   const [avisos, setAvisos] = useState<Record<string, string>>({});
   const [salvando, iniciar] = useTransition();
@@ -35,6 +44,11 @@ export function TrilhasDaSemana({
   const trilha = nivelVisivel ? trilhas[area]?.[nivelVisivel] : undefined;
   const ferramentas = (nivelVisivel && demanda[area]?.[nivelVisivel]) || [];
   const projeto = projetos[area];
+  // Match da pessoa com este roadmap: as ferramentas que as vagas do nível pedem contra as do perfil
+  const match =
+    perfil && nivelVisivel && (perfil.nivel || perfil.stacks.length > 0)
+      ? calcularMatch(perfil, { nivel: NIVEIS_DE_TRILHA[nivelVisivel].rotulo, stack: ferramentas })
+      : null;
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -62,6 +76,14 @@ export function TrilhasDaSemana({
               </button>
             ))}
           </div>
+          {match && (
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-azul-suave p-4 text-sm">
+              <span className="font-semibold">Seu match com este roadmap:</span>
+              <EtiquetaDeMatch percentual={match.percentual} />
+              {match.tem.length > 0 && <span>Você tem: {match.tem.join(", ")}.</span>}
+              {match.faltam.length > 0 && <span>Falta aprender: {match.faltam.join(", ")}.</span>}
+            </div>
+          )}
           {ferramentas.length > 0 && (
             <p className="text-sm text-texto-secundario">
               Mais pedidas nas vagas desta semana: <strong>{ferramentas.join(" · ")}</strong>
@@ -77,23 +99,23 @@ export function TrilhasDaSemana({
                   const chave = `${area}/${nivelVisivel}`;
                   iniciar(async () => {
                     const r = await salvarRoadmap(area, nivelVisivel);
-                    setAvisos((a) => ({ ...a, [chave]: "erro" in r ? r.erro : "Salvo no seu perfil." }));
+                    setAvisos((a) => ({ ...a, [chave]: "erro" in r ? r.erro : "Você está seguindo esta trilha." }));
                   });
                 }}
               >
-                Salvar este roadmap no meu perfil
+                Seguir esta trilha
               </button>
             ) : (
               <Link className="rounded-full bg-azul px-6 py-2.5 font-semibold text-white no-underline" href="/conta/entrar?retorno=%2Facademy%23trilhas">
-                Entrar para salvar este roadmap
+                Entrar para seguir esta trilha
               </Link>
             )}
             <p role="status" className="text-sm">
               {avisos[`${area}/${nivelVisivel}`]}
-              {avisos[`${area}/${nivelVisivel}`] === "Salvo no seu perfil." && (
+              {avisos[`${area}/${nivelVisivel}`] === "Você está seguindo esta trilha." && (
                 <>
                   {" "}
-                  <Link href="/conta#trilhas">Ver em Minhas trilhas</Link>
+                  <Link href="/conta#trilhas">Marcar o meu progresso</Link>
                 </>
               )}
             </p>

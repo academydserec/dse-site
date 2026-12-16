@@ -29,7 +29,7 @@ async function Formulario({ params }: { params: Promise<{ erro?: string; retorno
       <h2 className="text-2xl font-bold">Entrar com a sua conta Google</h2>
       <p className="text-texto-secundario">
         O perfil permite salvar as vagas em que você quer se candidatar, informar o seu nível e as suas ferramentas
-        para ver o match com cada vaga e criar trilhas de estudo para elas.
+        para ver o match com cada vaga e seguir trilhas de estudo marcando o seu progresso.
       </p>
       {erro && ERROS[erro] && (
         <p className="rounded-2xl bg-red-50 p-4 text-red-800" role="alert">

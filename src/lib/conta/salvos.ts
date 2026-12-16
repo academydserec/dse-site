@@ -71,6 +71,33 @@ export async function salvarTrilha(
   });
 }
 
+/** Etapas concluídas guardadas com a trilha: só índices válidos, sem repetição e em ordem. */
+export function etapasConcluidas(conteudo: unknown): number[] {
+  const c = conteudo as { concluidas?: unknown; etapas?: unknown } | null;
+  const total = Array.isArray(c?.etapas) ? c.etapas.length : 0;
+  if (!Array.isArray(c?.concluidas)) return [];
+  const validas = c.concluidas.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < total);
+  return [...new Set(validas)].sort((a, b) => a - b);
+}
+
+/** Marca ou desmarca uma etapa de uma trilha da própria pessoa. Devolve null se a trilha ou a etapa não existem. */
+export async function marcarEtapa(db: Banco, usuarioId: string, id: string, indice: number, feita: boolean) {
+  return db.transaction(async (tx) => {
+    const daPessoa = and(eq(trilhaSalva.usuarioId, usuarioId), eq(trilhaSalva.id, id));
+    // Trava a linha: duas marcações ao mesmo tempo não se apagam
+    const [linha] = await tx.select().from(trilhaSalva).where(daPessoa).for("update");
+    const etapas = (linha?.conteudo as { etapas?: unknown } | null)?.etapas;
+    if (!linha || !Array.isArray(etapas) || !Number.isInteger(indice) || indice < 0 || indice >= etapas.length) return null;
+
+    const concluidas = new Set(etapasConcluidas(linha.conteudo));
+    if (feita) concluidas.add(indice);
+    else concluidas.delete(indice);
+    const conteudo = { ...(linha.conteudo as object), concluidas: [...concluidas].sort((a, b) => a - b) };
+    await tx.update(trilhaSalva).set({ conteudo }).where(daPessoa);
+    return conteudo.concluidas;
+  });
+}
+
 export async function excluirTrilha(db: Banco, usuarioId: string, id: string) {
   await db.delete(trilhaSalva).where(and(eq(trilhaSalva.usuarioId, usuarioId), eq(trilhaSalva.id, id)));
 }
