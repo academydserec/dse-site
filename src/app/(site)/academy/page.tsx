@@ -6,7 +6,6 @@ import { TrilhasComConta } from "@/components/academy/trilhas-com-conta";
 import { TrilhasDaSemana } from "@/components/academy/trilhas-da-semana";
 import { LinkDaConta } from "@/components/academy/link-da-conta";
 import { SecaoDeVagas } from "@/components/academy/secao-de-vagas";
-import { SeloNovidades } from "@/components/academy/selo-novidades";
 import { Cartao } from "@/components/cartao";
 import { Topo } from "@/components/topo";
 import { LINKS_DA_COMUNIDADE } from "@/lib/conteudo";
@@ -47,7 +46,6 @@ export default function Academy() {
           {SUBMENU.map((l) => (
             <a key={l.href} className="rounded-full bg-white/10 px-4.5 py-2.5 text-white no-underline" href={l.href}>
               {l.rotulo}
-              {l.href === "#projetos" && <SeloNovidades className="ml-2 align-middle" />}
             </a>
           ))}
           <Suspense
@@ -106,15 +104,13 @@ export default function Academy() {
             id="projetos"
             className="flex scroll-mt-6 flex-col items-start gap-4 rounded-[3.5rem_3.5rem_3.5rem_0.75rem] bg-azul-suave p-6 sm:p-12"
           >
-            <h2 className="flex flex-wrap items-center gap-3 text-[1.875rem] font-bold">
-              Projetos open-source 2027 <SeloNovidades />
-            </h2>
+            <h2 className="text-[1.875rem] font-bold">Projetos open-source 2027</h2>
             <p>
               Um tema por mês com dados públicos brasileiros. Contribua em engenharia, análise, ciência de
               dados ou IA.
             </p>
             <a
-              className="inline-flex items-center gap-2 rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
+              className="inline-flex items-center gap-2 self-center rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
               href={GITHUB}
               target="_blank"
               rel="noopener noreferrer"
