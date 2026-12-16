@@ -43,6 +43,13 @@
       "when": 1797360018073,
       "tag": "0005_sour_impossible_man",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797384021111,
+      "tag": "0006_goofy_naoko",
+      "breakpoints": true
     }
   ]
 }

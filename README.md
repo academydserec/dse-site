@@ -114,6 +114,21 @@ dos parceiros em `public/parceiros/`.
   um roadmap marcando tópicos e etapas, com portfólio de repositórios (`/conta`). Variáveis: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SITE_URL`; sem elas só o
   login fica indisponível. Detalhes e proteções em [docs/academy.md](docs/academy.md).
 
+### Fórum
+
+`/forum` (ligado por `RECURSOS.forum`). Ler é aberto; escrever exige login com Google e o aceite das regras.
+
+- **Categorias e regras:** `src/lib/forum/regras.ts` (textos provisórios, aguardando revisão jurídica). O aceite fica em
+  `consentimento` (finalidade `publicar_no_forum`, com a versão).
+- **Proteções:** texto puro (nada vira HTML nem link), no máximo 3 links por mensagem, limites de 3 tópicos e 20
+  respostas por hora e 10 denúncias por hora, uma denúncia por pessoa e mensagem. **3 pessoas denunciando ocultam** a
+  mensagem até a moderação decidir.
+- **Moderação:** quem estiver em `FORUM_MODERADORES` (e-mails separados por vírgula) oculta e restaura mensagens, tranca
+  tópicos, bloqueia contas e vê a fila em `/forum/moderacao`. Sem a variável, ninguém modera.
+- **Exclusão da conta:** o texto da pessoa é apagado e o autor vira "Usuário removido"; as respostas dos outros ficam.
+  O bloqueio é guardado pelo identificador do Google, para valer se a conta for recriada.
+- **Banco:** `forum_topico`, `forum_resposta`, `forum_denuncia` e `forum_bloqueio`, com RLS (migração 0006).
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`

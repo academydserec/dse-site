@@ -1,11 +1,11 @@
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "../../db/schema";
 import { consentimentoVigente } from "../consentimento";
 import type { Identidade } from "./google";
 
 type Banco = NodePgDatabase<typeof schema>;
-const { usuario, consentimento } = schema;
+const { usuario, consentimento, forumTopico, forumResposta } = schema;
 
 /** Texto provisório, aguardando revisão jurídica. A versão fica gravada junto com o aceite. */
 export const AVISO_DO_PERFIL = {
@@ -76,6 +76,15 @@ export async function excluirPerfil(db: Banco, usuarioId: string) {
   await db.transaction(async (tx) => {
     const [pessoa] = await tx.select({ email: usuario.email }).from(usuario).where(eq(usuario.id, usuarioId));
     if (!pessoa) return;
+    // No fórum, o texto da pessoa é apagado; o tópico fica para não sumir a conversa dos outros
+    await tx
+      .update(forumTopico)
+      .set({ titulo: "[tópico removido]", corpo: "[mensagem removida por quem escreveu]", autorId: null })
+      .where(eq(forumTopico.autorId, usuarioId));
+    await tx
+      .update(forumResposta)
+      .set({ corpo: "[mensagem removida por quem escreveu]", autorId: null })
+      .where(eq(forumResposta.autorId, usuarioId));
     await tx.delete(usuario).where(eq(usuario.id, usuarioId)); // as demais tabelas saem em cascata
     // O registro do aceite fica (prova do que foi autorizado), mas encerrado
     await tx
@@ -84,7 +93,7 @@ export async function excluirPerfil(db: Banco, usuarioId: string) {
       .where(
         and(
           eq(consentimento.email, pessoa.email),
-          eq(consentimento.finalidade, "perfil_academy"),
+          inArray(consentimento.finalidade, ["perfil_academy", "publicar_no_forum"]),
           isNull(consentimento.revogadoEm),
         ),
       );

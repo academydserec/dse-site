@@ -56,6 +56,7 @@ export const finalidadeConsentimento = pgEnum("finalidade_consentimento", [
   "acesso_ao_texto",
   "novidades_por_email",
   "perfil_academy",
+  "publicar_no_forum",
 ]);
 export const origemConsentimento = pgEnum("origem_consentimento", [
   "spotlight",
@@ -64,6 +65,7 @@ export const origemConsentimento = pgEnum("origem_consentimento", [
   "even3",
   "call4papers",
   "academy",
+  "forum",
 ]);
 
 export const parceiro = pgTable("parceiro", {
@@ -312,3 +314,67 @@ export const trilhaSalva = pgTable(
   },
   (t) => [index("trilha_salva_usuario_idx").on(t.usuarioId, t.criadaEm)],
 ).enableRLS();
+
+// Fórum. Ler é aberto; escrever exige login e o aceite das regras. Quando a conta é excluída, o texto da
+// pessoa é apagado e o autor fica vazio, para a conversa dos outros não sumir junto.
+export const forumTopico = pgTable(
+  "forum_topico",
+  {
+    id: id(),
+    categoria: text("categoria").notNull(),
+    titulo: text("titulo").notNull(),
+    corpo: text("corpo").notNull(),
+    autorId: uuid("autor_id").references(() => usuario.id, { onDelete: "set null" }),
+    respostas: integer("respostas").notNull().default(0),
+    oculto: boolean("oculto").notNull().default(false),
+    trancado: boolean("trancado").notNull().default(false),
+    criadoEm: criadoEm(),
+    atividadeEm: instante("atividade_em").notNull().defaultNow(),
+  },
+  (t) => [index("forum_topico_lista_idx").on(t.oculto, t.categoria, t.atividadeEm), index("forum_topico_autor_idx").on(t.autorId)],
+).enableRLS();
+
+export const forumResposta = pgTable(
+  "forum_resposta",
+  {
+    id: id(),
+    topicoId: uuid("topico_id")
+      .notNull()
+      .references(() => forumTopico.id, { onDelete: "cascade" }),
+    autorId: uuid("autor_id").references(() => usuario.id, { onDelete: "set null" }),
+    corpo: text("corpo").notNull(),
+    oculto: boolean("oculto").notNull().default(false),
+    criadoEm: criadoEm(),
+  },
+  (t) => [index("forum_resposta_topico_idx").on(t.topicoId, t.criadoEm), index("forum_resposta_autor_idx").on(t.autorId)],
+).enableRLS();
+
+// Denúncia de um tópico (sem respostaId) ou de uma resposta
+export const forumDenuncia = pgTable(
+  "forum_denuncia",
+  {
+    id: id(),
+    topicoId: uuid("topico_id")
+      .notNull()
+      .references(() => forumTopico.id, { onDelete: "cascade" }),
+    respostaId: uuid("resposta_id").references(() => forumResposta.id, { onDelete: "cascade" }),
+    denuncianteId: uuid("denunciante_id")
+      .notNull()
+      .references(() => usuario.id, { onDelete: "cascade" }),
+    motivo: text("motivo").notNull(),
+    criadoEm: criadoEm(),
+    resolvidaEm: instante("resolvida_em"),
+  },
+  (t) => [
+    // Cada pessoa denuncia cada mensagem uma vez
+    uniqueIndex("forum_denuncia_topico_unica").on(t.denuncianteId, t.topicoId).where(sql`${t.respostaId} is null`),
+    uniqueIndex("forum_denuncia_resposta_unica").on(t.denuncianteId, t.respostaId).where(sql`${t.respostaId} is not null`),
+    index("forum_denuncia_aberta_idx").on(t.resolvidaEm, t.criadoEm),
+  ],
+).enableRLS();
+
+// Quem a moderação impediu de escrever. Pelo identificador do Google, para valer mesmo se a conta for recriada.
+export const forumBloqueio = pgTable("forum_bloqueio", {
+  googleSub: text("google_sub").primaryKey(),
+  criadoEm: criadoEm(),
+}).enableRLS();
