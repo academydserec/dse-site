@@ -13,7 +13,7 @@ describe("src/data/semanal.json", () => {
 });
 
 describe("esquemaSemanal", () => {
-  const base = { geradoEm: null, fonte: "x", vagas: [], demanda: {}, trilhas: {} };
+  const base = { geradoEm: null, fonte: "x", vagas: [], demanda: {}, trilhas: {}, projetos: {} };
   const vaga = { id: 1, titulo: "Analista de Dados", empresa: "E", local: "Remoto", nivel: "Pleno", stack: ["SQL"], url: "https://e.gupy.io/job/1", publicadaEm: null };
 
   it("aceita o vazio e uma vaga válida", () => {
@@ -24,7 +24,8 @@ describe("esquemaSemanal", () => {
   it("recusa vaga com link fora da Gupy ou sem https, e área desconhecida", () => {
     expect(esquemaSemanal.safeParse({ ...base, vagas: [{ ...vaga, url: "https://evil.test/job/1" }] }).success).toBe(false);
     expect(esquemaSemanal.safeParse({ ...base, vagas: [{ ...vaga, url: "http://e.gupy.io/job/1" }] }).success).toBe(false);
-    expect(esquemaSemanal.safeParse({ ...base, demanda: { culinaria: ["x"] } }).success).toBe(false);
+    expect(esquemaSemanal.safeParse({ ...base, demanda: { culinaria: {} } }).success).toBe(false);
+    expect(esquemaSemanal.safeParse({ ...base, trilhas: { ia: { mestre: {} } } }).success).toBe(false);
   });
 });
 

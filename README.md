@@ -102,8 +102,9 @@ dos parceiros em `public/parceiros/`.
 
 ### Academy
 
-- `/academy`: vagas em dados (do Portal Gupy, validadas, com link para a origem) e uma trilha de estudo com
-  projetos open-source por área, gerada por IA (Groq) e igual para todas as pessoas.
+- `/academy`: vagas em dados (do Portal Gupy, validadas, com link para a origem) e um roadmap de estudo por
+  área e nível (júnior, pleno, sênior) e uma ideia de projeto por área, gerados por IA (Groq) e iguais para todas as
+  pessoas.
 - Os dados são atualizados **toda segunda-feira** por uma rotina no GitHub Actions
   (`.github/workflows/atualizar-semanal.yml`), que grava `src/data/semanal.json` e publica. O site não consulta
   a Gupy nem a IA durante as visitas. Detalhes, proteções e como rodar à mão em [docs/academy.md](docs/academy.md).

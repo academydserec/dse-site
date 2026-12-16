@@ -9,6 +9,7 @@ const itens = [
   { href: "/#parceiros", rotulo: "Parceiros" },
   { href: "/academy", rotulo: "Academy" },
   { href: "/spotlight", rotulo: "Spotlight" },
+  { href: "/conta", rotulo: "Meu perfil" },
 ];
 
 const link =

@@ -9,13 +9,13 @@ import { vagaSalva } from "@/db/schema";
 import { usuarioAtual } from "@/lib/conta/atual";
 import { cookieDeSessao, opcoesDoCookie } from "@/lib/conta/cookies";
 import { calcularMatch, lerPerfilProfissional } from "@/lib/conta/match";
-import { alternarVagaSalva, excluirTrilha, removerVagaSalva, salvarTrilha } from "@/lib/conta/salvos";
+import { alternarVagaSalva, excluirTrilha, listarTrilhas, removerVagaSalva, salvarTrilha } from "@/lib/conta/salvos";
 import { encerrarSessao } from "@/lib/conta/sessao";
 import { excluirPerfil, salvarPerfilProfissional } from "@/lib/conta/usuarios";
 import { lerConfigGroq } from "@/lib/env";
 import { permitirAcesso } from "@/lib/limite";
 import { FalhaDaIA, pedirTrilha } from "@/lib/trilhas/groq";
-import { HORAS } from "@/lib/trilhas/opcoes";
+import { AREAS, HORAS, NIVEIS_DE_TRILHA } from "@/lib/trilhas/opcoes";
 import { areaDaVaga } from "@/lib/trilhas/vaga";
 import { lerSemanal } from "@/lib/semanal/ler";
 
@@ -160,5 +160,27 @@ export async function criarTrilhaDaVaga(_anterior: EstadoDaTrilha, dados: FormDa
     }
     console.error("Falha ao criar trilha da vaga:", falha instanceof Error ? falha.name : "desconhecida");
     return { situacao: "erro", mensagem: "Não foi possível montar a trilha agora. Tente novamente em alguns minutos." };
+  }
+}
+
+/** Guarda no perfil o roadmap publicado da área e nível. O conteúdo vem do servidor, não do navegador. */
+export async function salvarRoadmap(area: string, nivel: string): Promise<{ salvo: true } | { erro: string }> {
+  const pessoa = await usuarioAtual();
+  if (!pessoa) return { erro: "Entre na sua conta para salvar o roadmap." };
+  if (!Object.hasOwn(AREAS, area) || !Object.hasOwn(NIVEIS_DE_TRILHA, nivel)) return { erro: "Roadmap inválido." };
+  const trilha = lerSemanal().trilhas[area as keyof typeof AREAS]?.[nivel as keyof typeof NIVEIS_DE_TRILHA];
+  if (!trilha) return { erro: "Esse roadmap não está mais disponível." };
+
+  const db = getDb();
+  try {
+    const jaTem = (await listarTrilhas(db, pessoa.id)).some((t) => t.area === area && t.titulo === trilha.titulo);
+    if (!jaTem) {
+      const r = await salvarTrilha(db, pessoa.id, { vagaId: null, area, trilha });
+      if ("erro" in r) return { erro: "Você chegou ao limite de trilhas salvas. Exclua alguma no seu perfil." };
+      revalidatePath("/conta");
+    }
+    return { salvo: true };
+  } catch {
+    return { erro: "Não foi possível salvar agora. Tente novamente." };
   }
 }

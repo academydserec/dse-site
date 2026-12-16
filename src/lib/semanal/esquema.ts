@@ -1,8 +1,10 @@
 import { z } from "zod";
-import { AREAS } from "../trilhas/opcoes";
-import { esquemaDeTrilha } from "../trilhas/trilha";
+import { AREAS, NIVEIS_DE_TRILHA } from "../trilhas/opcoes";
+import { esquemaDeProjeto, esquemaDeTrilha } from "../trilhas/trilha";
 
 const areas = Object.keys(AREAS) as [keyof typeof AREAS, ...(keyof typeof AREAS)[]];
+
+const niveis = Object.keys(NIVEIS_DE_TRILHA) as [keyof typeof NIVEIS_DE_TRILHA, ...(keyof typeof NIVEIS_DE_TRILHA)[]];
 
 const vaga = z.object({
   id: z.number().int().positive(),
@@ -23,10 +25,11 @@ export const esquemaSemanal = z.object({
   geradoEm: z.string().nullable(),
   fonte: z.string(),
   vagas: z.array(vaga),
-  demanda: z.partialRecord(z.enum(areas), z.array(z.string())),
-  trilhas: z.partialRecord(z.enum(areas), esquemaDeTrilha),
+  demanda: z.partialRecord(z.enum(areas), z.partialRecord(z.enum(niveis), z.array(z.string()))),
+  trilhas: z.partialRecord(z.enum(areas), z.partialRecord(z.enum(niveis), esquemaDeTrilha)),
+  projetos: z.partialRecord(z.enum(areas), esquemaDeProjeto),
 });
 
 export type Semanal = z.output<typeof esquemaSemanal>;
 
-export const SEMANAL_VAZIO: Semanal = { geradoEm: null, fonte: "Portal Gupy", vagas: [], demanda: {}, trilhas: {} };
+export const SEMANAL_VAZIO: Semanal = { geradoEm: null, fonte: "Portal Gupy", vagas: [], demanda: {}, trilhas: {}, projetos: {} };

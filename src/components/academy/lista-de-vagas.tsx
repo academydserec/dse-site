@@ -56,6 +56,39 @@ export function ListaDeVagas({
 
   return (
     <div className="flex w-full flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-azul-suave p-5">
+        {!acesso.logado ? (
+          <>
+            <p>
+              <strong>Veja o seu match com cada vaga:</strong> entre com o Google, informe o seu nível e as ferramentas
+              que você usa, e salve as vagas que interessam.
+            </p>
+            <Link className="rounded-full bg-azul px-5 py-2.5 font-semibold text-white no-underline" href="/conta/entrar?retorno=%2Facademy%23vagas">
+              Entrar
+            </Link>
+          </>
+        ) : (
+          <>
+            <p>
+              {acesso.perfil.nivel || acesso.perfil.stacks.length > 0 ? (
+                <>
+                  <strong>Match ligado.</strong> Cada vaga mostra o quanto combina com o seu perfil. Você tem {salvas.size}{" "}
+                  {salvas.size === 1 ? "vaga salva" : "vagas salvas"}.
+                </>
+              ) : (
+                <>
+                  <strong>Falta um passo para ver o match:</strong> informe o seu nível e as ferramentas que você usa no
+                  seu perfil.
+                </>
+              )}
+            </p>
+            <Link className="rounded-full bg-azul px-5 py-2.5 font-semibold text-white no-underline" href="/conta">
+              Meu perfil e vagas salvas
+            </Link>
+          </>
+        )}
+      </div>
+
       <div role="group" aria-label="Filtrar por nível" className="flex flex-wrap gap-3">
         {FILTROS.map((f) => (
           <button
@@ -162,12 +195,6 @@ export function ListaDeVagas({
           {aviso}
         </p>
       )}
-      {acesso.logado && salvas.size > 0 && (
-        <p className="text-sm">
-          <Link href="/conta#salvas">Ver minhas {salvas.size} vagas salvas e criar trilhas</Link>
-        </p>
-      )}
-
       {filtradas.length > visiveis.length && (
         <button
           type="button"

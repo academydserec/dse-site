@@ -8,14 +8,15 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { lerConfigGroq } from "../src/lib/env";
 import { esquemaSemanal, SEMANAL_VAZIO, type Semanal } from "../src/lib/semanal/esquema";
-import { AREAS } from "../src/lib/trilhas/opcoes";
-import { FalhaDaIA, pedirTrilha } from "../src/lib/trilhas/groq";
+import { AREAS, NIVEIS_DE_TRILHA } from "../src/lib/trilhas/opcoes";
+import { FalhaDaIA, pedirIdeiaDeProjeto, pedirTrilha } from "../src/lib/trilhas/groq";
 import { areaDaVaga } from "../src/lib/trilhas/vaga";
 import { buscarVagasNaGupy } from "../src/lib/vagas/buscar";
 import { tratarVagas } from "../src/lib/vagas/tratar";
 
 const ARQUIVO = "src/data/semanal.json";
 const MINIMO_DE_VAGAS = 5;
+const PAUSA_MS = 25_000;
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function anterior(): Semanal {
@@ -42,33 +43,64 @@ function maisPedidas(lista: typeof vagas, quantas = 6) {
   for (const v of lista) for (const f of v.stack) contagem.set(f, (contagem.get(f) ?? 0) + 1);
   return [...contagem].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, quantas).map(([f]) => f);
 }
+const niveis = Object.keys(NIVEIS_DE_TRILHA) as (keyof typeof NIVEIS_DE_TRILHA)[];
 const geral = maisPedidas(vagas);
+const daArea = (area: keyof typeof AREAS) => vagas.filter((v) => areaDaVaga(v.titulo) === area);
+
+// O que as vagas de cada área e nível pedem; com poucas vagas, usa a área inteira e, por fim, o geral
 const demanda: Semanal["demanda"] = {};
 for (const area of areas) {
-  const daArea = vagas.filter((v) => areaDaVaga(v.titulo) === area);
-  demanda[area] = daArea.length >= 3 ? maisPedidas(daArea) : geral;
+  const daAreaToda = daArea(area);
+  const base = daAreaToda.length >= 3 ? maisPedidas(daAreaToda) : geral;
+  const porNivel: NonNullable<Semanal["demanda"][typeof area]> = {};
+  for (const nivel of niveis) {
+    const doNivel = daAreaToda.filter((v) =>
+      nivel === "junior" ? v.nivel === "Júnior" || v.nivel === "Estágio" : v.nivel === NIVEIS_DE_TRILHA[nivel].rotulo,
+    );
+    porNivel[nivel] = doNivel.length >= 3 ? maisPedidas(doNivel) : base;
+  }
+  demanda[area] = porNivel;
 }
 
-// 3. Uma trilha por área, geral e igual para todas as pessoas
-const trilhas: Semanal["trilhas"] = { ...antes.trilhas };
+// 3. Trilhas (uma por área e nível) e uma ideia de projeto por área, iguais para todas as pessoas
+const trilhas: Semanal["trilhas"] = structuredClone(antes.trilhas);
+const projetos: Semanal["projetos"] = { ...antes.projetos };
 const config = lerConfigGroq();
+
+/** Tenta até 3 vezes; devolve null se não der (aí vale o que já estava publicado). */
+async function comTentativas<T>(rotulo: string, pedir: () => Promise<T>): Promise<T | null> {
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    try {
+      const r = await pedir();
+      console.log(`${rotulo}: ok`);
+      await dormir(PAUSA_MS); // folga entre as chamadas, por causa do limite por minuto da IA
+      return r;
+    } catch (falha) {
+      const motivo = falha instanceof FalhaDaIA ? falha.motivo : "erro";
+      console.warn(`${rotulo}: falhou (${motivo})${tentativa < 2 ? ", tentando de novo" : ", mantendo o anterior"}`);
+      await dormir(motivo === "ocupada" ? 65_000 : 8_000);
+    }
+  }
+  return null;
+}
+
 if (!config) {
-  console.warn("GROQ_API_KEY ausente: as trilhas não foram atualizadas");
+  console.warn("GROQ_API_KEY ausente: trilhas e projetos não foram atualizados");
 } else {
   for (const area of areas) {
-    const objetivo = `Ficar pronto para a primeira vaga na área. Ferramentas mais pedidas nas vagas desta semana: ${(demanda[area] ?? []).join(", ")}.`;
-    for (let tentativa = 0; tentativa < 3; tentativa++) {
-      try {
-        trilhas[area] = await pedirTrilha({ area, nivel: "basico", horas: "6", objetivo }, config);
-        console.log(`Trilha de ${AREAS[area]}: ok (${trilhas[area]?.etapas.length} etapas)`);
-        break;
-      } catch (falha) {
-        const ocupada = falha instanceof FalhaDaIA && falha.motivo === "ocupada";
-        console.warn(`Trilha de ${AREAS[area]}: falhou (${falha instanceof FalhaDaIA ? falha.motivo : "erro"})${tentativa < 2 ? ", tentando de novo" : ", mantendo a anterior"}`);
-        await dormir(ocupada ? 30_000 : 5_000);
-      }
+    for (const nivel of niveis) {
+      const { rotulo, estudo } = NIVEIS_DE_TRILHA[nivel];
+      const objetivo = `Preparar-se para uma vaga ${rotulo} na área. Ferramentas mais pedidas nas vagas: ${(demanda[area]?.[nivel] ?? []).join(", ")}.`;
+      const trilha = await comTentativas(`Trilha de ${AREAS[area]} (${rotulo})`, () =>
+        pedirTrilha({ area, nivel: estudo, horas: "6", objetivo }, config),
+      );
+      if (trilha) (trilhas[area] ??= {})[nivel] = trilha;
     }
-    await dormir(4_000); // folga entre as chamadas, por causa do limite por minuto da IA
+    const ferramentas = maisPedidas(daArea(area));
+    const projeto = await comTentativas(`Projeto de ${AREAS[area]}`, () =>
+      pedirIdeiaDeProjeto(area, ferramentas.length ? ferramentas : geral, config),
+    );
+    if (projeto) projetos[area] = projeto;
   }
 }
 
@@ -79,6 +111,7 @@ const novo = esquemaSemanal.parse({
   vagas,
   demanda,
   trilhas,
+  projetos,
 });
 writeFileSync(ARQUIVO, JSON.stringify(novo, null, 2) + "\n");
-console.log(`Gravado ${ARQUIVO}: ${novo.vagas.length} vagas, ${Object.keys(novo.trilhas).length} trilhas`);
+console.log(`Gravado ${ARQUIVO}: ${novo.vagas.length} vagas, ${Object.values(novo.trilhas).reduce((n, t) => n + Object.keys(t ?? {}).length, 0)} trilhas, ${Object.keys(novo.projetos).length} projetos`);

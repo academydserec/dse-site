@@ -1,5 +1,5 @@
 import { AREAS, HORAS, NIVEIS } from "./opcoes";
-import { lerTrilha, type Trilha } from "./trilha";
+import { lerProjeto, lerTrilha, type IdeiaDeProjeto, type Trilha } from "./trilha";
 import type { PedidoDeTrilha } from "./validacao";
 
 /** Vaga que inspira a trilha. Vem de um anúncio de terceiros: é dado, nunca instrução. */
@@ -21,9 +21,10 @@ const SISTEMA = `Você monta trilhas de estudo e projetos práticos para a comun
 
 Regras:
 - Responda SOMENTE com um objeto JSON, sem texto fora dele, neste formato:
-  {"titulo": string, "resumo": string, "etapas": [{"titulo": string, "semanas": number, "objetivos": [string], "ferramentas": [string], "projeto": {"nome": string, "descricao": string, "entregavel": string}}]}
+  {"titulo": string, "resumo": string, "etapas": [{"titulo": string, "semanas": number, "objetivos": [string], "ferramentas": [string], "dica": string, "projeto": {"nome": string, "descricao": string, "entregavel": string}}]}
 - TODAS as etapas devem ser objetos completos, com todos os campos, como neste exemplo de UMA etapa (não use texto solto no lugar de uma etapa):
-  {"titulo": "Fundamentos de SQL", "semanas": 2, "objetivos": ["Consultar tabelas com SELECT e JOIN", "Agregar dados com GROUP BY"], "ferramentas": ["PostgreSQL", "DBeaver"], "projeto": {"nome": "Painel de vendas em SQL", "descricao": "Analisar um conjunto público de vendas com consultas SQL.", "entregavel": "Repositório com as consultas e um README com as conclusões"}}
+  {"titulo": "Fundamentos de SQL", "semanas": 2, "objetivos": ["Consultar tabelas com SELECT e JOIN", "Agregar dados com GROUP BY"], "ferramentas": ["PostgreSQL", "DBeaver"], "dica": "Priorize JOINs e agregações: é o que mais cai em entrevista. Evite decorar sintaxe; explique o porquê de cada consulta.", "projeto": {"nome": "Painel de vendas em SQL", "descricao": "Analisar um conjunto público de vendas com consultas SQL.", "entregavel": "Repositório com as consultas e um README com as conclusões"}}
+- "dica" é um conselho de mentor, em tom consultivo, com até 2 frases: o que priorizar, um erro comum ou como mostrar isso numa entrevista.
 - Escreva em português do Brasil.
 - De 4 a 6 etapas, em ordem de aprendizado, ajustadas ao nível e ao tempo semanal informados. "semanas" é um número inteiro de 1 a 12.
 - Cada etapa traz de 2 a 5 objetivos, as ferramentas e bibliotecas OPEN-SOURCE que serão usadas, e UM projeto prático.
@@ -55,12 +56,13 @@ export function montarMensagens(pedido: PedidoComVaga) {
 
 const ENDERECO = "https://api.groq.com/openai/v1/chat/completions";
 
-/** Pede uma trilha à Groq e só devolve se a resposta passar no esquema; tenta de novo uma vez se vier inválida. */
-export async function pedirTrilha(
-  pedido: PedidoComVaga,
+/** Chama a Groq em modo JSON e só devolve se `ler` aceitar a resposta; tenta de novo uma vez se vier inválida. */
+async function conversar<T>(
+  mensagens: { role: string; content: string }[],
+  ler: (conteudo: string) => T | null,
   config: ConfigGroq,
-  buscar: typeof fetch = fetch,
-): Promise<Trilha> {
+  buscar: typeof fetch,
+): Promise<T> {
   for (let tentativa = 0; tentativa < 2; tentativa++) {
     let resposta: Response;
     try {
@@ -70,12 +72,12 @@ export async function pedirTrilha(
         body: JSON.stringify({
           model: config.modelo,
           temperature: 0.3,
-          max_completion_tokens: 4000,
+          max_completion_tokens: 3500,
           reasoning_effort: "low",
           response_format: { type: "json_object" },
-          messages: montarMensagens(pedido),
+          messages: mensagens,
         }),
-        signal: AbortSignal.timeout(30_000),
+        signal: AbortSignal.timeout(40_000),
         cache: "no-store",
       });
     } catch {
@@ -89,8 +91,40 @@ export async function pedirTrilha(
       choices?: { message?: { content?: unknown } }[];
     } | null;
     const conteudo = corpo?.choices?.[0]?.message?.content;
-    const trilha = typeof conteudo === "string" ? lerTrilha(conteudo) : null;
-    if (trilha) return trilha;
+    const lido = typeof conteudo === "string" ? ler(conteudo) : null;
+    if (lido) return lido;
   }
-  throw new FalhaDaIA("resposta_invalida", "A IA não devolveu uma trilha válida");
+  throw new FalhaDaIA("resposta_invalida", "A IA não devolveu uma resposta válida");
 }
+
+export const pedirTrilha = (pedido: PedidoComVaga, config: ConfigGroq, buscar: typeof fetch = fetch): Promise<Trilha> =>
+  conversar(montarMensagens(pedido), lerTrilha, config, buscar);
+
+const SISTEMA_DO_PROJETO = `Você é mentor da comunidade DSE (Data Science Engineering), do Brasil, e sugere UM projeto de portfólio.
+
+Regras:
+- Responda SOMENTE com um objeto JSON: {"nome": string, "problema": string, "dados": string, "ferramentas": [string], "passos": [string], "entregaveis": [string]}
+- Português do Brasil, em tom consultivo.
+- "problema": o problema real que o projeto resolve e por que ele impressiona em uma seleção.
+- "dados": qual conjunto de dados PÚBLICO usar (de preferência dados abertos brasileiros), só pelo nome do portal ou da base.
+- "ferramentas": apenas open-source. "passos": de 3 a 6, em ordem. "entregaveis": de 2 a 5.
+- NÃO inclua endereços (URLs), e-mails nem nomes de pessoas.`;
+
+export const pedirIdeiaDeProjeto = (
+  area: keyof typeof AREAS,
+  ferramentasPedidas: string[],
+  config: ConfigGroq,
+  buscar: typeof fetch = fetch,
+): Promise<IdeiaDeProjeto> =>
+  conversar(
+    [
+      { role: "system", content: SISTEMA_DO_PROJETO },
+      {
+        role: "user",
+        content: `Área: ${AREAS[area]}\nFerramentas mais pedidas nas vagas desta semana (dado): ${ferramentasPedidas.join(", ") || "não informadas"}`,
+      },
+    ],
+    lerProjeto,
+    config,
+    buscar,
+  );

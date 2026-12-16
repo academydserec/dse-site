@@ -8,7 +8,7 @@ type Linha = { id: string; vagaId: number | null; area: string; conteudo: unknow
 /** As trilhas que a pessoa criou. O conteúdo guardado é conferido de novo antes de ser exibido. */
 export function TrilhasSalvas({ trilhas, tituloDaVaga }: { trilhas: Linha[]; tituloDaVaga: Record<number, string> }) {
   if (trilhas.length === 0) {
-    return <p className="text-texto-secundario">Você ainda não criou trilhas. Salve uma vaga e crie uma trilha para ela.</p>;
+    return <p className="text-texto-secundario">Você ainda não tem trilhas. Salve um roadmap na Academy, ou salve uma vaga e crie uma trilha para ela.</p>;
   }
   return (
     <ul className="flex flex-col gap-4">

@@ -33,6 +33,21 @@ async function Perfil() {
       <Cartao className="border-t-[6px] border-azul">
         <h2 className="text-2xl font-bold">Olá, {pessoa.nome}</h2>
         <p className="text-texto-secundario">{pessoa.email}</p>
+        <ol className="list-decimal space-y-1 rounded-2xl bg-azul-suave p-4 pl-9 text-sm">
+          <li>
+            <strong>Preencha abaixo</strong> o seu nível e as ferramentas que você usa, e salve.
+          </li>
+          <li>
+            Na <a href="/academy#vagas">lista de vagas</a>, clique em <strong>Salvar</strong> nas que interessam.
+          </li>
+          <li>
+            Volte aqui: cada vaga salva mostra o <strong>match</strong> e o que falta aprender, e você pode criar uma
+            trilha para ela.
+          </li>
+          <li>
+            Nos <a href="/academy#trilhas">roadmaps</a>, use <strong>Salvar este roadmap</strong> para guardar aqui.
+          </li>
+        </ol>
         <FormularioDePerfil nivel={pessoa.nivel} stacks={pessoa.stacks} />
       </Cartao>
 
