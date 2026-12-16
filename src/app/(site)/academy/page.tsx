@@ -26,12 +26,6 @@ const SUBMENU = [
   { href: "/spotlight", rotulo: "Spotlight" },
 ];
 
-const PROJETOS = [
-  "Jan · Verão e malha aérea",
-  "Fev · Carnaval",
-  "Mar · Mercado de trabalho das mulheres",
-];
-
 const GITHUB = "https://github.com/academydserec";
 const YOUTUBE = LINKS_DA_COMUNIDADE.find((l) => l.nome === "YouTube")?.url ?? "https://www.youtube.com/@dsebrasil";
 
@@ -119,13 +113,6 @@ export default function Academy() {
               Um tema por mês com dados públicos brasileiros. Contribua em engenharia, análise, ciência de
               dados ou IA.
             </p>
-            <ul className="flex flex-wrap gap-3">
-              {PROJETOS.map((p) => (
-                <li className="rounded-3xl bg-white px-5 py-2.5" key={p}>
-                  {p} <span className="text-sm text-texto-secundario">(proposta)</span>
-                </li>
-              ))}
-            </ul>
             <a
               className="inline-flex items-center gap-2 rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
               href={GITHUB}
