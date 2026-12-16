@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { FalhaDaIA, montarMensagens, pedirTrilha } from "./groq";
-import { buscaNoGithub, lerTrilha } from "./trilha";
+import { FalhaDaIA, montarMensagens, pedirIdeiaDeProjeto, pedirTrilha } from "./groq";
+import { buscaNoGithub, lerProjeto, lerTrilha } from "./trilha";
 import { validarPedido } from "./validacao";
 
 const config = { chave: "chave-de-teste-chave-de-teste", modelo: "modelo-x" };
@@ -106,5 +106,36 @@ describe("buscaNoGithub", () => {
     expect(buscaNoGithub("Catálogo de livros & SQL")).toBe(
       "https://github.com/search?q=Cat%C3%A1logo%20de%20livros%20%26%20SQL&type=repositories",
     );
+  });
+});
+
+describe("conselho do mentor e ideia de projeto", () => {
+  const projeto = {
+    nome: "Painel de transporte",
+    problema: "Mostrar atrasos de ônibus.",
+    dados: "Portal de dados abertos do Recife",
+    ferramentas: ["PostgreSQL", "Metabase"],
+    passos: ["Baixar os dados", "Modelar"],
+    entregaveis: ["Painel publicado"],
+  };
+
+  it("a dica é opcional, limpa e cortada", () => {
+    const com = { ...trilha, etapas: [{ ...etapa(1), dica: " a\u0000  b " }, { ...etapa(2), dica: "" }, etapa(3)] };
+    const lida = lerTrilha(JSON.stringify(com));
+    expect(lida?.etapas.map((e) => e.dica)).toEqual(["a b", undefined, undefined]);
+  });
+
+  it("pede a ideia de projeto da área com as ferramentas pedidas nas vagas", async () => {
+    const buscar = vi.fn().mockResolvedValue(resposta(JSON.stringify(projeto)));
+    expect(await pedirIdeiaDeProjeto("engenharia_de_dados", ["SQL", "Airflow"], config, buscar)).toEqual(projeto);
+    const corpo = JSON.parse(buscar.mock.calls[0][1].body as string);
+    expect(corpo.messages[1].content).toContain("Engenharia de Dados");
+    expect(corpo.messages[1].content).toContain("SQL, Airflow");
+  });
+
+  it("recusa ideia incompleta", () => {
+    expect(lerProjeto(JSON.stringify({ ...projeto, passos: ["só um"] }))).toBeNull();
+    expect(lerProjeto(JSON.stringify({ ...projeto, nome: "" }))).toBeNull();
+    expect(lerProjeto("não é json")).toBeNull();
   });
 });

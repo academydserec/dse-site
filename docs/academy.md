@@ -10,13 +10,15 @@ segunda, 08h (Recife) ─ .github/workflows/atualizar-semanal.yml
    └─ scripts/atualizar-semanal.mts
         1. busca vagas na Gupy (7 buscas, com pausa entre elas)
         2. valida (src/lib/vagas/tratar.ts) e calcula as ferramentas mais pedidas por área
-        3. gera com IA (Groq) uma trilha por área, igual para todas as pessoas
+        3. gera com IA (Groq) um roadmap por área e nível (júnior, pleno, sênior) e uma ideia de projeto por área
         4. grava src/data/semanal.json
    └─ commit na main ("Atualização semanal...") e disparo do deploy
 ```
 
-O site lê `src/data/semanal.json` (`src/lib/semanal/ler.ts`) e mostra as vagas (com filtro por nível) e as
-trilhas (em abas). Não há banco nem chamada externa nas visitas.
+O site lê `src/data/semanal.json` (`src/lib/semanal/ler.ts`) e mostra as vagas (com filtro por nível), os
+roadmaps (por área e nível, com conselho de mentor em cada etapa) e a ideia de projeto da área. Iguais para
+todas as pessoas; não há banco nem chamada externa nas visitas. São 16 chamadas à IA por semana, com pausa
+entre elas por causa do limite por minuto (a rotina leva alguns minutos).
 
 ### Proteções
 - **Vagas:** só entram vagas com o formato esperado, da área de dados (fora proteção de dados, digitação, data

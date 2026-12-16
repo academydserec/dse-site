@@ -52,6 +52,11 @@ export function TrilhaGerada({ trilha, area }: { trilha: Trilha; area: keyof typ
                 ))}
               </ul>
             )}
+            {etapa.dica && (
+              <p className="rounded-2xl border-l-4 border-azul bg-azul-suave px-4 py-3 text-sm">
+                <strong>Conselho do mentor:</strong> {etapa.dica}
+              </p>
+            )}
             <div className="rounded-2xl bg-white p-4">
               <p className="text-sm font-semibold text-azul">Projeto open-source</p>
               <p className="font-bold">{etapa.projeto.nome}</p>

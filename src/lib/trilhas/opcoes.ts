@@ -11,6 +11,13 @@ export const NIVEIS = {
   avancado: "Avançado (quero me aprofundar)",
 } as const;
 
+/** Níveis das trilhas publicadas toda semana, com o nível de estudo correspondente no pedido à IA. */
+export const NIVEIS_DE_TRILHA = {
+  junior: { rotulo: "Júnior", estudo: "basico" },
+  pleno: { rotulo: "Pleno", estudo: "intermediario" },
+  senior: { rotulo: "Sênior", estudo: "avancado" },
+} as const;
+
 export const HORAS = { "3": "Até 3 horas", "6": "Cerca de 6 horas", "10": "10 horas ou mais" } as const;
 
 export const LIMITES = { objetivo: 300 } as const;

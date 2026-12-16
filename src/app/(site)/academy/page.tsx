@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Aparecer } from "@/components/aparecer";
+import { TrilhasComConta } from "@/components/academy/trilhas-com-conta";
 import { TrilhasDaSemana } from "@/components/academy/trilhas-da-semana";
 import { LinkDaConta } from "@/components/academy/link-da-conta";
 import { SecaoDeVagas } from "@/components/academy/secao-de-vagas";
+import { SeloNovidades } from "@/components/academy/selo-novidades";
 import { Cartao } from "@/components/cartao";
 import { Topo } from "@/components/topo";
 import { LINKS_DA_COMUNIDADE } from "@/lib/conteudo";
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 
 const SUBMENU = [
   { href: "#vagas", rotulo: "Vagas" },
-  { href: "#trilhas", rotulo: "Trilhas da semana" },
+  { href: "#trilhas", rotulo: "Roadmaps" },
   { href: "#projetos", rotulo: "Projetos" },
   { href: "#videos", rotulo: "Vídeos" },
   { href: "/spotlight", rotulo: "Spotlight" },
@@ -30,12 +32,12 @@ const PROJETOS = [
   "Mar · Mercado de trabalho das mulheres",
 ];
 
-const GITHUB = "https://github.com/academydserec/";
+const GITHUB = "https://github.com/Dse-Academy";
 const YOUTUBE = LINKS_DA_COMUNIDADE.find((l) => l.nome === "YouTube")?.url ?? "https://www.youtube.com/@dsebrasil";
 
 export default function Academy() {
   if (!RECURSOS.academy) notFound();
-  const { trilhas, demanda, geradoEm } = lerSemanal();
+  const { trilhas, demanda, projetos, geradoEm } = lerSemanal();
   const temTrilhas = Object.keys(trilhas).length > 0;
   return (
     <>
@@ -51,6 +53,7 @@ export default function Academy() {
           {SUBMENU.map((l) => (
             <a key={l.href} className="rounded-full bg-white/10 px-4.5 py-2.5 text-white no-underline" href={l.href}>
               {l.rotulo}
+              {l.href === "#projetos" && <SeloNovidades className="ml-2 align-middle" />}
             </a>
           ))}
           <Suspense
@@ -79,16 +82,18 @@ export default function Academy() {
 
         <section id="trilhas" className="flex scroll-mt-6 flex-col gap-5">
           <Aparecer>
-            <h2 className="text-[1.875rem] font-bold">Trilhas de estudo da semana</h2>
+            <h2 className="text-[1.875rem] font-bold">Roadmaps de estudo da semana</h2>
           </Aparecer>
           <p className="text-texto-secundario">
-            Uma trilha por área, gerada por IA toda semana a partir das ferramentas mais pedidas nas vagas, só com
-            ferramentas e projetos open-source. É a mesma para todas as pessoas. Confira as ferramentas e os
-            projetos antes de seguir.
+            Um roadmap para cada área e nível (júnior, pleno e sênior), montado por IA toda semana a partir das
+            ferramentas que as vagas pedem, com conselhos de mentor, só com ferramentas open-source, e uma ideia de
+            projeto por área. É o mesmo para todas as pessoas. Confira as ferramentas e os projetos antes de seguir.
           </p>
           {temTrilhas ? (
             <Cartao className="border-t-[6px] border-azul">
-              <TrilhasDaSemana trilhas={trilhas} demanda={demanda} />
+              <Suspense fallback={<TrilhasDaSemana trilhas={trilhas} demanda={demanda} projetos={projetos} />}>
+                <TrilhasComConta trilhas={trilhas} demanda={demanda} projetos={projetos} />
+              </Suspense>
               {geradoEm && (
                 <p className="text-sm text-texto-secundario">
                   Gerada em {new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Recife" }).format(new Date(geradoEm))}.
@@ -97,7 +102,7 @@ export default function Academy() {
             </Cartao>
           ) : (
             <p className="rounded-3xl bg-white p-6 text-texto-secundario shadow-cartao" role="status">
-              As trilhas desta semana ainda estão sendo preparadas. Volte em breve.
+              Os roadmaps desta semana ainda estão sendo preparados. Volte em breve.
             </p>
           )}
         </section>
@@ -107,7 +112,9 @@ export default function Academy() {
             id="projetos"
             className="flex scroll-mt-6 flex-col items-start gap-4 rounded-[3.5rem_3.5rem_3.5rem_0.75rem] bg-azul-suave p-6 sm:p-12"
           >
-            <h2 className="text-[1.875rem] font-bold">Projetos open-source 2027</h2>
+            <h2 className="flex flex-wrap items-center gap-3 text-[1.875rem] font-bold">
+              Projetos open-source 2027 <SeloNovidades />
+            </h2>
             <p>
               Um tema por mês com dados públicos brasileiros. Contribua em engenharia, análise, ciência de
               dados ou IA.

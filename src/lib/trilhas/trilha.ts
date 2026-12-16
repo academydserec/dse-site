@@ -50,6 +50,11 @@ export const esquemaDeTrilha = z.object({
             .transform((n) => Math.min(12, Math.max(1, Math.round(n || 1)))),
           objetivos: lista(6, 160, 1),
           ferramentas: lista(8, 50),
+          // Conselho de mentor (o que priorizar, erro comum, como mostrar em entrevista); opcional
+          dica: z
+            .string()
+            .transform((t) => limpo(t, 280) || undefined)
+            .optional(),
           projeto: z.object({
             nome: texto(100),
             descricao: texto(400),
@@ -64,19 +69,36 @@ export const esquemaDeTrilha = z.object({
 
 export type Trilha = z.output<typeof esquemaDeTrilha>;
 
-/** Aceita a resposta da IA mesmo que venha dentro de um bloco ```json. */
-export function lerTrilha(conteudo: string): Trilha | null {
-  const sem = conteudo
-    .trim()
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "");
-  let json: unknown;
+/** Ideia de projeto sugerida para uma área, a partir do que as vagas pedem. */
+export const esquemaDeProjeto = z.object({
+  nome: texto(100),
+  problema: texto(400),
+  dados: texto(300),
+  ferramentas: lista(8, 50),
+  passos: lista(6, 200, 2),
+  entregaveis: lista(5, 200, 1),
+});
+
+export type IdeiaDeProjeto = z.output<typeof esquemaDeProjeto>;
+
+/** Lê o JSON da IA (mesmo dentro de um bloco ```json) e devolve null se não for JSON. */
+function lerJson(conteudo: string): unknown {
+  const sem = conteudo.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   try {
-    json = JSON.parse(sem);
+    return JSON.parse(sem);
   } catch {
     return null;
   }
-  const resultado = esquemaDeTrilha.safeParse(json);
+}
+
+/** A trilha, se a resposta da IA passar no esquema; senão, null. */
+export function lerTrilha(conteudo: string): Trilha | null {
+  const resultado = esquemaDeTrilha.safeParse(lerJson(conteudo));
+  return resultado.success ? resultado.data : null;
+}
+
+export function lerProjeto(conteudo: string): IdeiaDeProjeto | null {
+  const resultado = esquemaDeProjeto.safeParse(lerJson(conteudo));
   return resultado.success ? resultado.data : null;
 }
 
