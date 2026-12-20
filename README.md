@@ -131,6 +131,14 @@ dos parceiros em `public/parceiros/`.
 - Quem envia é uma rotina agendada da Vercel (`vercel.json`, `/api/cron/resumo`), protegida por `CRON_SECRET`; usa o
   mesmo SMTP do formulário de parcerias, com no máximo 200 envios por execução.
 
+### Eventos
+
+- `/eventos` lista os próximos eventos e as edições passadas; cada evento tem página (`/eventos/<slug>`) e arquivo de
+  calendário (`/eventos/<slug>/calendario.ics`) com link para o Google Agenda.
+- **Para anunciar um evento**, acrescente um item em `src/lib/eventos.ts` (nome, data, local, links). Ele aparece sozinho
+  como "próximo evento" na página inicial e passa para "edições passadas" quando acaba. Sem evento futuro, a inicial
+  não mostra nada e `/eventos` leva ao Spotlight.
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`
