@@ -37,7 +37,9 @@ export function EtiquetaDeMatch({ percentual }: { percentual: number | null }) {
 }
 
 /** Vaga salva com o match, o que falta aprender e o roadmap geral indicado para ela. */
-export function VagaSalva({ vaga, perfil }: { vaga: VagaSalvaVisao; perfil: PerfilProfissional }) {
+export type ProjetoParaVaga = { nome: string; link: string; emComum: string[] };
+
+export function VagaSalva({ vaga, perfil, projetos = [] }: { vaga: VagaSalvaVisao; perfil: PerfilProfissional; projetos?: ProjetoParaVaga[] }) {
   const match = calcularMatch(perfil, vaga);
   const roadmap = roadmapDaVaga(vaga.titulo, vaga.nivel, perfil.nivel);
   const [aviso, setAviso] = useState("");
@@ -57,18 +59,41 @@ export function VagaSalva({ vaga, perfil }: { vaga: VagaSalvaVisao; perfil: Perf
       </div>
 
       {vaga.stack.length > 0 && (
-        <p className="text-sm">
+        <div className="flex flex-col gap-1 text-sm">
           {match.tem.length > 0 && (
-            <span>
-              <strong>Você tem:</strong> {match.tem.join(", ")}.{" "}
-            </span>
+            <p>
+              <strong>Você tem:</strong> {match.tem.join(", ")}.
+            </p>
           )}
           {match.faltam.length > 0 && (
-            <span>
-              <strong>Falta aprender:</strong> {match.faltam.join(", ")}.
-            </span>
+            <p>
+              <strong>Falta aprender:</strong>{" "}
+              {match.faltam.map((f, i) => (
+                <span key={f}>
+                  {i > 0 && ", "}
+                  {/* Abre o roadmap da vaga já na etapa que ensina a ferramenta */}
+                  <a href={`/academy?area=${roadmap.area}&nivel=${roadmap.nivel}&ferramenta=${encodeURIComponent(f)}#trilhas`}>{f}</a>
+                </span>
+              ))}
+              . <span className="text-texto-secundario">Clique para ver onde estudar.</span>
+            </p>
           )}
-        </p>
+        </div>
+      )}
+      {projetos.length > 0 && (
+        <div className="rounded-2xl bg-emerald-50 p-4 text-sm">
+          <p className="font-semibold text-emerald-900">Do seu portfólio, para esta vaga</p>
+          <ul className="mt-1 flex flex-col gap-1">
+            {projetos.map((p) => (
+              <li key={p.link}>
+                <a href={p.link} target="_blank" rel="noopener noreferrer">
+                  {p.nome}
+                </a>{" "}
+                <span className="text-texto-secundario">usa {p.emComum.join(", ")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {match.percentual === null && (
         <p className="text-sm text-texto-secundario">Preencha o seu nível e as suas ferramentas para ver o match.</p>
