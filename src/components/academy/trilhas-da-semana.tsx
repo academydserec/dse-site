@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from "react";
 import { salvarRoadmap } from "@/app/(site)/conta/acoes";
 import { IdeiaDoProjeto } from "@/components/academy/ideia-de-projeto";
 import { Roadmap } from "@/components/academy/roadmap";
+import { BotoesDeCompartilhar } from "@/components/botoes-de-compartilhar";
 import { EtiquetaDeMatch } from "@/components/conta/vaga-salva";
 import { calcularMatch, type PerfilProfissional } from "@/lib/conta/match";
 import type { Semanal } from "@/lib/semanal/esquema";
@@ -23,9 +24,12 @@ export function TrilhasDaSemana({
   projetos,
   contagem,
   perfil,
+  urlDoSite = "",
 }: Pick<Semanal, "trilhas" | "demanda" | "projetos" | "contagem"> & {
   /** Perfil de quem entrou; ausente para quem não entrou. */
   perfil?: PerfilProfissional;
+  /** Endereço público do site, para montar o link de compartilhamento. */
+  urlDoSite?: string;
 }) {
   const logado = perfil !== undefined;
   const areas = (Object.keys(AREAS) as Area[]).filter((a) => trilhas[a] || projetos[a]);
@@ -136,6 +140,13 @@ export function TrilhasDaSemana({
           </div>
           <Roadmap contagem={contagem} destaque={destaque} trilha={trilha} meta={`vaga ${NIVEIS_DE_TRILHA[nivelVisivel].rotulo} em ${AREAS[area]}`} />
         </>
+      )}
+
+      {urlDoSite && trilha && nivelVisivel && (
+        <BotoesDeCompartilhar
+          url={`${urlDoSite}/academy?area=${area}&nivel=${nivelVisivel}#trilhas`}
+          texto={`Roadmap de estudos de ${AREAS[area]} (${NIVEIS_DE_TRILHA[nivelVisivel].rotulo}) da DSE Academy:`}
+        />
       )}
 
       {projeto && <IdeiaDoProjeto projeto={projeto} area={AREAS[area]} />}

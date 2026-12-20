@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { BotoesDeCompartilhar } from "@/components/botoes-de-compartilhar";
 import { Cartao } from "@/components/cartao";
 import { Topo } from "@/components/topo";
 import { acharEvento, dataDoEvento, EVENTOS, linkDoGoogleAgenda, proximosEventos, ROTULO_DA_MODALIDADE } from "@/lib/eventos";
@@ -47,6 +48,7 @@ async function Detalhe({ slug }: { slug: string }) {
           </a>
         ))}
       </div>
+      <BotoesDeCompartilhar url={`${URL_DO_SITE}/eventos/${e.slug}`} texto={`${e.nome} · ${dataDoEvento(e)}`} />
     </Cartao>
   );
 }
