@@ -12,6 +12,7 @@ import { Topo } from "@/components/topo";
 import { getDb } from "@/db";
 import { usuarioAtual } from "@/lib/conta/atual";
 import { calcularMatch } from "@/lib/conta/match";
+import { projetosDoPortfolio, projetosParaVaga } from "@/lib/conta/progresso";
 import { listarTrilhas, listarVagasSalvas } from "@/lib/conta/salvos";
 import { estaAssinando } from "@/lib/resumo/banco";
 import { RECURSOS } from "@/lib/recursos";
@@ -26,6 +27,7 @@ async function Perfil() {
   const [vagas, trilhas] = await Promise.all([listarVagasSalvas(db, pessoa.id), listarTrilhas(db, pessoa.id)]);
   const perfil = { nivel: pessoa.nivel, stacks: pessoa.stacks };
   const assinando = await estaAssinando(db, pessoa.email);
+  const portfolio = projetosDoPortfolio(trilhas);
   // As vagas com melhor match aparecem primeiro
   const ordenadas = [...vagas].sort(
     (a, b) => (calcularMatch(perfil, b).percentual ?? -1) - (calcularMatch(perfil, a).percentual ?? -1),
@@ -66,7 +68,7 @@ async function Perfil() {
         ) : (
           <ul className="flex flex-col gap-4">
             {ordenadas.map((v) => (
-              <VagaSalva key={v.id} vaga={v} perfil={perfil} />
+              <VagaSalva key={v.id} vaga={v} perfil={perfil} projetos={projetosParaVaga(portfolio, v.stack)} />
             ))}
           </ul>
         )}

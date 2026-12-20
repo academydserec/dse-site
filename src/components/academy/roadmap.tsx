@@ -84,12 +84,16 @@ export function Roadmap({
   meta,
   contagem,
   progresso,
+  destaque,
 }: {
   trilha: Trilha;
   meta: string;
   contagem?: Record<string, number>;
   progresso?: ProgressoNoRoadmap;
+  /** Ferramenta (como as vagas a chamam) cuja primeira etapa deve ficar em evidência. */
+  destaque?: string;
 }) {
+  const etapaEmDestaque = destaque ? trilha.etapas.findIndex((e) => ferramentasConhecidas(e.ferramentas).includes(destaque)) : -1;
   const total = trilha.etapas.reduce((soma, e) => soma + e.semanas, 0);
   // Período de cada etapa, somando as anteriores
   const periodos = trilha.etapas.map((e, i) => {
@@ -118,17 +122,18 @@ export function Roadmap({
           const sugestoes = feita ? progresso!.sugestoes(i) : [];
           const temDetalhes = etapa.topicos?.length || etapa.passos?.length || etapa.pronto?.length || etapa.ondeEstudar?.length;
           return (
-            <li className="relative flex gap-4" key={`${i}-${etapa.titulo}`}>
+            <li className="relative flex gap-4" key={`${i}-${etapa.titulo}`} data-destaque={i === etapaEmDestaque ? "" : undefined}>
               <span
                 aria-hidden="true"
                 className={`z-10 flex size-9 shrink-0 items-center justify-center rounded-full font-titulo font-bold text-white ${feita ? "bg-emerald-600" : "bg-azul"}`}
               >
                 {feita ? "✓" : i + 1}
               </span>
-              <div className="flex min-w-0 flex-1 flex-col gap-3 rounded-3xl bg-fundo p-5">
+              <div className={`flex min-w-0 flex-1 flex-col gap-3 rounded-3xl bg-fundo p-5 ${i === etapaEmDestaque ? "ring-2 ring-azul" : ""}`}>
                 <div className="flex flex-wrap items-center gap-3">
                   <h4 className="text-lg font-bold">{etapa.titulo}</h4>
                   <span className={chip}>{periodos[i]}</span>
+                  {i === etapaEmDestaque && <span className="rounded-full bg-amber-300 px-3 py-1 text-sm font-semibold text-marinho">Ensina {destaque}</span>}
                 </div>
                 {etapa.porque && <p className="text-texto-secundario">{etapa.porque}</p>}
                 <Bloco titulo="Ao fim desta etapa você consegue" itens={etapa.objetivos} />

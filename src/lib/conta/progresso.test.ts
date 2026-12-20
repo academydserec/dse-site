@@ -7,7 +7,10 @@ import {
   linkDeRepositorio,
   migrarProgresso,
   nivelDaTrilha,
+  etapaQueEnsina,
   percentualDaTrilha,
+  projetosDoPortfolio,
+  projetosParaVaga,
   temVersaoNova,
 } from "./progresso";
 
@@ -108,5 +111,37 @@ describe("ferramentas e nível", () => {
     expect(nivelDaTrilha({ nivel: "senior" })).toBe("senior");
     expect(nivelDaTrilha({ titulo: "Trilha de IA – Nível Pleno" })).toBe("pleno");
     expect(nivelDaTrilha({ nivel: "mestre", titulo: "Trilha" })).toBe("junior");
+  });
+});
+
+describe("portfólio e vagas", () => {
+  const conteudo = {
+    ...trilha(etapa("SQL na prática", ["PostgreSQL", "DBeaver"]), etapa("Pipelines", ["Apache Airflow", "pandas"]), etapa("Painéis", ["Metabase"])),
+    concluidas: [0, 1],
+    repositorios: { "0": "https://github.com/m/sql", "1": "https://github.com/m/pipe" },
+  };
+
+  it("monta os projetos com as ferramentas no nome que as vagas usam", () => {
+    const p = projetosDoPortfolio([{ conteudo }]);
+    expect(p.map((x) => [x.nome, x.ferramentas])).toEqual([
+      ["Projeto SQL na prática", ["SQL"]],
+      ["Projeto Pipelines", ["Python", "Airflow"]],
+    ]);
+  });
+
+  it("mostra, para a vaga, só os projetos que usam o que ela pede, os mais ligados primeiro", () => {
+    const p = projetosDoPortfolio([{ conteudo }]);
+    expect(projetosParaVaga(p, ["SQL", "Python", "Airflow"]).map((x) => [x.nome, x.emComum])).toEqual([
+      ["Projeto Pipelines", ["Python", "Airflow"]],
+      ["Projeto SQL na prática", ["SQL"]],
+    ]);
+    expect(projetosParaVaga(p, ["Tableau"])).toEqual([]);
+    expect(projetosDoPortfolio([{ conteudo: trilha(etapa("A", []), etapa("B", []), etapa("C", [])) }])).toEqual([]);
+  });
+
+  it("acha a etapa que ensina a ferramenta", () => {
+    expect(etapaQueEnsina(conteudo, "Airflow")).toBe(1);
+    expect(etapaQueEnsina(conteudo, "SQL")).toBe(0);
+    expect(etapaQueEnsina(conteudo, "Spark")).toBe(-1);
   });
 });

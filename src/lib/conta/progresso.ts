@@ -144,3 +144,35 @@ export function nivelDaTrilha(conteudo: unknown): NivelDaTrilha {
   const titulo = typeof c?.titulo === "string" ? c.titulo : "";
   return /s[eê]nior/i.test(titulo) ? "senior" : /pleno/i.test(titulo) ? "pleno" : "junior";
 }
+
+export type ProjetoDoPortfolio = { nome: string; link: string; ferramentas: string[]; trilha: string };
+
+/** Os projetos que a pessoa registrou nas trilhas, com as ferramentas que cada um usa (como as vagas as chamam). */
+export function projetosDoPortfolio(trilhas: { conteudo: unknown }[]): ProjetoDoPortfolio[] {
+  return trilhas.flatMap(({ conteudo }) => {
+    const c = conteudo as { titulo?: string; etapas?: { projeto?: { nome?: string }; ferramentas?: string[] }[] };
+    const p = lerProgresso(conteudo);
+    return Object.entries(p.repositorios).map(([i, link]) => {
+      const etapa = c.etapas?.[Number(i)];
+      return {
+        nome: etapa?.projeto?.nome ?? "Projeto",
+        link,
+        ferramentas: ferramentasConhecidas(etapa?.ferramentas ?? []),
+        trilha: c.titulo ?? "Trilha",
+      };
+    });
+  });
+}
+
+/** Dos projetos do portfólio, os que usam alguma das ferramentas que a vaga pede (com as que têm em comum). */
+export function projetosParaVaga(portfolio: ProjetoDoPortfolio[], stackDaVaga: string[]) {
+  return portfolio
+    .map((p) => ({ ...p, emComum: p.ferramentas.filter((f) => stackDaVaga.includes(f)) }))
+    .filter((p) => p.emComum.length > 0)
+    .sort((a, b) => b.emComum.length - a.emComum.length);
+}
+
+/** A etapa que ensina a ferramenta (a primeira que a cita), ou -1. */
+export function etapaQueEnsina(trilha: Pick<Trilha, "etapas">, ferramenta: string) {
+  return trilha.etapas.findIndex((e) => ferramentasConhecidas(e.ferramentas).includes(ferramenta));
+}

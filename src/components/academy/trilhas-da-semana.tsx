@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { salvarRoadmap } from "@/app/(site)/conta/acoes";
 import { IdeiaDoProjeto } from "@/components/academy/ideia-de-projeto";
 import { Roadmap } from "@/components/academy/roadmap";
@@ -35,6 +35,19 @@ export function TrilhasDaSemana({
     perfil?.nivel === "Sênior" ? "senior" : perfil?.nivel === "Pleno" ? "pleno" : "junior",
   );
   // Resposta do "Salvar" por área e nível
+  // Vindo de "Falta aprender X" no perfil: abre a área e o nível da vaga e põe a etapa que ensina X em evidência
+  const [destaque, setDestaque] = useState<string | undefined>();
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const a = p.get("area"), n = p.get("nivel"), f = p.get("ferramenta");
+    if (!a || !Object.hasOwn(AREAS, a)) return;
+    // Estado que depende do endereço, só conhecido depois que a página abre no navegador
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setArea(a as Area);
+    if (n && Object.hasOwn(NIVEIS_DE_TRILHA, n)) setNivel(n as Nivel);
+    if (f) setDestaque(f);
+    setTimeout(() => document.querySelector("[data-destaque]")?.scrollIntoView({ block: "center", behavior: "smooth" }), 400);
+  }, []);
   const [avisos, setAvisos] = useState<Record<string, string>>({});
   const [salvando, iniciar] = useTransition();
 
@@ -121,7 +134,7 @@ export function TrilhasDaSemana({
               )}
             </p>
           </div>
-          <Roadmap contagem={contagem} trilha={trilha} meta={`vaga ${NIVEIS_DE_TRILHA[nivelVisivel].rotulo} em ${AREAS[area]}`} />
+          <Roadmap contagem={contagem} destaque={destaque} trilha={trilha} meta={`vaga ${NIVEIS_DE_TRILHA[nivelVisivel].rotulo} em ${AREAS[area]}`} />
         </>
       )}
 
