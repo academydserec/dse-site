@@ -14,6 +14,7 @@ import {
   FOTOS_DATA_TALKS,
   FUNDADORES,
 } from "@/lib/conteudo";
+import { RECURSOS } from "@/lib/recursos";
 
 export const metadata: Metadata = { title: "Somos a DSE" };
 
@@ -27,12 +28,14 @@ export default function Inicio() {
     <>
       <Abertura />
       <Topo corDaOnda="text-white">
-        <Link
-          className="rounded-3xl bg-white/12 px-4.5 py-2.5 text-sm text-white no-underline focus-visible:outline-white"
-          href="/eventos/call4papers"
-        >
-          Call4Papers {nomeDaChamada} · envie o seu trabalho
-        </Link>
+        {RECURSOS.call4papers && (
+          <Link
+            className="rounded-3xl bg-white/12 px-4.5 py-2.5 text-sm text-white no-underline focus-visible:outline-white"
+            href="/eventos/call4papers"
+          >
+            Call4Papers {nomeDaChamada} · envie o seu trabalho
+          </Link>
+        )}
         <h1 className="max-w-180 text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-[1.12]">
           Do primeiro passo à liderança em dados
         </h1>
@@ -144,40 +147,42 @@ export default function Inicio() {
 
       <Onda className="bg-white text-fundo" invertida />
 
-      <section id="eventos" className="mx-auto flex max-w-225 scroll-mt-4 flex-col gap-8 px-6 pb-16 pt-10">
+      <section id="eventos" className="mx-auto flex max-w-225 scroll-mt-4 flex-col gap-8 px-6 pb-16 pt-4 sm:pt-8">
         <h2 className="text-center text-[2.125rem] font-bold">Eventos</h2>
 
-        <Aparecer atraso={0}>
-        <div className="lift flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
-          <div className="anel-pulsante flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave">
-            <Image
-              className="h-auto w-16"
-              src={logoDaChamada.src}
-              alt={logoDaChamada.alt}
-              width={logoDaChamada.largura}
-              height={logoDaChamada.altura}
-            />
+        {RECURSOS.call4papers && (
+          <Aparecer atraso={0}>
+          <div className="lift flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
+            <div className="anel-pulsante flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave">
+              <Image
+                className="h-auto w-16"
+                src={logoDaChamada.src}
+                alt={logoDaChamada.alt}
+                width={logoDaChamada.largura}
+                height={logoDaChamada.altura}
+              />
+            </div>
+            <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-2.5">
+              <p className="rounded-full bg-azul-suave px-3.5 py-1 text-[0.8125rem] font-semibold text-azul">
+                Chamada de trabalhos
+              </p>
+              <h3 className="text-2xl font-bold leading-snug">Call4Papers {nomeDaChamada}</h3>
+              <p className="text-texto-secundario">
+                Envie o seu trabalho para o {nomeDaChamada}: por extenso ou como link para um documento.
+              </p>
+              <Suspense fallback={<p className="text-texto-secundario">Carregando...</p>}>
+                <SituacaoDaChamada />
+              </Suspense>
+              <Link
+                className="mt-2 inline-block rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
+                href="/eventos/call4papers"
+              >
+                Ver a chamada
+              </Link>
+            </div>
           </div>
-          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-2.5">
-            <p className="rounded-full bg-azul-suave px-3.5 py-1 text-[0.8125rem] font-semibold text-azul">
-              Chamada de trabalhos
-            </p>
-            <h3 className="text-2xl font-bold leading-snug">Call4Papers {nomeDaChamada}</h3>
-            <p className="text-texto-secundario">
-              Envie o seu trabalho para o {nomeDaChamada}: por extenso ou como link para um documento.
-            </p>
-            <Suspense fallback={<p className="text-texto-secundario">Carregando...</p>}>
-              <SituacaoDaChamada />
-            </Suspense>
-            <Link
-              className="mt-2 inline-block rounded-full bg-azul px-7 py-3 font-semibold text-white no-underline"
-              href="/eventos/call4papers"
-            >
-              Ver a chamada
-            </Link>
-          </div>
-        </div>
-        </Aparecer>
+          </Aparecer>
+        )}
 
         <Aparecer atraso={130}>
         <div className="lift flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
