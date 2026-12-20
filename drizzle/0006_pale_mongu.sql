@@ -1,0 +1,1 @@
+ALTER TYPE "public"."finalidade_consentimento" ADD VALUE 'resumo_semanal';

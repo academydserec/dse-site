@@ -122,6 +122,15 @@ dos parceiros em `public/parceiros/`.
   lista vê "página não encontrada", e cada ação confere de novo no servidor. Sem a variável, ninguém acessa.
 - O CSV neutraliza células que o Excel executaria como fórmula; os textos enviados pelas pessoas são exibidos como texto puro.
 
+### Resumo semanal de vagas por e-mail
+
+- No perfil (`/conta`), quem quiser liga o **resumo semanal**: toda segunda, às 10h de Recife, recebe até 5 vagas com
+  o maior match com o seu perfil (mínimo de 40%). O aceite fica registrado (finalidade `resumo_semanal`).
+- Todo e-mail traz um link de **cancelamento de um clique** (assinado, também aceito por POST) e o cabeçalho
+  `List-Unsubscribe`. Cada pessoa recebe no máximo um por cinco dias e só se houver vaga com match suficiente.
+- Quem envia é uma rotina agendada da Vercel (`vercel.json`, `/api/cron/resumo`), protegida por `CRON_SECRET`; usa o
+  mesmo SMTP do formulário de parcerias, com no máximo 200 envios por execução.
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`

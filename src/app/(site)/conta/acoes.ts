@@ -9,6 +9,7 @@ import { vagaSalva } from "@/db/schema";
 import { usuarioAtual } from "@/lib/conta/atual";
 import { cookieDeSessao, opcoesDoCookie } from "@/lib/conta/cookies";
 import { lerPerfilProfissional } from "@/lib/conta/match";
+import { assinar as assinarResumo, cancelar as cancelarResumo } from "@/lib/resumo/banco";
 import { nivelDaTrilha } from "@/lib/conta/progresso";
 import { alternarVagaSalva, atualizarTrilha, excluirTrilha, listarTrilhas, marcarEtapa, marcarTopico, removerVagaSalva, salvarRepositorio, salvarTrilha } from "@/lib/conta/salvos";
 import { encerrarSessao } from "@/lib/conta/sessao";
@@ -181,5 +182,20 @@ export async function salvarRoadmap(area: string, nivel: string): Promise<{ salv
     return { salvo: true };
   } catch {
     return { erro: "Não foi possível salvar agora. Tente novamente." };
+  }
+}
+
+/** Liga ou desliga o resumo semanal de vagas por e-mail (o aceite fica registrado). */
+export async function alterarResumoSemanal(ativar: boolean): Promise<{ ativo: boolean } | { erro: string }> {
+  const pessoa = await usuarioAtual();
+  if (!pessoa) return { erro: SEM_CONTA };
+  try {
+    const db = getDb();
+    if (ativar === true) await assinarResumo(db, pessoa.email);
+    else await cancelarResumo(db, pessoa.email);
+    revalidatePath("/conta");
+    return { ativo: ativar === true };
+  } catch {
+    return { erro: FALHOU };
   }
 }

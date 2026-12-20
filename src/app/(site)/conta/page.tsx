@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { excluirMeuPerfil, sair } from "@/app/(site)/conta/acoes";
 import { Cartao } from "@/components/cartao";
 import { FormularioDePerfil } from "@/components/conta/formulario-de-perfil";
+import { ResumoSemanal } from "@/components/conta/resumo-semanal";
 import { Portfolio } from "@/components/conta/portfolio";
 import { TrilhasSalvas } from "@/components/conta/trilhas-salvas";
 import { VagaSalva } from "@/components/conta/vaga-salva";
@@ -12,6 +13,7 @@ import { getDb } from "@/db";
 import { usuarioAtual } from "@/lib/conta/atual";
 import { calcularMatch } from "@/lib/conta/match";
 import { listarTrilhas, listarVagasSalvas } from "@/lib/conta/salvos";
+import { estaAssinando } from "@/lib/resumo/banco";
 import { RECURSOS } from "@/lib/recursos";
 
 export const metadata: Metadata = { title: "Meu perfil", robots: { index: false } };
@@ -23,6 +25,7 @@ async function Perfil() {
   const db = getDb();
   const [vagas, trilhas] = await Promise.all([listarVagasSalvas(db, pessoa.id), listarTrilhas(db, pessoa.id)]);
   const perfil = { nivel: pessoa.nivel, stacks: pessoa.stacks };
+  const assinando = await estaAssinando(db, pessoa.email);
   // As vagas com melhor match aparecem primeiro
   const ordenadas = [...vagas].sort(
     (a, b) => (calcularMatch(perfil, b).percentual ?? -1) - (calcularMatch(perfil, a).percentual ?? -1),
@@ -81,6 +84,13 @@ async function Perfil() {
           Meu portfólio
         </h2>
         <Portfolio trilhas={trilhas} />
+      </section>
+
+      <section className="flex flex-col gap-3" aria-labelledby="emails">
+        <h2 id="emails" className="text-[1.75rem] font-bold">
+          E-mails
+        </h2>
+        <ResumoSemanal ativoInicial={assinando} perfilPreenchido={Boolean(pessoa.nivel) || pessoa.stacks.length > 0} />
       </section>
 
       <section className="flex flex-col gap-3 rounded-3xl bg-azul-suave p-6" aria-labelledby="dados">
