@@ -1,9 +1,12 @@
 name: Deploy na Vercel
 
-# Publica em produção a cada alteração na main, sem depender da integração Git da Vercel.
+# Publica em produção depois que a CI passa na main (ou quando alguém dispara à mão, como faz a rotina semanal).
+# Em seguida confere o site publicado e, se algo estiver errado, volta para a versão anterior.
 # Precisa do segredo VERCEL_TOKEN (token da conta da Vercel dona do projeto).
 on:
-  push:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -16,12 +19,16 @@ permissions:
 
 jobs:
   deploy:
+    # Só publica se a CI da main passou (o disparo manual não depende dela)
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       # Identificam o projeto dse-site na Vercel (não são segredos)
       VERCEL_ORG_ID: team_VdBjJkGLoW6GmpVxzI3JEzco
       VERCEL_PROJECT_ID: prj_MfYZn6XPP03RdKnoL0Txk6zJXRjB
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      ENDERECO_DO_SITE: https://dse-community-site.vercel.app
     steps:
       - name: Conferir o segredo
         run: |
@@ -30,8 +37,27 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v7
+        with:
+          # No disparo pela CI, publica exatamente o commit que ela aprovou
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - name: Publicar em produção
         run: npx --yes vercel@69 deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Conferir o site publicado
+        id: conferir
+        run: node scripts/verificar-site.mjs "$ENDERECO_DO_SITE"
+      - name: Voltar para a versão anterior (a conferência falhou)
+        if: failure() && steps.conferir.outcome == 'failure'
+        run: |
+          echo "::error::O site publicado não passou na conferência. Voltando para a versão anterior."
+          npx --yes vercel@69 rollback --yes --token "$VERCEL_TOKEN"
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "### Deploy"
+            echo "- Commit: \`${{ github.event.workflow_run.head_sha || github.sha }}\`"
+            echo "- Conferência do site: **${{ steps.conferir.outcome }}**"
+          } >> "$GITHUB_STEP_SUMMARY"

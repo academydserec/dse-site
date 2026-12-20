@@ -1,11 +1,14 @@
 # dse-site
 
+[![CI](https://github.com/academydserec/dse-site/actions/workflows/ci.yml/badge.svg)](https://github.com/academydserec/dse-site/actions/workflows/ci.yml)
+[![Segurança](https://github.com/academydserec/dse-site/actions/workflows/seguranca.yml/badge.svg)](https://github.com/academydserec/dse-site/actions/workflows/seguranca.yml)
+
 Site da **DSE — Data Science Engineering Community**, comunidade de dados de Recife.
 
 No ar: <https://dse-community-site.vercel.app>
 
 - **Somos a DSE:** propósito, manifesto e founders.
-- **Eventos:** o **Call4Papers do PGDay Recife 2027** em destaque (submissões até 15/01/2027) e as edições passadas.
+- **Eventos:** o próximo evento (quando houver) e as edições passadas. O Call4Papers do PGDay está desligado por enquanto.
 - **Parceiros:** comunidades e empresas parceiras, com um formulário para quem quer ser parceiro.
 
 ## Tecnologias
@@ -224,6 +227,28 @@ Veja o `.env.example`. `npm run setup:env` cria o `.env` de desenvolvimento.
 Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
 [`docs/producao-call4papers.md`](docs/producao-call4papers.md); decisões em
 [`docs/arquitetura.md`](docs/arquitetura.md).
+
+## Pipeline (CI/CD)
+
+```
+pull request ─► CI ─────────────────────► lint · tipos · testes com cobertura (piso 85%) · migrações em dia · migração
+              │                              em banco descartável · build
+              └► Segurança ───────────────► gitleaks (segredos no histórico) · CodeQL · revisão de dependências
+push na main ─► CI ─(verde)─► Deploy ─────► publica na Vercel ─► confere o site (12 verificações) ─► volta para a
+                                             versão anterior se a conferência falhar
+segunda ─────► Atualização semanal ───────► vagas direto na main · roadmaps em PR para revisão
+segunda ─────► Dependabot ────────────────► PRs de atualização (dependências e ações), agrupados
+```
+
+- **O deploy só sai depois da CI verde** e publica exatamente o commit que ela aprovou (`.github/workflows/deploy.yml`).
+- **Conferência depois do deploy:** `scripts/verificar-site.mjs` testa páginas, conteúdo e cabeçalhos de segurança; se
+  falhar, o deploy faz `vercel rollback`. Dá para rodar à mão: `node scripts/verificar-site.mjs <endereço>`.
+- **Cobertura:** `npm run test:cobertura` (a CI mostra o resumo na execução e falha se cair abaixo do piso).
+- **Segurança:** `.github/workflows/seguranca.yml`. Ligue também, em *Settings > Code security*, a **varredura de
+  segredos** e a **proteção contra envio de segredos** (push protection), os **alertas do Dependabot** e, se quiser, a
+  **proteção da `main`** (exigir CI verde). Atenção: a proteção da `main` bloquearia o envio direto que a rotina
+  semanal faz das vagas; ela teria de ser adaptada.
+- `.github/CODEOWNERS` define quem revisa cada parte; `.github/dependabot.yml`, as atualizações automáticas.
 
 ## Fluxo de trabalho
 
