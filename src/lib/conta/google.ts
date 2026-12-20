@@ -168,6 +168,6 @@ export function lerIdToken(
 
 /** Só volta para páginas da Academy e do perfil: nunca para endereços de fora. */
 export function caminhoSeguro(valor: string | null | undefined, padrao = "/academy") {
-  if (!valor || !/^\/(academy|conta)(?:[/?#][^\\]*)?$/.test(valor) || valor.includes("//")) return padrao;
+  if (!valor || !/^\/(academy|conta|admin)(?:[/?#][^\\]*)?$/.test(valor) || valor.includes("//")) return padrao;
   return valor;
 }

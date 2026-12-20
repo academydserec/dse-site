@@ -4,5 +4,5 @@ export const RECURSOS = {
   // Chamada de trabalhos do PGDay: desligada por enquanto (a página some e o envio é recusado)
   call4papers: false,
   academy: true,
-  admin: false,
+  admin: true,
 } as const;
