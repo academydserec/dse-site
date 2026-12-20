@@ -56,6 +56,7 @@ export const finalidadeConsentimento = pgEnum("finalidade_consentimento", [
   "acesso_ao_texto",
   "novidades_por_email",
   "perfil_academy",
+  "resumo_semanal",
 ]);
 export const origemConsentimento = pgEnum("origem_consentimento", [
   "spotlight",

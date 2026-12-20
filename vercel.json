@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": [
     "iad1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/resumo",
+      "schedule": "0 13 * * 1"
+    }
   ]
 }
