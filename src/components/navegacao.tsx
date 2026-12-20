@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { RECURSOS } from "@/lib/recursos";
 
 const itens = [
   { href: "/#comunidade", rotulo: "Somos a DSE" },
@@ -56,13 +57,15 @@ export function Navegacao() {
             </li>
           ))}
         </ul>
-        <Link
-          className="block rounded-full bg-azul-claro px-6 py-3 text-center font-semibold text-marinho no-underline focus-visible:outline-white"
-          href="/eventos/call4papers"
-          onClick={() => setAberto(false)}
-        >
-          Call4Papers
-        </Link>
+        {RECURSOS.call4papers && (
+          <Link
+            className="block rounded-full bg-azul-claro px-6 py-3 text-center font-semibold text-marinho no-underline focus-visible:outline-white"
+            href="/eventos/call4papers"
+            onClick={() => setAberto(false)}
+          >
+            Call4Papers
+          </Link>
+        )}
       </nav>
     </>
   );

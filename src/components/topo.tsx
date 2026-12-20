@@ -10,7 +10,7 @@ export function Topo({
   return (
     <div className="fundo-marca text-white">
       <Cabecalho />
-      <section className="mx-auto flex max-w-280 flex-col items-start gap-6 px-5 pb-6 pt-8 sm:px-6 sm:pt-10">
+      <section className="mx-auto flex max-w-280 flex-col items-start gap-6 px-5 pb-16 pt-8 sm:px-6 sm:pt-10">
         {children}
       </section>
       <div className="relative">

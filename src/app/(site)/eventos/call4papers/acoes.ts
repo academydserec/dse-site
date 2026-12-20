@@ -9,6 +9,7 @@ import { type Erros, validarSubmissao } from "@/lib/call4papers/validacao";
 import { lerSegredoAltcha } from "@/lib/env";
 import { mensagemDeDominio } from "@/lib/dominio-de-email";
 import { ipDoCliente, permitirAcesso } from "@/lib/limite";
+import { RECURSOS } from "@/lib/recursos";
 
 export type Estado =
   | { situacao: "inicial" }
@@ -18,6 +19,7 @@ export type Estado =
 const erro = (mensagem: string, erros?: Erros): Estado => ({ situacao: "erro", mensagem, erros });
 
 export async function enviarSubmissao(_anterior: Estado, dados: FormData): Promise<Estado> {
+  if (!RECURSOS.call4papers) return erro("As submissões não estão abertas no momento.");
   // O servidor decide qual chamada vale e se está aberta: o formulário não escolhe
   const chamada = buscarChamada(CHAMADA_ATUAL);
   if (!chamada || !chamadaAberta(chamada)) {

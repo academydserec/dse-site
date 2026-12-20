@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Suspense } from "react";
 import { Aparecer } from "@/components/aparecer";
@@ -7,6 +8,7 @@ import { FormularioCall4Papers } from "@/components/formulario-call4papers";
 import { SituacaoDaChamada } from "@/components/situacao-da-chamada";
 import { Topo } from "@/components/topo";
 import { CHAMADA_ATUAL, CHAMADAS } from "@/lib/chamadas";
+import { RECURSOS } from "@/lib/recursos";
 
 export const metadata: Metadata = { title: "Call4Papers" };
 
@@ -34,6 +36,7 @@ const PASSOS = [
 ];
 
 export default function Call4Papers() {
+  if (!RECURSOS.call4papers) notFound();
   return (
     <>
       <Topo>
