@@ -139,6 +139,13 @@ dos parceiros em `public/parceiros/`.
   como "próximo evento" na página inicial e passa para "edições passadas" quando acaba. Sem evento futuro, a inicial
   não mostra nada e `/eventos` leva ao Spotlight.
 
+### A DSE em números
+
+- Seção na página inicial e página `/impacto` com totais agregados e anônimos: eventos, vagas da semana, roadmaps, pessoas com
+  perfil, trilhas seguidas, etapas concluídas, projetos registrados, vagas salvas e propostas de palestra.
+- Só contagens (`src/lib/impacto/impacto.ts`); contagens de 1 a 4 aparecem como "menos de 5" para não apontar ninguém.
+  Atualizado de hora em hora; se o banco estiver fora do ar, a seção mostra só o que não depende dele.
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`

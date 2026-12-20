@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Abertura } from "@/components/abertura";
 import { Aparecer } from "@/components/aparecer";
 import { EventosPassados, ProximosEventos } from "@/components/eventos/cartoes";
+import { NumerosDaDse } from "@/components/impacto/numeros";
 import { Onda } from "@/components/onda";
 import { SituacaoDaChamada } from "@/components/situacao-da-chamada";
 import { Topo } from "@/components/topo";
@@ -310,6 +311,15 @@ export default function Inicio() {
             Seja parceiro
           </Link>
         </div>
+      </section>
+      <section id="numeros" className="mx-auto flex max-w-225 scroll-mt-4 flex-col gap-6 px-6 pb-16">
+        <h2 className="text-center text-[2.125rem] font-bold">A DSE em números</h2>
+        <Suspense fallback={null}>
+          <NumerosDaDse />
+        </Suspense>
+        <p className="text-center">
+          <Link href="/impacto">Ver como contamos</Link>
+        </p>
       </section>
     </>
   );
