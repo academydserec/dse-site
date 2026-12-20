@@ -135,6 +135,15 @@ export async function salvarRepositorio(db: Banco, usuarioId: string, id: string
   return p ? p.repositorios : null;
 }
 
+/** Tira do portfólio um projeto de uma versão anterior da trilha (o link guardado em "outrosRepositorios"). */
+export async function removerOutroRepositorio(db: Banco, usuarioId: string, id: string, link: string) {
+  const p = await alterarTrilha(db, usuarioId, id, (c, atual) => ({
+    ...c,
+    outrosRepositorios: atual.outrosRepositorios.filter((l) => l !== link),
+  }));
+  return p ? p.outrosRepositorios : null;
+}
+
 /** Troca a cópia pela versão publicada, levando o progresso. */
 export async function atualizarTrilha(db: Banco, usuarioId: string, id: string, publicada: Trilha) {
   return alterarTrilha(db, usuarioId, id, (c, atual) => {
