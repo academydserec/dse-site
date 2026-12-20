@@ -57,9 +57,9 @@ jobs:
 
   dependencias:
     name: Revisão de dependências em PRs
-    if: github.event_name == 'pull_request'
-    # Precisa do "Dependency graph" ligado em Settings > Code security; enquanto estiver desligado, não bloqueia o PR
-    continue-on-error: true
+    # Precisa do "Dependency graph" ligado em Settings > Code security. Depois de ligar, crie a variável de repositório
+    # DEPENDENCY_GRAPH com o valor true (Settings > Secrets and variables > Actions > Variables); até lá, fica pulada.
+    if: github.event_name == 'pull_request' && vars.DEPENDENCY_GRAPH == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

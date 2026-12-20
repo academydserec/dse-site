@@ -245,7 +245,7 @@ segunda ─────► Dependabot ──────────────
   falhar, o deploy faz `vercel rollback`. Dá para rodar à mão: `node scripts/verificar-site.mjs <endereço>`.
 - **Cobertura:** `npm run test:cobertura` (a CI mostra o resumo na execução e falha se cair abaixo do piso).
 - **Segurança:** `.github/workflows/seguranca.yml`. Ligue também, em *Settings > Code security*, o **Dependency graph** (a revisão de dependências em PRs só funciona
-  com ele), a **varredura de
+  com ele; depois crie a variável `DEPENDENCY_GRAPH=true` em *Actions > Variables*), a **varredura de
   segredos** e a **proteção contra envio de segredos** (push protection), os **alertas do Dependabot** e, se quiser, a
   **proteção da `main`** (exigir CI verde). Atenção: a proteção da `main` bloquearia o envio direto que a rotina
   semanal faz das vagas; ela teria de ser adaptada.
