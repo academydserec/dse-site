@@ -146,6 +146,14 @@ dos parceiros em `public/parceiros/`.
 - Só contagens (`src/lib/impacto/impacto.ts`); contagens de 1 a 4 aparecem como "menos de 5" para não apontar ninguém.
   Atualizado de hora em hora; se o banco estiver fora do ar, a seção mostra só o que não depende dele.
 
+### Compartilhar nas redes
+
+- Prévia (imagem, título e descrição) quando o site é colado no LinkedIn, WhatsApp, X e outros: `src/app/opengraph-image.tsx`
+  e as etiquetas do `layout.tsx`. Usa `SITE_URL` como endereço público.
+- Botões de compartilhar (LinkedIn, WhatsApp, X e copiar link, sem rastreadores) nos roadmaps (o link abre a mesma área e
+  nível) e nas páginas de evento.
+- `/sitemap.xml` e `/robots.txt`: o mapa lista só as páginas públicas; perfil, administração e rotinas ficam fora.
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`

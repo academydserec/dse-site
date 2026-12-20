@@ -10,6 +10,7 @@ import { Cartao } from "@/components/cartao";
 import { Topo } from "@/components/topo";
 import { LINKS_DA_COMUNIDADE } from "@/lib/conteudo";
 import { RECURSOS } from "@/lib/recursos";
+import { URL_DO_SITE } from "@/lib/site";
 import { lerSemanal } from "@/lib/semanal/ler";
 
 export const metadata: Metadata = {
@@ -83,8 +84,8 @@ export default function Academy() {
           </p>
           {temTrilhas ? (
             <Cartao className="border-t-[6px] border-azul">
-              <Suspense fallback={<TrilhasDaSemana trilhas={trilhas} demanda={demanda} projetos={projetos} contagem={contagem} />}>
-                <TrilhasComConta trilhas={trilhas} demanda={demanda} projetos={projetos} contagem={contagem} />
+              <Suspense fallback={<TrilhasDaSemana trilhas={trilhas} demanda={demanda} projetos={projetos} contagem={contagem} urlDoSite={URL_DO_SITE} />}>
+                <TrilhasComConta trilhas={trilhas} demanda={demanda} projetos={projetos} contagem={contagem} urlDoSite={URL_DO_SITE} />
               </Suspense>
               {geradoEm && (
                 <p className="text-sm text-texto-secundario">
