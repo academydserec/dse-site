@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Abertura } from "@/components/abertura";
 import { Aparecer } from "@/components/aparecer";
+import { EventosPassados, ProximosEventos } from "@/components/eventos/cartoes";
 import { Onda } from "@/components/onda";
 import { SituacaoDaChamada } from "@/components/situacao-da-chamada";
 import { Topo } from "@/components/topo";
@@ -184,6 +185,10 @@ export default function Inicio() {
           </Aparecer>
         )}
 
+        <Suspense fallback={null}>
+          <ProximosEventos />
+        </Suspense>
+
         <Aparecer atraso={130}>
         <div className="lift flex flex-wrap items-center gap-7 rounded-[2.5rem] bg-white p-8 shadow-cartao">
           <div className="anel-pulsante flex size-28 shrink-0 items-center justify-center rounded-full bg-azul-suave text-azul">
@@ -210,68 +215,13 @@ export default function Inicio() {
         </div>
         </Aparecer>
 
-        <Aparecer atraso={260}>
-        <div className="flex flex-wrap items-center gap-7 px-8">
-          <div className="flex w-28 shrink-0 justify-center">
-            <div className="flex size-18 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#6c769e] leading-tight">
-              <span className="text-xl font-semibold">28</span>
-              <span className="text-xs">nov</span>
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-1.5">
-            <p className="text-sm font-semibold text-texto-secundario">
-              Edição passada · 28 nov 2026 · presencial
-            </p>
-            <h3 className="text-[1.3125rem] font-bold">
-              IA na Prática: do zero ao seu primeiro assistente inteligente
-            </h3>
-            <p className="text-texto-secundario">OCCA – Hub de Inovação, Olinda/PE</p>
-            <a
-              className={`${botaoContorno} mt-1`}
-              href="https://www.even3.com.br/ia-na-pratica-do-zero-ao-seu-primeiro-assistente-inteligente-798511/"
-              rel="noopener noreferrer"
-            >
-              Ver página na Even3
-            </a>
-          </div>
-        </div>
-        </Aparecer>
+        <Suspense fallback={null}>
+          <EventosPassados atrasoInicial={260} />
+        </Suspense>
 
-        <Aparecer atraso={390}>
-        <div className="flex flex-wrap items-center gap-7 px-8">
-          <div className="flex w-28 shrink-0 justify-center">
-            <div className="flex size-18 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#6c769e] leading-tight">
-              <span className="text-xl font-semibold">22</span>
-              <span className="text-xs">ago</span>
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_20rem] flex-col items-start gap-1.5">
-            <p className="text-sm font-semibold text-texto-secundario">
-              Edição passada · 22 ago 2026
-            </p>
-            <h3 className="text-[1.3125rem] font-bold">DSE Data Talks</h3>
-            <p className="text-texto-secundario">
-              Palestras e painéis sobre dados, analytics e IA, em Recife.
-            </p>
-            <div className="mt-1 flex flex-wrap gap-2">
-              <a
-                className={botaoContorno}
-                href="https://drive.google.com/drive/folders/1aKUwsI6tQmDqE8Kov_8q7qozL_V84bj7?usp=sharing"
-                rel="noopener noreferrer"
-              >
-                Ver todas as fotos
-              </a>
-              <a
-                className={botaoContorno}
-                href="https://www.sympla.com.br/evento/dse-data-talks/3446996"
-                rel="noopener noreferrer"
-              >
-                Ver evento no Sympla
-              </a>
-            </div>
-          </div>
-        </div>
-        </Aparecer>
+        <p className="text-center">
+          <Link href="/eventos">Ver todos os eventos</Link>
+        </p>
 
         <div className="flex flex-col gap-2">
           <Aparecer className="overflow-hidden rounded-[1.75rem] shadow-cartao">
