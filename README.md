@@ -233,7 +233,7 @@ Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
 ```
 pull request ─► CI ─────────────────────► lint · tipos · testes com cobertura (piso 85%) · migrações em dia · migração
               │                              em banco descartável · build
-              └► Segurança ───────────────► gitleaks (segredos no histórico) · CodeQL · revisão de dependências
+              └► Segurança ───────────────► gitleaks (segredos no histórico) · CodeQL · npm audit · revisão de dependências
 push na main ─► CI ─(verde)─► Deploy ─────► publica na Vercel ─► confere o site (12 verificações) ─► volta para a
                                              versão anterior se a conferência falhar
 segunda ─────► Atualização semanal ───────► vagas direto na main · roadmaps em PR para revisão
@@ -244,7 +244,8 @@ segunda ─────► Dependabot ──────────────
 - **Conferência depois do deploy:** `scripts/verificar-site.mjs` testa páginas, conteúdo e cabeçalhos de segurança; se
   falhar, o deploy faz `vercel rollback`. Dá para rodar à mão: `node scripts/verificar-site.mjs <endereço>`.
 - **Cobertura:** `npm run test:cobertura` (a CI mostra o resumo na execução e falha se cair abaixo do piso).
-- **Segurança:** `.github/workflows/seguranca.yml`. Ligue também, em *Settings > Code security*, a **varredura de
+- **Segurança:** `.github/workflows/seguranca.yml`. Ligue também, em *Settings > Code security*, o **Dependency graph** (a revisão de dependências em PRs só funciona
+  com ele), a **varredura de
   segredos** e a **proteção contra envio de segredos** (push protection), os **alertas do Dependabot** e, se quiser, a
   **proteção da `main`** (exigir CI verde). Atenção: a proteção da `main` bloquearia o envio direto que a rotina
   semanal faz das vagas; ela teria de ser adaptada.

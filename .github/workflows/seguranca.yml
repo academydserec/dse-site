@@ -42,9 +42,24 @@ jobs:
         with:
           category: "/language:javascript-typescript"
 
+  auditoria:
+    name: Auditoria de dependências (npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Falha se alguma dependência de produção tiver vulnerabilidade de gravidade alta ou crítica
+      - run: npm audit --omit=dev --audit-level=high
+
   dependencias:
-    name: Revisão de dependências
+    name: Revisão de dependências em PRs
     if: github.event_name == 'pull_request'
+    # Precisa do "Dependency graph" ligado em Settings > Code security; enquanto estiver desligado, não bloqueia o PR
+    continue-on-error: true
     runs-on: ubuntu-latest
     permissions:
       contents: read
