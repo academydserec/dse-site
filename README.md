@@ -114,6 +114,14 @@ dos parceiros em `public/parceiros/`.
   um roadmap marcando tópicos e etapas, com portfólio de repositórios (`/conta`). Variáveis: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SITE_URL`; sem elas só o
   login fica indisponível. Detalhes e proteções em [docs/academy.md](docs/academy.md).
 
+### Administração
+
+- `/admin` (noindex, sem cache): resumo, lista com busca e filtro por status, detalhe, mudança de status e exportação em
+  CSV das **propostas do Spotlight** e das **submissões do Call4Papers**.
+- Acesso por **login Google** de quem estiver em `ADMIN_EMAILS` (e-mails separados por vírgula). Quem não estiver na
+  lista vê "página não encontrada", e cada ação confere de novo no servidor. Sem a variável, ninguém acessa.
+- O CSV neutraliza células que o Excel executaria como fórmula; os textos enviados pelas pessoas são exibidos como texto puro.
+
 ### Parcerias
 
 - `/parcerias` recebe pedidos de parceria e envia um e-mail aos endereços de `CONTATO_PARCERIA`
