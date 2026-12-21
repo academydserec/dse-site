@@ -1,7 +1,406 @@
 {
-  "geradoEm": "2026-12-16T01:13:28.234Z",
+  "geradoEm": "2026-12-21T20:26:10.135Z",
   "fonte": "Portal Gupy",
   "vagas": [
+    {
+      "id": 13061927,
+      "titulo": "Pessoa Engenheira de Dados Pleno - Vaga exclusiva para pessoas com deficiência | Data & AI",
+      "empresa": "Globo",
+      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Airflow",
+        "Spark"
+      ],
+      "url": "https://globo.gupy.io/job/eyJqb2JJZCI6MTMwNjE5MjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T18:00:38.862Z"
+    },
+    {
+      "id": 13061369,
+      "titulo": "Analista de Inteligência de Dados Sr - Randon Unidade - Araraquara",
+      "empresa": "Randoncorp",
+      "local": "Presencial, Araraquara/São Paulo",
+      "nivel": "Sênior",
+      "stack": [],
+      "url": "https://randoncorp.gupy.io/job/eyJqb2JJZCI6MTMwNjEzNjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T17:15:44.697Z"
+    },
+    {
+      "id": 13061084,
+      "titulo": "Banco de Talentos 13061084 - Engenheiro de Dados - Governança e Qualidade de Dados",
+      "empresa": "MTP Métodos e Tecnologia – Brasil",
+      "local": "Remoto",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "Databricks"
+      ],
+      "url": "https://mtpbrasil.gupy.io/job/eyJqb2JJZCI6MTMwNjEwODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T16:30:01.553Z"
+    },
+    {
+      "id": 13060730,
+      "titulo": "Banco de Talentos - 13060730 - Engenheiro de Dados Pleno",
+      "empresa": "MTP Métodos e Tecnologia – Brasil",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Spark"
+      ],
+      "url": "https://mtpbrasil.gupy.io/job/eyJqb2JJZCI6MTMwNjA3MzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T15:24:38.717Z"
+    },
+    {
+      "id": 13060723,
+      "titulo": "Banco de Talentos - 13060723 - Engenheiro de Dados Pleno",
+      "empresa": "MTP Métodos e Tecnologia – Brasil",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Spark"
+      ],
+      "url": "https://mtpbrasil.gupy.io/job/eyJqb2JJZCI6MTMwNjA3MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T15:23:00.484Z"
+    },
+    {
+      "id": 13060666,
+      "titulo": "Banco de Talentos - 13060666 - Engenheiro de Dados Pleno",
+      "empresa": "MTP Métodos e Tecnologia – Brasil",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Spark"
+      ],
+      "url": "https://mtpbrasil.gupy.io/job/eyJqb2JJZCI6MTMwNjA2NjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T15:19:58.772Z"
+    },
+    {
+      "id": 13026537,
+      "titulo": "Analista de Inteligência de Dados Sênior (Controladoria) - Racon Consórcios | Rands",
+      "empresa": "Randoncorp",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Databricks"
+      ],
+      "url": "https://randoncorp.gupy.io/job/eyJqb2JJZCI6MTMwMjY1MzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T13:38:08.624Z"
+    },
+    {
+      "id": 13027152,
+      "titulo": "Analista de Machine Learning/IA/LLM",
+      "empresa": "Instituto de Pesquisas ELDORADO",
+      "local": "Híbrido, Manaus/Amazonas",
+      "nivel": "Não informado",
+      "stack": [
+        "Python",
+        "Docker",
+        "Machine Learning",
+        "MLOps"
+      ],
+      "url": "https://institutoeldorado.gupy.io/job/eyJqb2JJZCI6MTMwMjcxNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-21T13:26:18.353Z"
+    },
+    {
+      "id": 13010892,
+      "titulo": "Analista de Dados Sênior",
+      "empresa": "Itaú Unibanco",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "AWS"
+      ],
+      "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTMwMTA4OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-18T20:51:58.317Z"
+    },
+    {
+      "id": 13044487,
+      "titulo": "Analista de Experiência, dados e Processos Jr",
+      "empresa": "Unimed Grande Florianópolis",
+      "local": "Presencial, São José/Santa Catarina",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Power BI",
+        "Looker",
+        "Excel"
+      ],
+      "url": "https://unimedgrandeflorianopolis.gupy.io/job/eyJqb2JJZCI6MTMwNDQ0ODcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-18T20:42:42.153Z"
+    },
+    {
+      "id": 13014539,
+      "titulo": "Engenheiro de Dados GCP - PL/SR",
+      "empresa": "Leega Consultoria",
+      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Airflow",
+        "BigQuery"
+      ],
+      "url": "https://leega.gupy.io/job/eyJqb2JJZCI6MTMwMTQ1MzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-18T18:07:36.900Z"
+    },
+    {
+      "id": 13053936,
+      "titulo": "Pessoa Analista de Dados Pleno",
+      "empresa": "Akross",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "AWS",
+        "GCP"
+      ],
+      "url": "https://akross.gupy.io/job/eyJqb2JJZCI6MTMwNTM5MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-18T15:46:23.071Z"
+    },
+    {
+      "id": 13053312,
+      "titulo": "Analista de Dados Jr.",
+      "empresa": "Grupo Marista",
+      "local": "Híbrido, Curitiba/Paraná",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://pucpr.gupy.io/job/eyJqb2JJZCI6MTMwNTMzMTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-18T14:31:49.710Z"
+    },
+    {
+      "id": 13050036,
+      "titulo": "ANALISTA DE DADOS - HRMJ",
+      "empresa": "Instituto Social Mais Saúde",
+      "local": "Presencial, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Azure"
+      ],
+      "url": "https://institutomaissaude.gupy.io/job/eyJqb2JJZCI6MTMwNTAwMzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T20:56:58.213Z"
+    },
+    {
+      "id": 13048597,
+      "titulo": "Engenheiro de Dados Sênior (4857)",
+      "empresa": "Keep Simple",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "dbt",
+        "Databricks"
+      ],
+      "url": "https://keepsimple.gupy.io/job/eyJqb2JJZCI6MTMwNDg1OTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T19:59:52.256Z"
+    },
+    {
+      "id": 13049899,
+      "titulo": "Cientista de Dados Pl.",
+      "empresa": "PagBank",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "AWS"
+      ],
+      "url": "https://pagseguro.gupy.io/job/eyJqb2JJZCI6MTMwNDk4OTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T19:43:52.917Z"
+    },
+    {
+      "id": 12960049,
+      "titulo": "ANALISTA DE DADOS E PROCESSOS DE REGULARIZAÇÃO SÊNIOR | BELO HORIZONTE/MG",
+      "empresa": "Localiza&Co",
+      "local": "Híbrido, Belo Horizonte/Minas Gerais",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "AWS"
+      ],
+      "url": "https://localiza.gupy.io/job/eyJqb2JJZCI6MTI5NjAwNDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T19:01:14.221Z"
+    },
+    {
+      "id": 13049067,
+      "titulo": "Analista de Business Intelligence Júnior",
+      "empresa": "Encantech - Lojas Renner S.A.",
+      "local": "Híbrido, Porto Alegre/Rio Grande do Sul",
+      "nivel": "Júnior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Spark"
+      ],
+      "url": "https://encantech.gupy.io/job/eyJqb2JJZCI6MTMwNDkwNjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T18:16:55.531Z"
+    },
+    {
+      "id": 13046433,
+      "titulo": "Analista de Int. de Dados Sr.",
+      "empresa": "Porto",
+      "local": "Presencial, Barueri/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau"
+      ],
+      "url": "https://porto.gupy.io/job/eyJqb2JJZCI6MTMwNDY0MzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T17:50:15.265Z"
+    },
+    {
+      "id": 13015048,
+      "titulo": "Analista de Dados e Excelência Operacional | Pleno",
+      "empresa": "ALE Combustíveis",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Pleno",
+      "stack": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://oportunidadesale.gupy.io/job/eyJqb2JJZCI6MTMwMTUwNDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T17:39:39.819Z"
+    },
+    {
+      "id": 13045617,
+      "titulo": "Analista de Dados Sênior (Data Intelligence)",
+      "empresa": "ClickBus",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "AWS",
+        "Excel"
+      ],
+      "url": "https://clickbus.gupy.io/job/eyJqb2JJZCI6MTMwNDU2MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-17T10:59:42.082Z"
+    },
+    {
+      "id": 13043334,
+      "titulo": "Analista de Dados Júnior, Pleno ou Sênior. - Vagas Afirmativas para Pessoas com Deficiência",
+      "empresa": "Michael Page | Enterprise Solutions",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Power BI",
+        "Snowflake",
+        "ETL"
+      ],
+      "url": "https://es-michaelpagebr.gupy.io/job/eyJqb2JJZCI6MTMwNDMzMzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-16T19:27:36.966Z"
+    },
+    {
+      "id": 13030194,
+      "titulo": "Pessoa Engenheira de Dados",
+      "empresa": "BIP Brasil",
+      "local": "Híbrido, São Paulo/São Paulo",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "Python",
+        "Spark",
+        "Databricks"
+      ],
+      "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwMzAxOTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-16T19:17:15.437Z"
+    },
+    {
+      "id": 12970472,
+      "titulo": "(Banco de Talentos) Cientista de Dados Sênior (Foco: IA Generativa)",
+      "empresa": "Minerva Foods Tecnologia – Inovação que conecta, tecnologia que transforma.",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "Python",
+        "Azure",
+        "Docker",
+        "Machine Learning"
+      ],
+      "url": "https://minervatech.gupy.io/job/eyJqb2JJZCI6MTI5NzA0NzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-16T17:12:01.806Z"
+    },
+    {
+      "id": 12970383,
+      "titulo": "(Banco de Talentos) Cientista de Dados Pleno (Foco em agentes de IA/LLM)",
+      "empresa": "Minerva Foods Tecnologia – Inovação que conecta, tecnologia que transforma.",
+      "local": "Remoto",
+      "nivel": "Pleno",
+      "stack": [
+        "Python",
+        "Azure",
+        "Docker",
+        "Machine Learning"
+      ],
+      "url": "https://minervatech.gupy.io/job/eyJqb2JJZCI6MTI5NzAzODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-16T17:09:32.337Z"
+    },
+    {
+      "id": 13041265,
+      "titulo": "Engenheiro de Dados Sênior (Governança e Arquitetura de Dados)",
+      "empresa": "Leega Consultoria",
+      "local": "Remoto",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "Airflow",
+        "Databricks"
+      ],
+      "url": "https://leega.gupy.io/job/eyJqb2JJZCI6MTMwNDEyNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-16T16:41:39.741Z"
+    },
+    {
+      "id": 12970761,
+      "titulo": "AZZAS F&L | Analista de Dados e AI | Banco de Talentos",
+      "empresa": "AZZAS 2154 FASHION & LIFESTYLE",
+      "local": "Presencial, Rio de Janeiro/Rio de Janeiro",
+      "nivel": "Não informado",
+      "stack": [
+        "SQL",
+        "BigQuery",
+        "GCP"
+      ],
+      "url": "https://azzasfashion.gupy.io/job/eyJqb2JJZCI6MTI5NzA3NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-16T12:54:33.732Z"
+    },
     {
       "id": 13035973,
       "titulo": "Analista de Dados Júnior",
@@ -188,6 +587,21 @@
       "publicadaEm": "2026-12-14T14:03:44.595Z"
     },
     {
+      "id": 13024600,
+      "titulo": "CIENTISTA DE DADOS III - 839227",
+      "empresa": "Itaú - Carreiras Internas",
+      "local": "Presencial, São Paulo/São Paulo",
+      "nivel": "Sênior",
+      "stack": [
+        "SQL",
+        "Python",
+        "AWS",
+        "Azure"
+      ],
+      "url": "https://carreirasinternasitau.gupy.io/job/eyJqb2JJZCI6MTMwMjQ2MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "publicadaEm": "2026-12-11T21:44:54.723Z"
+    },
+    {
       "id": 13024069,
       "titulo": "Analista de Dados",
       "empresa": "GrupoSC Distribuidora de Medicamentos",
@@ -302,21 +716,6 @@
       "publicadaEm": "2026-12-10T18:13:34.914Z"
     },
     {
-      "id": 12955581,
-      "titulo": "Pessoa Analista de Dados Sênior de Crédito",
-      "empresa": "Caju",
-      "local": "Remoto",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Spark",
-        "dbt"
-      ],
-      "url": "https://caju.gupy.io/job/eyJqb2JJZCI6MTI5NTU1ODEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-10T18:02:50.979Z"
-    },
-    {
       "id": 12998245,
       "titulo": "Analista de Business Intelligence Pleno (BI)",
       "empresa": "Pmweb",
@@ -345,81 +744,6 @@
       ],
       "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwMTY5NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
       "publicadaEm": "2026-12-10T17:22:16.227Z"
-    },
-    {
-      "id": 13017053,
-      "titulo": "Estágio em Business Intelligence e Indicadores - Controladoria",
-      "empresa": "FGC - Fundo Garantidor de Créditos",
-      "local": "Híbrido, São Paulo/São Paulo",
-      "nivel": "Estágio",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Excel"
-      ],
-      "url": "https://vagasfgc.gupy.io/job/eyJqb2JJZCI6MTMwMTcwNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-10T17:22:06.381Z"
-    },
-    {
-      "id": 12963861,
-      "titulo": "ANALISTA DE DADOS JR - SÃO PAULO/SP - Vaga EXCLUSIVA para PESSOA COM DEFICIÊNCIA, PCD",
-      "empresa": "Itaú Unibanco",
-      "local": "Presencial, São Paulo/São Paulo",
-      "nivel": "Júnior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Spark",
-        "Databricks"
-      ],
-      "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTI5NjM4NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-10T12:46:15.545Z"
-    },
-    {
-      "id": 13014288,
-      "titulo": "Analista de Dados Sr (Rio de Janeiro/RJ)",
-      "empresa": "Conecte seu talento a projetos que impulsionam a pesquisa, a educação e a inovaç",
-      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Azure"
-      ],
-      "url": "https://rnp.gupy.io/job/eyJqb2JJZCI6MTMwMTQyODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-10T11:41:04.986Z"
-    },
-    {
-      "id": 13014185,
-      "titulo": "Analista de Dados Sr (Brasília/DF)",
-      "empresa": "Conecte seu talento a projetos que impulsionam a pesquisa, a educação e a inovaç",
-      "local": "Híbrido, Brasília/Distrito Federal",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Azure"
-      ],
-      "url": "https://rnp.gupy.io/job/eyJqb2JJZCI6MTMwMTQxODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-10T11:36:22.478Z"
-    },
-    {
-      "id": 13005971,
-      "titulo": "Cientista de Dados Pleno | Prevenção à Fraude",
-      "empresa": "Itaú Unibanco",
-      "local": "Híbrido, São Paulo/São Paulo",
-      "nivel": "Pleno",
-      "stack": [
-        "SQL",
-        "Python",
-        "Machine Learning",
-        "MLOps"
-      ],
-      "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTMwMDU5NzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-09T20:00:35.409Z"
     },
     {
       "id": 12979195,
@@ -494,16 +818,6 @@
       "publicadaEm": "2026-12-09T13:11:43.789Z"
     },
     {
-      "id": 12994546,
-      "titulo": "Analista de Dados | Cresol CSC [Presencial]",
-      "empresa": "Cresol Oficial",
-      "local": "Presencial, Francisco Beltrão/Paraná",
-      "nivel": "Não informado",
-      "stack": [],
-      "url": "https://cresolcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5OTQ1NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-09T11:43:50.678Z"
-    },
-    {
       "id": 13008352,
       "titulo": "Analista de Business Intelligence Júnior - Realize",
       "empresa": "Lojas Renner S.A.",
@@ -519,20 +833,6 @@
       "publicadaEm": "2026-12-09T11:16:34.329Z"
     },
     {
-      "id": 12990853,
-      "titulo": "Analista Sênior de Dados & Performance",
-      "empresa": "Omni&co",
-      "local": "Híbrido, São Paulo/São Paulo",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Power BI",
-        "Excel"
-      ],
-      "url": "https://vemseromni.gupy.io/job/eyJqb2JJZCI6MTI5OTA4NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-08T20:07:17.742Z"
-    },
-    {
       "id": 13005218,
       "titulo": "Engenheiro de Dados SR - Líder Técnico",
       "empresa": "ADMINISTRADOR DE REDES",
@@ -546,19 +846,6 @@
       ],
       "url": "https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTMwMDUyMTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
       "publicadaEm": "2026-12-08T18:00:46.711Z"
-    },
-    {
-      "id": 12989673,
-      "titulo": "Analista de Dados Pleno",
-      "empresa": "Compass UOL",
-      "local": "Remoto",
-      "nivel": "Pleno",
-      "stack": [
-        "Python",
-        "AWS"
-      ],
-      "url": "https://compass.gupy.io/job/eyJqb2JJZCI6MTI5ODk2NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-08T17:26:26.929Z"
     },
     {
       "id": 13003325,
@@ -589,302 +876,30 @@
       ],
       "url": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTI5MDYxOTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
       "publicadaEm": "2026-12-08T12:56:33.527Z"
-    },
-    {
-      "id": 12991692,
-      "titulo": "Machine Learning Engineer - Especialista",
-      "empresa": "TIM Brasil",
-      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
-      "nivel": "Sênior",
-      "stack": [
-        "Python",
-        "Kafka",
-        "Azure",
-        "GCP"
-      ],
-      "url": "https://vemprotime.gupy.io/job/eyJqb2JJZCI6MTI5OTE2OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T17:25:04.965Z"
-    },
-    {
-      "id": 12952052,
-      "titulo": "ANALISTA BUSINESS INTELLIGENCE JR",
-      "empresa": "Simpress",
-      "local": "Presencial, Santana de Parnaíba/São Paulo",
-      "nivel": "Júnior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI"
-      ],
-      "url": "https://simpress.gupy.io/job/eyJqb2JJZCI6MTI5NTIwNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T15:06:13.933Z"
-    },
-    {
-      "id": 12995264,
-      "titulo": "Analista de Dados de TI Pleno",
-      "empresa": "MedSênior",
-      "local": "Híbrido, Vitória/Espírito Santo",
-      "nivel": "Pleno",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Tableau"
-      ],
-      "url": "https://medsenior.gupy.io/job/eyJqb2JJZCI6MTI5OTUyNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T14:06:56.624Z"
-    },
-    {
-      "id": 12936680,
-      "titulo": "Pessoa Engenheira de Dados - Foco em Automação SAP",
-      "empresa": "BIP Brasil",
-      "local": "Remoto",
-      "nivel": "Não informado",
-      "stack": [
-        "Azure"
-      ],
-      "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTI5MzY2ODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T12:55:10.256Z"
-    },
-    {
-      "id": 12936744,
-      "titulo": "Pessoa Engenheira de Dados - Foco em Power Platform",
-      "empresa": "BIP Brasil",
-      "local": "Remoto",
-      "nivel": "Não informado",
-      "stack": [
-        "Azure"
-      ],
-      "url": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTI5MzY3NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T12:51:20.683Z"
-    },
-    {
-      "id": 12896168,
-      "titulo": "Cientista de Dados - IA aplicada",
-      "empresa": "Beep Saúde",
-      "local": "Híbrido, Rio de Janeiro/Rio de Janeiro",
-      "nivel": "Não informado",
-      "stack": [
-        "SQL",
-        "Python",
-        "GCP"
-      ],
-      "url": "https://beepsaude.gupy.io/job/eyJqb2JJZCI6MTI4OTYxNjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T12:36:41.647Z"
-    },
-    {
-      "id": 12895003,
-      "titulo": "Analista de Dados Sr (BI)",
-      "empresa": "Cinpal",
-      "local": "Presencial, Taboão da Serra/São Paulo",
-      "nivel": "Sênior",
-      "stack": [
-        "Power BI",
-        "Tableau",
-        "Excel",
-        "ETL"
-      ],
-      "url": "https://cinpal.gupy.io/job/eyJqb2JJZCI6MTI4OTUwMDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T12:12:16.397Z"
-    },
-    {
-      "id": 12993882,
-      "titulo": "Analista de Dados Pleno | Caieiras/SP",
-      "empresa": "Softys Falcon",
-      "local": "Presencial, Caieiras/São Paulo",
-      "nivel": "Pleno",
-      "stack": [
-        "SQL",
-        "Power BI",
-        "Excel"
-      ],
-      "url": "https://softysfalcon.gupy.io/job/eyJqb2JJZCI6MTI5OTM4ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-07T10:55:13.451Z"
-    },
-    {
-      "id": 12989592,
-      "titulo": "Analista de Banco de Dados Pleno (DBA Cloud & Infraestrutura)",
-      "empresa": "Positivo Tecnologia",
-      "local": "Híbrido, Curitiba/Paraná",
-      "nivel": "Pleno",
-      "stack": [
-        "AWS"
-      ],
-      "url": "https://positivotecnologia.gupy.io/job/eyJqb2JJZCI6MTI5ODk1OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-04T17:37:16.048Z"
-    },
-    {
-      "id": 12865010,
-      "titulo": "Analista de Dados Pleno",
-      "empresa": "Quod",
-      "local": "Remoto",
-      "nivel": "Pleno",
-      "stack": [
-        "SQL",
-        "Python",
-        "Spark",
-        "AWS"
-      ],
-      "url": "https://vempraquod.gupy.io/job/eyJqb2JJZCI6MTI4NjUwMTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-04T14:18:15.043Z"
-    },
-    {
-      "id": 12987355,
-      "titulo": "Analista de Dados Sênior - AMD GSC (Automotive Global Support Centre)",
-      "empresa": "ipsosbrasil",
-      "local": "Híbrido, São Paulo/São Paulo",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Tableau"
-      ],
-      "url": "https://ipsosbrasil.gupy.io/job/eyJqb2JJZCI6MTI5ODczNTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-04T13:51:08.274Z"
-    },
-    {
-      "id": 12983657,
-      "titulo": "Engenheiro de Dados, Analytics e Automação (100% HOME OFFICE)",
-      "empresa": "NÚCLEO ENGENHARIA CONSULTIVA S.A.",
-      "local": "Remoto",
-      "nivel": "Não informado",
-      "stack": [
-        "SQL",
-        "Power BI",
-        "Databricks"
-      ],
-      "url": "https://nucleoengenharia.gupy.io/job/eyJqb2JJZCI6MTI5ODM2NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-03T19:55:10.697Z"
-    },
-    {
-      "id": 12941982,
-      "titulo": "Cientista de Dados Sênior – Semântica e IA",
-      "empresa": "Auren Energia",
-      "local": "Híbrido, São Paulo/São Paulo",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Spark"
-      ],
-      "url": "https://aurenenergia.gupy.io/job/eyJqb2JJZCI6MTI5NDE5ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-03T15:02:21.920Z"
-    },
-    {
-      "id": 12979646,
-      "titulo": "Engenheiro de Dados Sênior",
-      "empresa": "Mycon",
-      "local": "Remoto",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Spark",
-        "Databricks"
-      ],
-      "url": "https://mycon.gupy.io/job/eyJqb2JJZCI6MTI5Nzk2NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-03T14:46:32.415Z"
-    },
-    {
-      "id": 12931673,
-      "titulo": "ANALISTA BUSINESS INTELLIGENCE JR",
-      "empresa": "Simpress",
-      "local": "Presencial, Santana de Parnaíba/São Paulo",
-      "nivel": "Júnior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI"
-      ],
-      "url": "https://simpress.gupy.io/job/eyJqb2JJZCI6MTI5MzE2NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-02T20:30:48.596Z"
-    },
-    {
-      "id": 12971881,
-      "titulo": "Engenheiro de Dados",
-      "empresa": "Hitss Brasil",
-      "local": "Híbrido, São Paulo/São Paulo",
-      "nivel": "Não informado",
-      "stack": [
-        "Spark",
-        "Databricks",
-        "AWS",
-        "Azure"
-      ],
-      "url": "https://globalhitss.gupy.io/job/eyJqb2JJZCI6MTI5NzE4ODEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-12-02T12:00:49.809Z"
-    },
-    {
-      "id": 12962992,
-      "titulo": "Engenheiro(a) de Integração de Dados Pl. - Brasil",
-      "empresa": "Prophix Latam",
-      "local": "Remoto",
-      "nivel": "Pleno",
-      "stack": [
-        "SQL",
-        "Python",
-        "AWS",
-        "Excel"
-      ],
-      "url": "https://prophixlatam.gupy.io/job/eyJqb2JJZCI6MTI5NjI5OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-11-30T19:03:06.560Z"
-    },
-    {
-      "id": 12948543,
-      "titulo": "Analista de Business Intelligence Sênior",
-      "empresa": "Gera Sales Ecosystem",
-      "local": "Remoto",
-      "nivel": "Sênior",
-      "stack": [
-        "SQL",
-        "Python",
-        "Power BI",
-        "Airflow"
-      ],
-      "url": "https://gera.gupy.io/job/eyJqb2JJZCI6MTI5NDg1NDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-11-26T14:15:08.138Z"
-    },
-    {
-      "id": 12946727,
-      "titulo": "Engenheiro(a) de Integração de Dados Pl. - Curitiba/PR",
-      "empresa": "Prophix Latam",
-      "local": "Híbrido, Curitiba/Paraná",
-      "nivel": "Pleno",
-      "stack": [
-        "SQL",
-        "Python",
-        "AWS",
-        "Excel"
-      ],
-      "url": "https://prophixlatam.gupy.io/job/eyJqb2JJZCI6MTI5NDY3MjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-      "publicadaEm": "2026-11-26T01:09:33.277Z"
     }
   ],
   "demanda": {
     "engenharia_de_dados": {
       "junior": [
-        "SQL",
         "Python",
+        "SQL",
         "Airflow",
-        "AWS",
+        "Spark",
         "Power BI",
-        "Azure"
+        "Databricks"
       ],
       "pleno": [
-        "SQL",
         "Python",
-        "Airflow",
-        "AWS",
+        "Spark",
+        "SQL",
         "Power BI",
-        "Azure"
+        "Airflow"
       ],
       "senior": [
-        "AWS",
         "Python",
         "SQL",
         "Airflow",
+        "AWS",
         "Databricks",
         "dbt"
       ]
@@ -892,10 +907,11 @@
     "analise_de_dados": {
       "junior": [
         "Power BI",
-        "Python",
         "SQL",
+        "Python",
         "Excel",
-        "Spark"
+        "Spark",
+        "Looker"
       ],
       "pleno": [
         "Python",
@@ -903,15 +919,15 @@
         "Power BI",
         "Excel",
         "AWS",
-        "Tableau"
+        "BigQuery"
       ],
       "senior": [
-        "Power BI",
-        "SQL",
         "Python",
+        "SQL",
+        "Power BI",
+        "AWS",
         "Excel",
-        "Azure",
-        "Tableau"
+        "Databricks"
       ]
     },
     "ciencia_de_dados": {
@@ -919,75 +935,75 @@
         "Python",
         "SQL",
         "Power BI",
-        "Machine Learning",
         "AWS",
+        "Machine Learning",
         "Tableau"
       ],
       "pleno": [
         "Python",
         "SQL",
-        "Power BI",
         "AWS",
-        "Machine Learning",
-        "MLOps"
+        "Power BI",
+        "Spark",
+        "Tableau"
       ],
       "senior": [
         "Python",
         "SQL",
-        "Power BI",
         "Machine Learning",
+        "Airflow",
         "AWS",
-        "Tableau"
+        "Azure"
       ]
     },
     "ia": {
       "junior": [
+        "Machine Learning",
         "Python",
-        "GCP",
-        "SQL",
-        "AWS",
+        "Docker",
         "Azure",
-        "Kafka"
+        "MLOps",
+        "AWS"
       ],
       "pleno": [
+        "Machine Learning",
         "Python",
-        "GCP",
-        "SQL",
-        "AWS",
+        "Docker",
         "Azure",
-        "Kafka"
+        "MLOps",
+        "AWS"
       ],
       "senior": [
+        "Machine Learning",
         "Python",
-        "GCP",
-        "SQL",
-        "AWS",
+        "Docker",
         "Azure",
-        "Kafka"
+        "MLOps",
+        "AWS"
       ]
     }
   },
   "contagem": {
-    "SQL": 42,
-    "Python": 44,
-    "Power BI": 33,
-    "Excel": 21,
-    "AWS": 18,
-    "Machine Learning": 15,
-    "MLOps": 7,
-    "Tableau": 9,
-    "Looker": 9,
-    "Airflow": 9,
-    "BigQuery": 8,
+    "SQL": 46,
+    "Python": 49,
+    "Airflow": 11,
+    "Spark": 12,
+    "Kafka": 4,
+    "AWS": 16,
     "GCP": 10,
-    "Docker": 2,
-    "ETL": 18,
-    "R": 12,
-    "dbt": 7,
-    "Snowflake": 6,
-    "Databricks": 10,
-    "Azure": 12,
-    "Spark": 10,
-    "Kafka": 3
+    "Machine Learning": 18,
+    "Databricks": 13,
+    "Azure": 16,
+    "ETL": 19,
+    "Power BI": 32,
+    "Excel": 23,
+    "Docker": 6,
+    "MLOps": 8,
+    "Looker": 10,
+    "BigQuery": 9,
+    "dbt": 6,
+    "Tableau": 7,
+    "R": 8,
+    "Snowflake": 6
   }
 }
