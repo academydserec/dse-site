@@ -23,6 +23,7 @@ Regras:
 - Dê contexto em cada etapa: "porque" (2 a 3 frases: por que importa nas vagas e como se liga à etapa anterior); "topicos" (3 a 6 itens, cada um com o assunto e o que entender dele); "passos" (3 a 5 passos concretos para fazer o projeto); "pronto" (2 a 4 sinais verificáveis de que a pessoa pode avançar); "ondeEstudar" (1 a 3 fontes gratuitas e conhecidas, de preferência a documentação oficial, só pelo nome).
 - De 4 a 5 etapas, para dar espaço ao contexto.
 - "dica" é um conselho de mentor, em tom consultivo, com até 2 frases: o que priorizar, um erro comum ou como mostrar isso numa entrevista.
+- NÃO cite horas por semana, duração total nem prazos em "titulo" nem em "resumo": o site calcula o tempo de cada etapa pelo conteúdo e deixa a pessoa escolher o ritmo. "semanas" é só uma estimativa de apoio, pensada para quem estuda cerca de 3 horas por semana.
 - Escreva em português do Brasil.
 - Etapas em ordem de aprendizado, ajustadas ao nível e ao tempo semanal informados. "semanas" é um número inteiro de 1 a 12.
 - Cada etapa traz de 2 a 5 objetivos, as ferramentas e bibliotecas OPEN-SOURCE que serão usadas, e UM projeto prático.

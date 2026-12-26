@@ -1,10 +1,14 @@
+"use client";
+
+import { useState } from "react";
+import { cronograma, duracaoPorExtenso, RITMO_MINIMO, RITMOS } from "@/lib/trilhas/ritmo";
 import { buscaNoGithub, type Trilha } from "@/lib/trilhas/trilha";
 import { ferramentasConhecidas } from "@/lib/vagas/tratar";
 
 /** Busca pela fonte de estudo: a IA só diz o nome, o endereço quem monta é o site. */
 const buscaNaWeb = (termo: string) => `https://duckduckgo.com/?q=${encodeURIComponent(termo)}`;
 const chip = "rounded-full bg-azul-suave px-3 py-1 text-sm";
-const semanasDe = (inicio: number, fim: number) => (inicio === fim ? `semana ${inicio}` : `semanas ${inicio} a ${fim}`);
+const periodoDe = (inicio: number, fim: number) => (inicio === fim ? `semana ${inicio}` : `semanas ${inicio} a ${fim}`);
 
 /** O que só existe para quem está seguindo a trilha: o que já fez e como registrar. */
 export type ProgressoNoRoadmap = {
@@ -94,12 +98,11 @@ export function Roadmap({
   destaque?: string;
 }) {
   const etapaEmDestaque = destaque ? trilha.etapas.findIndex((e) => ferramentasConhecidas(e.ferramentas).includes(destaque)) : -1;
-  const total = trilha.etapas.reduce((soma, e) => soma + e.semanas, 0);
-  // Período de cada etapa, somando as anteriores
-  const periodos = trilha.etapas.map((e, i) => {
-    const antes = trilha.etapas.slice(0, i).reduce((soma, x) => soma + x.semanas, 0);
-    return semanasDe(antes + 1, antes + e.semanas);
-  });
+  // Os prazos são estimados para o ritmo mínimo; quem tem mais tempo escolhe 2x ou 3x
+  const [ritmo, setRitmo] = useState<number>(RITMO_MINIMO.horasPorSemana);
+  const plano = cronograma(trilha.etapas, ritmo);
+  const periodos = plano.periodos.map((p) => periodoDe(p.inicio, p.fim));
+  const total = plano.semanas;
 
   return (
     <article className="flex flex-col gap-4" aria-label="Roadmap de estudos">
@@ -107,7 +110,25 @@ export function Roadmap({
         <h3 className="text-2xl font-bold">{trilha.titulo}</h3>
         <p className="text-texto-secundario">{trilha.resumo}</p>
         <p className="text-sm font-semibold text-azul">
-          {trilha.etapas.length} etapas · cerca de {total} semanas
+          {trilha.etapas.length} etapas · cerca de {duracaoPorExtenso(total)} · ~{plano.horas} h de estudo
+        </p>
+        <div role="group" aria-label="Seu ritmo de estudo" className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="text-sm font-semibold">Seu ritmo:</span>
+          {RITMOS.map((r) => (
+            <button
+              key={r.fator}
+              type="button"
+              aria-pressed={ritmo === r.horasPorSemana}
+              onClick={() => setRitmo(r.horasPorSemana)}
+              className={`min-h-10 cursor-pointer rounded-full border border-azul px-4 py-2 text-sm ${ritmo === r.horasPorSemana ? "bg-azul text-white" : "bg-white"}`}
+            >
+              {r.rotulo} <span className="opacity-80">· {r.nota}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-sm text-texto-secundario" role="note">
+          Os prazos são estimados para quem estuda cerca de {RITMO_MINIMO.horasPorSemana} horas por semana, o ritmo mínimo. Com 2x ou 3x mais
+          dedicação, o caminho fica aproximadamente 2x ou 3x mais curto. São estimativas: cada pessoa tem o seu tempo.
         </p>
       </header>
 
