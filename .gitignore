@@ -58,3 +58,6 @@ Claude outputs/
 # Testes de ponta a ponta
 test-results/
 playwright-report/
+
+# Relatórios do Lighthouse
+.lighthouseci/

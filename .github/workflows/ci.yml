@@ -95,3 +95,27 @@ jobs:
           name: relatorio-e2e
           path: ${{ runner.temp }}/dse-playwright
           retention-days: 7
+
+  lighthouse:
+    name: Qualidade (Lighthouse)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Mede desempenho, acessibilidade, boas práticas e SEO de três páginas, com limites em lighthouserc.json
+      - run: npm run lighthouse
+      - name: Guardar os relatórios
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorios-lighthouse
+          path: .lighthouseci
+          retention-days: 7

@@ -1,0 +1,50 @@
+name: Prévia do pull request
+
+# Publica uma versão de teste do site para cada pull request e comenta o endereço nele.
+# Não usa o banco de produção: as variáveis do projeto na Vercel valem só para "Production", então a prévia
+# roda sem banco (as páginas que só leem conteúdo funcionam; login e formulários ficam indisponíveis).
+# Não roda para PRs de forks (eles não recebem segredos) nem para os do Dependabot.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: previa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  previa:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_VdBjJkGLoW6GmpVxzI3JEzco
+      VERCEL_PROJECT_ID: prj_MfYZn6XPP03RdKnoL0Txk6zJXRjB
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Conferir o segredo
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::warning::Sem VERCEL_TOKEN: prévia não publicada."; exit 1; fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Publicar a prévia
+        id: vercel
+        run: |
+          URL=$(npx --yes vercel@69 deploy --yes --token "$VERCEL_TOKEN" | tail -1)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+      - name: Comentar o endereço no PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.vercel.outputs.url }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          CORPO="**Prévia deste PR:** $URL"$'\n\n'"Sem banco de dados: login, formulários e fórum não funcionam aqui; as páginas de conteúdo sim. (Atualizada a cada envio.)"
+          ANTERIOR=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --jq '[.[] | select(.user.login=="github-actions[bot]" and (.body | startswith("**Prévia deste PR:**")))][0].id // empty')
+          if [ -n "$ANTERIOR" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$ANTERIOR" -f body="$CORPO" >/dev/null
+          else gh pr comment "$PR" --body "$CORPO"; fi
