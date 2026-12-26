@@ -122,6 +122,17 @@ dos parceiros em `public/parceiros/`.
   lista vê "página não encontrada", e cada ação confere de novo no servidor. Sem a variável, ninguém acessa.
 - O CSV neutraliza células que o Excel executaria como fórmula; os textos enviados pelas pessoas são exibidos como texto puro.
 
+### Como os roadmaps são montados
+
+- As trilhas **não são para uma vaga específica**: são por área e nível e saem do que **as vagas daquela área pedem**.
+  A rotina semanal lê o título e a descrição de cada vaga da Gupy e conta quantas pedem cada ferramenta e cada competência
+  (estatística, ETL, testes A/B, CI/CD, inglês...), em `src/lib/vagas/radiografia.ts`. Com menos de 8 vagas no nível, usa a
+  área; com menos de 8 na área, usa todas, e a tela informa qual foi o caso.
+- A IA recebe **só esses nomes e números** (nunca o texto das vagas, que é conteúdo de terceiros) e monta a trilha cobrindo o
+  que mais aparece, com os fundamentos que isso pressupõe, citando a demanda no "por que" de cada etapa. A base calculada é
+  gravada em cada roadmap e aparece na tela ("Montado a partir de N vagas...").
+- Para testar sem gravar nada: `SEMANAL_AMOSTRA=ciencia_de_dados/pleno node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/atualizar-semanal.mts`.
+
 ### Prazos dos roadmaps
 
 - Os prazos são **estimados pelo conteúdo** de cada etapa (3 h por tópico e 2 h por passo da prática, com mínimo de 8 h), em

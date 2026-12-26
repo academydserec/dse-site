@@ -24,6 +24,30 @@ export type ProgressoNoRoadmap = {
   adicionarAoPerfil: (ferramentas: string[]) => void;
 };
 
+/** Em que a trilha se baseou: quantas vagas foram analisadas e o que elas mais pedem. */
+function BaseDaTrilha({ base }: { base: NonNullable<Trilha["base"]> }) {
+  const de = { nível: "do nível", área: "da área (poucas vagas neste nível)", geral: "de dados em geral (poucas vagas nesta área)" }[base.escopo];
+  const lista = (itens: [string, number][]) => itens.slice(0, 5).map(([nome, n]) => `${nome} (${n})`).join(" · ");
+  return (
+    <div className="rounded-2xl bg-azul-suave p-4 text-sm" role="note">
+      <p className="font-semibold">
+        Montado a partir de {base.vagas} {base.vagas === 1 ? "vaga" : "vagas"} {de} analisadas esta semana
+      </p>
+      {base.ferramentas.length > 0 && (
+        <p>
+          <strong>Ferramentas mais pedidas:</strong> {lista(base.ferramentas)}
+        </p>
+      )}
+      {base.competencias.length > 0 && (
+        <p>
+          <strong>Competências mais pedidas:</strong> {lista(base.competencias)}
+        </p>
+      )}
+      <p className="text-texto-secundario">Os números entre parênteses são quantas vagas pedem cada item.</p>
+    </div>
+  );
+}
+
 function Bloco({ titulo, itens, numerado = false }: { titulo: string; itens?: string[]; numerado?: boolean }) {
   if (!itens?.length) return null;
   const Lista = numerado ? "ol" : "ul";
@@ -112,6 +136,7 @@ export function Roadmap({
         <p className="text-sm font-semibold text-azul">
           {trilha.etapas.length} etapas · cerca de {duracaoPorExtenso(total)} · ~{plano.horas} h de estudo
         </p>
+        {trilha.base && <BaseDaTrilha base={trilha.base} />}
         <div role="group" aria-label="Seu ritmo de estudo" className="mt-2 flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold">Seu ritmo:</span>
           {RITMOS.map((r) => (
