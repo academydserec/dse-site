@@ -1,0 +1,72 @@
+name: Segurança
+
+# Procura segredos no histórico, vulnerabilidades no código e em dependências novas.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 9 * * 1" # segunda, 09:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  segredos:
+    name: Varredura de segredos (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # o histórico inteiro: um segredo apagado depois continua no histórico
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  codeql:
+    name: Análise de código (CodeQL)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:javascript-typescript"
+
+  auditoria:
+    name: Auditoria de dependências (npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Falha se alguma dependência de produção tiver vulnerabilidade de gravidade alta ou crítica
+      - run: npm audit --omit=dev --audit-level=high
+
+  dependencias:
+    name: Revisão de dependências em PRs
+    # Precisa do "Dependency graph" ligado em Settings > Code security. Depois de ligar, crie a variável de repositório
+    # DEPENDENCY_GRAPH com o valor true (Settings > Secrets and variables > Actions > Variables); até lá, fica pulada.
+    if: github.event_name == 'pull_request' && vars.DEPENDENCY_GRAPH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5.0.1
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure

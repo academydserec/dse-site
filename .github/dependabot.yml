@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # Dependências do site: um PR por semana, com as atualizações menores juntas
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      menores-e-correcoes:
+        update-types: [minor, patch]
+  # Versões das ações do GitHub usadas nos workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      acoes:
+        patterns: ["*"]

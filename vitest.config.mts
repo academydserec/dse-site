@@ -6,5 +6,14 @@ export default defineConfig({
     // com o computador ocupado isso passa dos 10 s padrão
     hookTimeout: 60_000,
     testTimeout: 30_000,
+    coverage: {
+      provider: "v8",
+      // A lógica do site (regras, validações, banco) fica em src/lib; telas são cobertas pelos testes de ponta a ponta
+      include: ["src/lib/**/*.ts"],
+      exclude: ["**/*.test.ts", "src/lib/**/opcoes.ts"],
+      reporter: ["text-summary", "json-summary"],
+      // Piso: a CI falha se a cobertura cair abaixo disto (hoje está em torno de 91% / 83%)
+      thresholds: { statements: 85, lines: 85, functions: 85, branches: 75 },
+    },
   },
 });
