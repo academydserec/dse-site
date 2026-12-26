@@ -232,7 +232,8 @@ Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
 
 ```
 pull request ─► CI ─────────────────────► lint · tipos · testes com cobertura (piso 85%) · migrações em dia · migração
-              │                              em banco descartável · build · testes de ponta a ponta (navegador de verdade)
+              │                              em banco descartável · build · testes de ponta a ponta (navegador de verdade) · Lighthouse
+              ├► Prévia ──────────────────► endereço de teste do PR, comentado nele (sem banco de produção)
               └► Segurança ───────────────► gitleaks (segredos no histórico) · CodeQL · npm audit · revisão de dependências
 push na main ─► CI ─(verde)─► Deploy ─────► publica na Vercel ─► confere o site (12 verificações) ─► volta para a
                                              versão anterior se a conferência falhar
@@ -248,12 +249,24 @@ segunda ─────► Dependabot ──────────────
   acessibilidade (WCAG A e AA, falha em problema sério ou crítico). Rodam no job `e2e` da CI, com banco descartável;
   se falharem, o relatório com capturas e rastros fica como artefato. Local: `DATABASE_URL=... npm run e2e`
   (use `PLAYWRIGHT_CHANNEL=msedge` para usar o Edge instalado).
+- **Qualidade (Lighthouse):** `lighthouserc.json` mede desempenho, acessibilidade, boas práticas e SEO da inicial, da Academy e
+  de Eventos (hoje 100 em tudo) e falha a CI se desempenho cair abaixo de 80 ou acessibilidade/SEO abaixo de 90.
+  Local: `npm run build && npm run lighthouse`.
+- **Prévia por PR:** `.github/workflows/previa.yml` publica uma versão de teste e comenta o endereço no PR. Roda **sem o
+  banco de produção** (as variáveis na Vercel valem só para Production), então login e formulários não funcionam nela.
+- **Migração de produção com aprovação:** `.github/workflows/migrar-producao.yml` (Actions > Run workflow, digitando
+  "migrar") aplica as migrações pendentes depois da aprovação de um revisor e confere se não sobrou migração pendente
+  nem tabela sem RLS (`scripts/estado-do-banco.mjs`). Exige o ambiente `producao` configurado (veja abaixo).
 - **Cobertura:** `npm run test:cobertura` (a CI mostra o resumo na execução e falha se cair abaixo do piso).
 - **Segurança:** `.github/workflows/seguranca.yml`. Ligue também, em *Settings > Code security*, o **Dependency graph** (a revisão de dependências em PRs só funciona
   com ele; depois crie a variável `DEPENDENCY_GRAPH=true` em *Actions > Variables*), a **varredura de
   segredos** e a **proteção contra envio de segredos** (push protection), os **alertas do Dependabot** e, se quiser, a
   **proteção da `main`** (exigir CI verde). Atenção: a proteção da `main` bloquearia o envio direto que a rotina
   semanal faz das vagas; ela teria de ser adaptada.
+- **Configuração que só você pode fazer (Settings do repositório):** (1) *Environments* > novo ambiente `producao`, com
+  você como revisora obrigatória e o segredo `DATABASE_ADMIN_URL` (endereço de administrador do banco de produção, porta
+  5432); (2) a **proteção da `main`**, se quiser exigir CI verde; (3) o *Dependency graph* e a variável
+  `DEPENDENCY_GRAPH=true`, para a revisão de dependências em PRs.
 - `.github/CODEOWNERS` define quem revisa cada parte; `.github/dependabot.yml`, as atualizações automáticas.
 
 ## Fluxo de trabalho

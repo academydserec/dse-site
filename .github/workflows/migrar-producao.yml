@@ -1,0 +1,47 @@
+name: Migrar o banco de produção
+
+# Aplica as migrações pendentes no banco de produção, com aprovação manual. Rode ANTES de mesclar um PR que muda o
+# schema (o código novo espera as colunas e tabelas novas).
+#
+# Antes de usar, configure em Settings > Environments um ambiente chamado "producao" com revisores obrigatórios e
+# guarde nele o segredo DATABASE_ADMIN_URL (endereço de administrador do banco de produção). O trabalho só começa
+# depois que um revisor aprovar.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Digite "migrar" para confirmar'
+        required: true
+
+concurrency:
+  group: migrar-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrar:
+    if: github.event.inputs.confirmar == 'migrar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: producao # exige aprovação de um revisor
+    env:
+      DATABASE_ADMIN_URL: ${{ secrets.DATABASE_ADMIN_URL }}
+      DATABASE_SSL: require
+    steps:
+      - name: Conferir o segredo
+        run: |
+          if [ -z "$DATABASE_ADMIN_URL" ]; then echo "::error::Falta o segredo DATABASE_ADMIN_URL no ambiente producao."; exit 1; fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Estado antes
+        run: node scripts/estado-do-banco.mjs antes
+      - name: Aplicar as migrações
+        run: npm run db:migrate
+      - name: Estado depois (e conferência de RLS)
+        run: node scripts/estado-do-banco.mjs depois
