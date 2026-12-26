@@ -17,7 +17,8 @@ createServer(async (req, res) => {
   if (url.pathname === "/definir") {
     const p = url.searchParams;
     pessoa = { sub: p.get("sub") ?? `sub-${p.get("email")}`, email: p.get("email") ?? pessoa.email, nome: p.get("nome") ?? pessoa.nome };
-    return res.end(JSON.stringify(pessoa));
+    // Não repete na resposta o que veio na URL
+    return res.end("ok");
   }
   if (url.pathname === "/auth") {
     const p = url.searchParams;

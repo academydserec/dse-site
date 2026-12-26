@@ -74,7 +74,6 @@ jobs:
       # Banco descartável, criado e destruído a cada execução
       DATABASE_ADMIN_URL: postgresql://dse_admin:somente-ci@127.0.0.1:5432/dse
       DATABASE_URL: postgresql://dse_admin:somente-ci@127.0.0.1:5432/dse
-      PLAYWRIGHT_SAIDA: ${{ runner.temp }}
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v7
@@ -86,6 +85,8 @@ jobs:
       - run: npm run db:migrate
       - run: npx playwright install --with-deps chromium
       - name: Rodar os testes
+        env:
+          PLAYWRIGHT_SAIDA: ${{ runner.temp }}
         run: npm run e2e
       - name: Guardar o relatório (inclui capturas e rastros das falhas)
         if: failure()
