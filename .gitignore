@@ -53,3 +53,8 @@ Claude outputs/
 # backups do banco
 *.dump
 *.dump.gpg
+
+
+# Testes de ponta a ponta
+test-results/
+playwright-report/

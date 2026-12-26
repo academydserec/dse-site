@@ -232,7 +232,7 @@ Detalhes em [`docs/deploy-vercel.md`](docs/deploy-vercel.md) e
 
 ```
 pull request ─► CI ─────────────────────► lint · tipos · testes com cobertura (piso 85%) · migrações em dia · migração
-              │                              em banco descartável · build
+              │                              em banco descartável · build · testes de ponta a ponta (navegador de verdade)
               └► Segurança ───────────────► gitleaks (segredos no histórico) · CodeQL · npm audit · revisão de dependências
 push na main ─► CI ─(verde)─► Deploy ─────► publica na Vercel ─► confere o site (12 verificações) ─► volta para a
                                              versão anterior se a conferência falhar
@@ -243,6 +243,11 @@ segunda ─────► Dependabot ──────────────
 - **O deploy só sai depois da CI verde** e publica exatamente o commit que ela aprovou (`.github/workflows/deploy.yml`).
 - **Conferência depois do deploy:** `scripts/verificar-site.mjs` testa páginas, conteúdo e cabeçalhos de segurança; se
   falhar, o deploy faz `vercel rollback`. Dá para rodar à mão: `node scripts/verificar-site.mjs <endereço>`.
+- **Testes de ponta a ponta** (`e2e/`, Playwright + axe): login com um "Google de mentira" local, a jornada completa da
+  conta (perfil, vaga, match, trilha, portfólio, resumo, exclusão), a administração, as páginas públicas e a
+  acessibilidade (WCAG A e AA, falha em problema sério ou crítico). Rodam no job `e2e` da CI, com banco descartável;
+  se falharem, o relatório com capturas e rastros fica como artefato. Local: `DATABASE_URL=... npm run e2e`
+  (use `PLAYWRIGHT_CHANNEL=msedge` para usar o Edge instalado).
 - **Cobertura:** `npm run test:cobertura` (a CI mostra o resumo na execução e falha se cair abaixo do piso).
 - **Segurança:** `.github/workflows/seguranca.yml`. Ligue também, em *Settings > Code security*, o **Dependency graph** (a revisão de dependências em PRs só funciona
   com ele; depois crie a variável `DEPENDENCY_GRAPH=true` em *Actions > Variables*), a **varredura de
