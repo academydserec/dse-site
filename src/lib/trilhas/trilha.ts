@@ -40,9 +40,19 @@ const listaOpcional = (maximo: number, tamanho: number) =>
  * O que aceitamos da IA. Tudo é texto simples (nada de links ou HTML): o que passar do tamanho é cortado
  * e o que não tiver o formato esperado faz a resposta inteira ser recusada.
  */
+/** Em que a trilha se baseou: o que as vagas da semana pedem. Calculado por nós (scripts/atualizar-semanal.mts). */
+export const esquemaDeBase = z.object({
+  vagas: z.number().int().nonnegative(),
+  escopo: z.enum(["nível", "área", "geral"]),
+  ferramentas: z.array(z.tuple([z.string().max(40), z.number().int().nonnegative()])).max(12),
+  competencias: z.array(z.tuple([z.string().max(60), z.number().int().nonnegative()])).max(12),
+});
+export type BaseDaTrilha = z.output<typeof esquemaDeBase>;
+
 export const esquemaDeTrilha = z.object({
   titulo: texto(120),
   resumo: texto(500),
+  base: esquemaDeBase.optional().catch(undefined),
   // O modelo às vezes intercala textos vazios entre as etapas: só objetos contam como etapa
   etapas: z.preprocess(
     (itens) =>

@@ -18,6 +18,7 @@ import { AREAS, NIVEIS_DE_TRILHA } from "../src/lib/trilhas/opcoes";
 import { FalhaDaIA, pedirIdeiaDeProjeto, pedirTrilha } from "../src/lib/trilhas/groq";
 import { areaDaVaga } from "../src/lib/trilhas/vaga";
 import { buscarVagasNaGupy } from "../src/lib/vagas/buscar";
+import { escolherGrupo, radiografar } from "../src/lib/vagas/radiografia";
 import { ferramentasNoTexto, tratarVagas } from "../src/lib/vagas/tratar";
 
 const ARQUIVO_DE_VAGAS = "src/data/semanal.json";
@@ -69,6 +70,17 @@ for (const area of areas) {
   demanda[area] = porNivel;
 }
 
+// Texto de cada vaga (título e descrição), só para contar o que as vagas pedem; nada disso é guardado nem enviado à IA
+const descricoes = new Map((brutas as { id?: number; description?: string }[]).map((b) => [b?.id, b?.description ?? ""]));
+const textoDe = (v: (typeof vagas)[number]) => `${v.titulo}\n${descricoes.get(v.id) ?? ""}`;
+const doNivel = (area: keyof typeof AREAS, nivel: keyof typeof NIVEIS_DE_TRILHA) =>
+  daArea(area).filter((v) => (nivel === "junior" ? v.nivel === "Júnior" || v.nivel === "Estágio" : v.nivel === NIVEIS_DE_TRILHA[nivel].rotulo));
+/** O que as vagas da área e do nível pedem, com contagens (usa a área ou todas as vagas se o nível tiver poucas). */
+function radiografiaDe(area: keyof typeof AREAS, nivel: keyof typeof NIVEIS_DE_TRILHA) {
+  const { grupo, escopo } = escolherGrupo(doNivel(area, nivel), daArea(area), vagas);
+  return radiografar(grupo.map(textoDe), escopo);
+}
+
 // 3. Trilhas (uma por área e nível) e uma ideia de projeto por área, iguais para todas as pessoas
 const trilhas: Roadmaps["trilhas"] = structuredClone(antes.trilhas);
 const projetos: Roadmaps["projetos"] = { ...antes.projetos };
@@ -91,17 +103,31 @@ async function comTentativas<T>(rotulo: string, pedir: () => Promise<T>): Promis
   return null;
 }
 
+const amostra = process.env.SEMANAL_AMOSTRA; // ex.: SEMANAL_AMOSTRA=ia/pleno: gera só essa trilha, mostra na tela e não grava nada
+if (amostra) {
+  const [a, n] = amostra.split("/") as [keyof typeof AREAS, keyof typeof NIVEIS_DE_TRILHA];
+  if (!config || !Object.hasOwn(AREAS, a) || !Object.hasOwn(NIVEIS_DE_TRILHA, n)) throw new Error("Use SEMANAL_AMOSTRA=area/nivel e defina GROQ_API_KEY");
+  const radiografia = radiografiaDe(a, n);
+  console.log("RADIOGRAFIA:", JSON.stringify(radiografia));
+  const t = await pedirTrilha({ area: a, nivel: NIVEIS_DE_TRILHA[n].estudo, horas: "3", objetivo: `Preparar-se para vagas ${NIVEIS_DE_TRILHA[n].rotulo} em ${AREAS[a]}.`, radiografia }, config);
+  console.log(`TRILHA: ${t.titulo}\nRESUMO: ${t.resumo}`);
+  t.etapas.forEach((e, i) => console.log(`  ${i + 1}. [${e.semanas}s] ${e.titulo}\n     porque: ${e.porque}\n     ferramentas: ${e.ferramentas.join(", ")}`));
+  process.exit(0);
+}
+
 if (!config) {
   console.warn("GROQ_API_KEY ausente: trilhas e projetos não foram atualizados");
 } else {
   for (const area of areas) {
     for (const nivel of niveis) {
       const { rotulo, estudo } = NIVEIS_DE_TRILHA[nivel];
-      const objetivo = `Preparar-se para uma vaga ${rotulo} na área. Ferramentas mais pedidas nas vagas: ${(demanda[area]?.[nivel] ?? []).join(", ")}.`;
+      const radiografia = radiografiaDe(area, nivel);
+      const objetivo = `Preparar-se para vagas ${rotulo} em ${AREAS[area]}, a partir do que as vagas desta semana pedem.`;
       const trilha = await comTentativas(`Trilha de ${AREAS[area]} (${rotulo})`, () =>
-        pedirTrilha({ area, nivel: estudo, horas: "3", objetivo }, config),
+        pedirTrilha({ area, nivel: estudo, horas: "3", objetivo, radiografia }, config),
       );
-      if (trilha) (trilhas[area] ??= {})[nivel] = trilha;
+      // A base é sempre a que NÓS calculamos, nunca algo que a IA tenha escrito
+      if (trilha) (trilhas[area] ??= {})[nivel] = { ...trilha, base: radiografia };
     }
     const ferramentas = maisPedidas(daArea(area));
     const projeto = await comTentativas(`Projeto de ${AREAS[area]}`, () =>
@@ -115,12 +141,9 @@ if (!config) {
 const agora = new Date().toISOString();
 
 // Em quantas das vagas aprovadas cada ferramenta é citada (lê a descrição inteira, que não é guardada)
-const descricoes = new Map(
-  (brutas as { id?: number; description?: string }[]).map((b) => [b?.id, b?.description ?? ""]),
-);
 const contagem: VagasDaSemana["contagem"] = {};
 for (const v of vagas) {
-  for (const f of ferramentasNoTexto(`${v.titulo}\n${descricoes.get(v.id) ?? ""}`)) contagem[f] = (contagem[f] ?? 0) + 1;
+  for (const f of ferramentasNoTexto(textoDe(v))) contagem[f] = (contagem[f] ?? 0) + 1;
 }
 
 const daSemana = esquemaDeVagasDaSemana.parse({ geradoEm: agora, fonte: "Portal Gupy", vagas, demanda, contagem });

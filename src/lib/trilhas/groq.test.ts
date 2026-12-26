@@ -157,3 +157,34 @@ describe("contexto das etapas", () => {
     expect([lida.porque, lida.topicos, lida.passos]).toEqual([undefined, undefined, undefined]);
   });
 });
+
+describe("montarMensagens com a radiografia das vagas", () => {
+  const radiografia = {
+    vagas: 9,
+    escopo: "área" as const,
+    ferramentas: [["Python", 8], ["SQL", 8]] as [string, number][],
+    competencias: [["Estatística", 8], ["Machine Learning", 7]] as [string, number][],
+  };
+
+  it("entrega à IA só nomes e contagens, e manda montar a trilha a partir deles", () => {
+    const [sistema, usuario] = montarMensagens({ ...pedido, radiografia });
+    expect(sistema.content).toContain("Radiografia das vagas");
+    expect(sistema.content).toContain("NÃO invente demanda");
+    expect(usuario.content).toContain("9 vagas da área (poucas vagas no nível)");
+    expect(usuario.content).toContain("Python (8), SQL (8)");
+    expect(usuario.content).toContain("Estatística (8), Machine Learning (7)");
+  });
+
+  it("sem radiografia, o pedido continua como antes", () => {
+    expect(montarMensagens(pedido)[1].content).not.toContain("Radiografia das vagas (dados)");
+  });
+});
+
+describe("base da trilha", () => {
+  it("aceita a base calculada e ignora uma base malformada, sem derrubar a trilha", () => {
+    const base = { vagas: 9, escopo: "nível", ferramentas: [["SQL", 8]], competencias: [["Estatística", 8]] };
+    expect(lerTrilha(JSON.stringify({ ...trilha, base }))?.base).toEqual(base);
+    expect(lerTrilha(JSON.stringify({ ...trilha, base: { vagas: "muitas" } }))?.base).toBeUndefined();
+    expect(lerTrilha(JSON.stringify(trilha))?.base).toBeUndefined();
+  });
+});
