@@ -125,6 +125,13 @@ dos parceiros em `public/parceiros/`.
   lista vê "página não encontrada", e cada ação confere de novo no servidor. Sem a variável, ninguém acessa.
 - O CSV neutraliza células que o Excel executaria como fórmula; os textos enviados pelas pessoas são exibidos como texto puro.
 
+### Prazos dos roadmaps
+
+- Os prazos são **estimados pelo conteúdo** de cada etapa (3 h por tópico e 2 h por passo da prática, com mínimo de 8 h), em
+  `src/lib/trilhas/ritmo.ts`, e **sempre para o ritmo mínimo de 3 h por semana**. Quem tem mais tempo escolhe 6 h (2x) ou
+  9 h (3x) no próprio roadmap, e o caminho encurta. Vale também para as trilhas que a pessoa já segue. O número de semanas
+  que a IA gera é só um apoio para trilhas antigas, sem tópicos.
+
 ### Resumo semanal de vagas por e-mail
 
 - No perfil (`/conta`), quem quiser liga o **resumo semanal**: toda segunda, às 10h de Recife, recebe até 5 vagas com

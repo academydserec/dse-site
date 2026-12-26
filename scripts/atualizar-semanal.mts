@@ -99,7 +99,7 @@ if (!config) {
       const { rotulo, estudo } = NIVEIS_DE_TRILHA[nivel];
       const objetivo = `Preparar-se para uma vaga ${rotulo} na área. Ferramentas mais pedidas nas vagas: ${(demanda[area]?.[nivel] ?? []).join(", ")}.`;
       const trilha = await comTentativas(`Trilha de ${AREAS[area]} (${rotulo})`, () =>
-        pedirTrilha({ area, nivel: estudo, horas: "6", objetivo }, config),
+        pedirTrilha({ area, nivel: estudo, horas: "3", objetivo }, config),
       );
       if (trilha) (trilhas[area] ??= {})[nivel] = trilha;
     }
