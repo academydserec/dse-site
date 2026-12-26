@@ -40,6 +40,13 @@ export function TrilhaEmAndamento({
   // A marcação aparece na hora; se o servidor recusar, volta ao que está salvo
   const [marcas, marcarNaTela] = useOptimistic(salvas, aplicar);
   const [repositorios, setRepositorios] = useState(inicial.repositorios);
+  // Se o servidor mudar os links por outro caminho (ex.: removido no portfólio), acompanha sem fechar nem recarregar a trilha
+  const doServidor = JSON.stringify(inicial.repositorios);
+  const [vistoDoServidor, setVistoDoServidor] = useState(doServidor);
+  if (doServidor !== vistoDoServidor) {
+    setVistoDoServidor(doServidor);
+    setRepositorios(inicial.repositorios);
+  }
   const [perfil, setPerfil] = useState(stacksDoPerfil);
   const [aviso, setAviso] = useState("");
   const [ocupado, iniciar] = useTransition();

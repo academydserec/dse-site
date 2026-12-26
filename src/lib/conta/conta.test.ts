@@ -204,6 +204,45 @@ describe("progresso na trilha", () => {
   });
 });
 
+describe("remover do portfólio", () => {
+  async function comProjetos() {
+    const r = await entrarComGoogle(db, { sub: "g-r", email: "r@exemplo.com", nome: "R" }, true);
+    if (!r.ok) throw new Error("falhou");
+    const salva = await salvarTrilha(db, r.usuarioId, { vagaId: null, area: "ia", trilha });
+    if (!("id" in salva)) throw new Error("falhou");
+    await salvarRepositorio(db, r.usuarioId, salva.id, 0, "github.com/r/um");
+    await salvarRepositorio(db, r.usuarioId, salva.id, 1, "github.com/r/dois");
+    return { pessoa: r.usuarioId, id: salva.id };
+  }
+
+  it("tira só o projeto escolhido e preserva o progresso", async () => {
+    const { pessoa, id } = await comProjetos();
+    await marcarEtapa(db, pessoa, id, 0, true);
+    expect(await salvarRepositorio(db, pessoa, id, 0, "")).toEqual({ "1": "https://github.com/r/dois" });
+    const [linha] = await listarTrilhas(db, pessoa);
+    expect(etapasConcluidas(linha.conteudo)).toEqual([0]);
+  });
+
+  it("tira um projeto guardado de uma versão anterior da trilha", async () => {
+    const { pessoa, id } = await comProjetos();
+    const publicada: Trilha = { ...trilha, etapas: [trilha.etapas[0], trilha.etapas[2]] };
+    await atualizarTrilha(db, pessoa, id, { ...publicada, etapas: [...publicada.etapas, trilha.etapas[1]].slice(0, 3) });
+    const { removerOutroRepositorio } = await import("./salvos");
+    const antes = (await listarTrilhas(db, pessoa))[0].conteudo as { outrosRepositorios?: string[] };
+    expect(await removerOutroRepositorio(db, pessoa, id, "https://github.com/r/inexistente")).toEqual(antes.outrosRepositorios ?? []);
+    for (const link of antes.outrosRepositorios ?? []) expect(await removerOutroRepositorio(db, pessoa, id, link)).not.toContain(link);
+  });
+
+  it("outra pessoa não consegue remover o projeto", async () => {
+    const { id } = await comProjetos();
+    const o = await entrarComGoogle(db, { sub: "g-o", email: "o@exemplo.com", nome: "O" }, true);
+    if (!o.ok) throw new Error("falhou");
+    expect(await salvarRepositorio(db, o.usuarioId, id, 0, "")).toBeNull();
+    const { removerOutroRepositorio } = await import("./salvos");
+    expect(await removerOutroRepositorio(db, o.usuarioId, id, "https://github.com/r/um")).toBeNull();
+  });
+});
+
 describe("tópicos, repositório e atualização da trilha", () => {
   const comTopicos: Trilha = { ...trilha, etapas: trilha.etapas.map((e) => ({ ...e, topicos: ["JOINs", "Agregações"] })) };
 

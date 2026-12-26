@@ -11,7 +11,7 @@ import { cookieDeSessao, opcoesDoCookie } from "@/lib/conta/cookies";
 import { lerPerfilProfissional } from "@/lib/conta/match";
 import { assinar as assinarResumo, cancelar as cancelarResumo } from "@/lib/resumo/banco";
 import { nivelDaTrilha } from "@/lib/conta/progresso";
-import { alternarVagaSalva, atualizarTrilha, excluirTrilha, listarTrilhas, marcarEtapa, marcarTopico, removerVagaSalva, salvarRepositorio, salvarTrilha } from "@/lib/conta/salvos";
+import { alternarVagaSalva, atualizarTrilha, excluirTrilha, listarTrilhas, marcarEtapa, marcarTopico, removerOutroRepositorio, removerVagaSalva, salvarRepositorio, salvarTrilha } from "@/lib/conta/salvos";
 import { encerrarSessao } from "@/lib/conta/sessao";
 import { excluirPerfil, salvarPerfilProfissional } from "@/lib/conta/usuarios";
 import { permitirAcesso } from "@/lib/limite";
@@ -137,6 +137,18 @@ export async function guardarRepositorio(id: string, etapa: number, link: string
   });
 }
 
+/**
+ * Tira um projeto do portfólio. `etapa` é a etapa da trilha a que o link pertence; para projetos que sobraram de uma
+ * versão anterior da trilha (sem etapa), vale o próprio link. Só mexe nas trilhas da pessoa logada.
+ */
+export async function removerDoPortfolio(id: string, etapa: number | null, link: string) {
+  return naMinhaTrilha<{ ok: true }>(id, async (usuarioId) => {
+    const db = getDb();
+    const r = etapa === null ? await removerOutroRepositorio(db, usuarioId, id, String(link)) : await salvarRepositorio(db, usuarioId, id, Number(etapa), "");
+    return r === null || r === "link" ? { erro: SUMIU } : { ok: true as const };
+  });
+}
+
 /** Troca a trilha seguida pela versão publicada, mantendo o progresso. */
 export async function atualizarMinhaTrilha(id: string) {
   return naMinhaTrilha<{ ok: true }>(id, async (usuarioId) => {
@@ -198,4 +210,9 @@ export async function alterarResumoSemanal(ativar: boolean): Promise<{ ativo: bo
   } catch {
     return { erro: FALHOU };
   }
+}
+
+/** Versão de `removerDoPortfolio` para usar direto em um formulário (que não aceita valor de retorno). */
+export async function tirarDoPortfolio(id: string, etapa: number | null, link: string): Promise<void> {
+  await removerDoPortfolio(id, etapa, link);
 }
